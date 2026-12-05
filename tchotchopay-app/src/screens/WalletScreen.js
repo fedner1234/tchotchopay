@@ -297,25 +297,43 @@ export default function WalletScreen({ route }) {
           <ActivityIndicator color={COLORS.navy} size="large" style={{ marginTop: 60 }} />
         ) : (
           <>
-            {/* ── Balance Card ── */}
+            {/* ── Balance Summary (cream card) ── */}
+            <View style={styles.balanceSummary}>
+              <View>
+                <Text style={styles.balLabel}>Available Balance</Text>
+                <Text style={styles.balAmount}>${balance.toFixed(2)}</Text>
+              </View>
+              <View style={styles.balBadge}>
+                <Text style={styles.balBadgeText}>USD</Text>
+              </View>
+            </View>
+
+            {/* ── Virtual Card Visual ── */}
             <LinearGradient
-              colors={[COLORS.navy, COLORS.navy]}
-              style={styles.balanceCard}
+              colors={['#1557D6', '#011240']}
+              style={styles.virtualCard}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             >
-              <Text style={styles.balLabel}>Available Balance</Text>
-              <Text style={styles.balAmount}>${balance.toFixed(2)}</Text>
-              <Text style={styles.balCoin}>USDC · US Dollar Coin</Text>
+              {/* decorative circles */}
+              <View style={styles.cardDec1} />
+              <View style={styles.cardDec2} />
 
-              {/* Wallet address — prominently displayed */}
-              <TouchableOpacity style={styles.addrRow} onPress={() => setAddrModal(true)}>
-                <View style={styles.addrBadge}>
-                  <Text style={styles.addrBadgeLabel}>Arc Wallet Address</Text>
-                  <Text style={styles.addrBadgeValue}>{shortAddr}</Text>
+              <View style={styles.cardTop}>
+                <Text style={styles.cardBrand}>TchotchoPay</Text>
+                <Text style={styles.cardChip}>▪▪▪▪</Text>
+              </View>
+              <Text style={styles.cardNumber}>•••• •••• •••• {shortAddr ? shortAddr.slice(-4) : '4242'}</Text>
+              <View style={styles.cardBottom}>
+                <View>
+                  <Text style={styles.cardMetaLabel}>BALANCE</Text>
+                  <Text style={styles.cardMetaVal}>${balance.toFixed(2)}</Text>
                 </View>
-                <Text style={styles.addrCopyHint}>👁 View</Text>
-              </TouchableOpacity>
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Text style={styles.cardMetaLabel}>NETWORK</Text>
+                  <Text style={styles.cardMetaVal}>VISA</Text>
+                </View>
+              </View>
             </LinearGradient>
 
             {/* ── Quick Actions ── */}
@@ -814,9 +832,33 @@ const styles = StyleSheet.create({
   sub: { fontSize: 13, color: COLORS.textLight, marginHorizontal: 20, marginBottom: 16 },
 
   // Balance card
-  balanceCard: { marginHorizontal: 20, borderRadius: 22, padding: 22, marginBottom: 16 },
-  balLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, fontWeight: '600', marginBottom: 4 },
-  balAmount: { color: '#fff', fontSize: 48, fontWeight: '800', letterSpacing: -1.5, marginBottom: 2 },
+  // Balance summary (cream)
+  balanceSummary: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    marginHorizontal: 20, marginBottom: 14,
+  },
+  balLabel: { fontSize: 12, fontWeight: '600', color: COLORS.textMid, marginBottom: 4 },
+  balAmount: { fontSize: 36, fontWeight: '800', color: COLORS.navy, letterSpacing: -1 },
+  balBadge: { backgroundColor: COLORS.navy, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
+  balBadgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+
+  // Virtual card
+  virtualCard: {
+    marginHorizontal: 20, borderRadius: 20, padding: 22, marginBottom: 16,
+    height: 185, overflow: 'hidden', position: 'relative',
+    shadowColor: '#1557D6', shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.35, shadowRadius: 24, elevation: 10,
+  },
+  cardDec1: { position: 'absolute', top: -60, right: -60, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.07)' },
+  cardDec2: { position: 'absolute', bottom: -80, left: -40, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(196,160,53,0.1)' },
+  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
+  cardBrand: { color: '#fff', fontSize: 16, fontWeight: '800', letterSpacing: 0.5 },
+  cardChip: { color: 'rgba(255,255,255,0.4)', fontSize: 14, letterSpacing: 2 },
+  cardNumber: { color: 'rgba(255,255,255,0.75)', fontSize: 15, fontWeight: '600', letterSpacing: 3, marginBottom: 20 },
+  cardBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  cardMetaLabel: { color: 'rgba(255,255,255,0.5)', fontSize: 9, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 2 },
+  cardMetaVal: { color: '#fff', fontSize: 14, fontWeight: '800' },
+
   balCoin: { color: 'rgba(255,255,255,0.65)', fontSize: 13, marginBottom: 18 },
 
   addrRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 12, padding: 12 },

@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+// LinearGradient available for card visual
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { getWallet, getExchangeRates } from '../services/api';
@@ -97,15 +98,23 @@ export default function HomeScreen({ navigation }) {
           </TouchableOpacity>
         </View>
 
-        {/* ── Balance Card ── */}
-        <View style={styles.balanceCard}>
-          {/* decorative circles */}
+        {/* ── Virtual Card ── */}
+        <LinearGradient
+          colors={['#1557D6', '#011240']}
+          style={styles.balanceCard}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+        >
           <View style={styles.dec1} />
           <View style={styles.dec2} />
 
-          <Text style={styles.balanceLabel}>Total Balance</Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+            <Text style={styles.balanceLabel}>TchotchoPay</Text>
+            <Text style={{ color: 'rgba(255,255,255,0.4)', fontSize: 13, letterSpacing: 2 }}>▪▪▪▪</Text>
+          </View>
+
           {loading
-            ? <ActivityIndicator color="#fff" size="large" style={{ marginVertical: 10 }} />
+            ? <ActivityIndicator color="#fff" size="large" style={{ marginVertical: 6 }} />
             : <Text style={styles.balanceAmount}>${balance.toFixed(2)}</Text>
           }
           {htgRate && (
@@ -125,7 +134,7 @@ export default function HomeScreen({ navigation }) {
               </TouchableOpacity>
             ))}
           </View>
-        </View>
+        </LinearGradient>
 
         {/* ── Live Rate Banner ── */}
         <View style={styles.rateBanner}>
@@ -210,17 +219,16 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
 
-  // Balance card
+  // Balance card (virtual card style)
   balanceCard: {
-    marginHorizontal: 16, borderRadius: 24, padding: 24,
-    backgroundColor: COLORS.navy,
+    marginHorizontal: 16, borderRadius: 24, padding: 22,
     overflow: 'hidden', position: 'relative',
-    shadowColor: COLORS.navy, shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.3, shadowRadius: 24, elevation: 10,
+    shadowColor: '#1557D6', shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.35, shadowRadius: 24, elevation: 10,
     marginBottom: 16,
   },
-  dec1: { position: 'absolute', top: -50, right: -50, width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(196,160,53,0.12)' },
-  dec2: { position: 'absolute', bottom: -60, left: -30, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.04)' },
+  dec1: { position: 'absolute', top: -50, right: -50, width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255,255,255,0.07)' },
+  dec2: { position: 'absolute', bottom: -60, left: -30, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(196,160,53,0.1)' },
   balanceLabel: { color: 'rgba(255,255,255,0.65)', fontSize: 12, fontWeight: '600', letterSpacing: 0.5, marginBottom: 4 },
   balanceAmount: { color: '#fff', fontSize: 46, fontWeight: '800', letterSpacing: -1, marginBottom: 4 },
   balanceSub: { color: 'rgba(255,255,255,0.55)', fontSize: 12, marginBottom: 24 },
