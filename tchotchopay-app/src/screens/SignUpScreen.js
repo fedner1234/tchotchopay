@@ -4,6 +4,7 @@ import {
   KeyboardAvoidingView, Platform, ScrollView, Alert, ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS } from '../theme/colors';
 import { WebView } from 'react-native-webview';
 import { useAuth } from '../context/AuthContext';
 
@@ -162,33 +163,33 @@ export default function SignUpScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#f8f9fa' },
+  safe: { flex: 1, backgroundColor: '#011240' },
   container: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 16, paddingBottom: 40 },
-  backBtn: { color: '#1055CC', fontSize: 16, fontWeight: '600' },
-  heading: { fontSize: 26, fontWeight: '800', color: '#2d3436', marginBottom: 4 },
-  sub: { fontSize: 14, color: '#636e72', marginBottom: 24 },
+  backBtn: { color: COLORS.gold, fontSize: 16, fontWeight: '600' },
+  heading: { fontSize: 26, fontWeight: '800', color: '#fff', marginBottom: 4 },
+  sub: { fontSize: 14, color: 'rgba(255,255,255,0.65)', marginBottom: 24 },
   row: { flexDirection: 'row', marginBottom: 0 },
-  label: { fontSize: 13, fontWeight: '600', color: '#636e72', marginBottom: 6, marginTop: 14 },
+  label: { fontSize: 13, fontWeight: '600', color: 'rgba(255,255,255,0.75)', marginBottom: 6, marginTop: 14 },
   input: {
-    borderWidth: 1.5, borderColor: '#dfe6e9', borderRadius: 12,
+    borderWidth: 1.5, borderColor: COLORS.border, borderRadius: 12,
     paddingHorizontal: 16, paddingVertical: 14, fontSize: 15,
-    color: '#2d3436', backgroundColor: '#fff',
+    color: '#011240', backgroundColor: COLORS.cream,
   },
-  terms: { fontSize: 12, color: '#636e72', marginTop: 16, lineHeight: 18 },
-  termsLink: { color: '#1055CC', fontWeight: '600' },
+  terms: { fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 16, lineHeight: 18 },
+  termsLink: { color: COLORS.gold, fontWeight: '600' },
   btn: {
-    backgroundColor: '#1055CC', borderRadius: 14, paddingVertical: 16,
+    backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16,
     alignItems: 'center', marginTop: 24,
   },
-  btnText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  btnText: { color: '#011240', fontSize: 17, fontWeight: '800' },
   footer: { flexDirection: 'row', justifyContent: 'center', marginTop: 20 },
-  footerText: { color: '#636e72', fontSize: 15 },
-  link: { color: '#1055CC', fontSize: 15, fontWeight: '700' },
+  footerText: { color: 'rgba(255,255,255,0.65)', fontSize: 15 },
+  link: { color: COLORS.gold, fontSize: 15, fontWeight: '700' },
   kycHeader: {
     flexDirection: 'row', alignItems: 'center', padding: 16,
     borderBottomWidth: 1, borderBottomColor: '#f0f0f0',
   },
-  kycTitle: { fontSize: 18, fontWeight: '700', marginLeft: 16, color: '#2d3436' },
+  kycTitle: { fontSize: 18, fontWeight: '700', marginLeft: 16, color: COLORS.navy },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  loadingText: { marginTop: 16, color: '#636e72', fontSize: 15 },
+  loadingText: { marginTop: 16, color: COLORS.textMid, fontSize: 15 },
 });

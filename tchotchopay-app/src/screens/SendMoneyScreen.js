@@ -15,7 +15,7 @@ import { COLORS } from '../theme/colors';
 const PROVIDERS = [
   { id: 'moncash', name: 'MonCash', emoji: '📱', color: '#00A651' },
   { id: 'natcash', name: 'NatCash', emoji: '📲', color: '#003087' },
-  { id: 'wallet',  name: 'USDC Wallet', emoji: '💳', color: COLORS.primary },
+  { id: 'wallet',  name: 'USDC Wallet', emoji: '💳', color: COLORS.navy },
 ];
 
 const RECENT = [
@@ -182,7 +182,7 @@ export default function SendMoneyScreen({ navigation }) {
           <Text style={styles.sendBtnText}>Send Again</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.navigate('Home')} style={{ marginTop: 16 }}>
-          <Text style={{ color: COLORS.primary, fontWeight: '600' }}>Back to Home</Text>
+          <Text style={{ color: COLORS.navy, fontWeight: '600' }}>Back to Home</Text>
         </TouchableOpacity>
       </SafeAreaView>
     );
@@ -238,12 +238,12 @@ export default function SendMoneyScreen({ navigation }) {
                 onPress={() => {
                   const addr = walletAddrInput.trim();
                   setWalletAddr(addr);
-                  setRecipient({ initials: '💳', name: `${addr.slice(0, 6)}…${addr.slice(-4)}`, phone: '', color: COLORS.primary });
+                  setRecipient({ initials: '💳', name: `${addr.slice(0, 6)}…${addr.slice(-4)}`, phone: '', color: COLORS.navy });
                   setStep('amount');
                 }}
               >
                 <Text style={{ fontSize: 22, marginRight: 12 }}>✅</Text>
-                <Text style={{ color: COLORS.primary, fontWeight: '700', fontSize: 15 }}>Confirm Address & Continue</Text>
+                <Text style={{ color: COLORS.navy, fontWeight: '700', fontSize: 15 }}>Confirm Address & Continue</Text>
               </TouchableOpacity>
               <View style={styles.walletAddrTip}>
                 <Text style={styles.walletAddrTipText}>💡 Paste the recipient's Tchotcho Pay or compatible wallet address. Double-check before sending — transfers cannot be reversed.</Text>
@@ -273,12 +273,12 @@ export default function SendMoneyScreen({ navigation }) {
               <TouchableOpacity
                 style={styles.newRecipientBtn}
                 onPress={() => {
-                  setRecipient({ initials: '?', name: 'New Recipient', phone: '+509', color: COLORS.primary });
+                  setRecipient({ initials: '?', name: 'New Recipient', phone: '+509', color: COLORS.navy });
                   setStep('amount');
                 }}
               >
                 <Text style={{ fontSize: 22, marginRight: 12 }}>➕</Text>
-                <Text style={{ color: COLORS.primary, fontWeight: '700', fontSize: 15 }}>{t.enterPhone || 'Enter phone number'}</Text>
+                <Text style={{ color: COLORS.navy, fontWeight: '700', fontSize: 15 }}>{t.enterPhone || 'Enter phone number'}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -298,7 +298,7 @@ export default function SendMoneyScreen({ navigation }) {
         <View style={styles.amountSection}>
           <Text style={styles.sendingToLabel}>Sending to</Text>
           <View style={styles.recipientPill}>
-            <View style={[styles.pillAvatar, { backgroundColor: recipient?.color || COLORS.primary }]}>
+            <View style={[styles.pillAvatar, { backgroundColor: recipient?.color || COLORS.navy }]}>
               <Text style={styles.pillInitials}>{recipient?.initials}</Text>
             </View>
             <Text style={styles.pillName}>{recipient?.name}</Text>
@@ -343,7 +343,7 @@ export default function SendMoneyScreen({ navigation }) {
 
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
         {/* Summary */}
-        <LinearGradient colors={[COLORS.navy, COLORS.primary]} style={styles.summaryCard} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+        <LinearGradient colors={['#011240', '#1557D6']} style={styles.summaryCard} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
           <Text style={styles.summaryLabel}>You're sending</Text>
           <Text style={styles.summaryAmount}>${amount.toFixed(2)}</Text>
           <Text style={styles.summarySub}>
@@ -391,7 +391,7 @@ export default function SendMoneyScreen({ navigation }) {
           <View style={styles.payPanel}>
             <Text style={styles.payPanelTitle}>💳 Pay from USDC Wallet</Text>
             {walletBalance === null ? (
-              <ActivityIndicator color={COLORS.primary} style={{ marginVertical: 12 }} />
+              <ActivityIndicator color={COLORS.navy} style={{ marginVertical: 12 }} />
             ) : (
               <>
                 <View style={styles.balanceRow}>
@@ -412,7 +412,7 @@ export default function SendMoneyScreen({ navigation }) {
                 )}
                 {provider === 'wallet' && walletAddr ? (
                   <View style={[styles.warningBox, { backgroundColor: '#EFF6FF', marginTop: 8 }]}>
-                    <Text style={[styles.warningText, { color: COLORS.primary }]}>
+                    <Text style={[styles.warningText, { color: COLORS.navy }]}>
                       📤 Sending to: {walletAddr.slice(0, 10)}…{walletAddr.slice(-6)}
                     </Text>
                   </View>
@@ -461,29 +461,29 @@ export default function SendMoneyScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: COLORS.bgPage },
-  topBar: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 16 },
-  screenTitle: { fontSize: 26, fontWeight: '800', color: COLORS.textDark },
-  screenSub: { fontSize: 13, color: COLORS.textLight, marginTop: 2 },
+  safe: { flex: 1, backgroundColor: COLORS.cream },
+  topBar: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16 },
+  screenTitle: { fontSize: 24, fontWeight: '800', color: COLORS.navy },
+  screenSub: { fontSize: 13, color: COLORS.textMid, marginTop: 2 },
 
   providerRow: { flexDirection: 'row', paddingHorizontal: 20, gap: 8, marginBottom: 20 },
   providerChip: {
     flex: 1, flexDirection: 'column', alignItems: 'center', gap: 4,
-    backgroundColor: '#fff', borderRadius: 14, padding: 12,
-    borderWidth: 1.5, borderColor: '#E5E7EB',
+    backgroundColor: COLORS.white, borderRadius: 14, padding: 12,
+    borderWidth: 1.5, borderColor: COLORS.border,
   },
   providerLabel: { fontSize: 11, color: COLORS.textMid, fontWeight: '600', textAlign: 'center' },
 
   sectionLabel: { fontSize: 12, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.8, marginHorizontal: 24, marginBottom: 10 },
-  contactRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', marginHorizontal: 20, borderRadius: 14, padding: 14, marginBottom: 8 },
+  contactRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.white, marginHorizontal: 20, borderRadius: 14, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: COLORS.border },
   contactAvatar: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center', marginRight: 14 },
   contactInitials: { color: '#fff', fontWeight: '800', fontSize: 16 },
-  contactName: { fontSize: 15, fontWeight: '600', color: COLORS.textDark },
+  contactName: { fontSize: 15, fontWeight: '600', color: COLORS.navy },
   contactPhone: { fontSize: 12, color: COLORS.textLight, marginTop: 2 },
-  newRecipientBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', marginHorizontal: 20, borderRadius: 14, padding: 16, borderWidth: 1.5, borderColor: COLORS.primary, marginBottom: 20 },
+  newRecipientBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF7ED', marginHorizontal: 20, borderRadius: 14, padding: 16, borderWidth: 1.5, borderColor: COLORS.gold, marginBottom: 20 },
 
   // Wallet address input
-  walletAddrInputBox: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, borderWidth: 1.5, borderColor: COLORS.primary, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: '#fff', marginBottom: 4 },
+  walletAddrInputBox: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, borderWidth: 1.5, borderColor: COLORS.gold, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: '#fff', marginBottom: 4 },
   walletAddrInputIcon: { fontSize: 22, marginRight: 10 },
   walletAddrInputField: { flex: 1, fontSize: 14, color: COLORS.textDark, fontFamily: 'monospace' },
   walletAddrTip: { marginHorizontal: 20, marginTop: 16, backgroundColor: '#FFFBEB', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#FDE68A' },
@@ -491,19 +491,19 @@ const styles = StyleSheet.create({
 
   // Amount step
   backBtn: { padding: 20, paddingBottom: 0 },
-  backArrow: { fontSize: 24, color: COLORS.textDark },
+  backArrow: { fontSize: 24, color: COLORS.navy },
   amountSection: { alignItems: 'center', paddingTop: 16, paddingBottom: 12 },
   sendingToLabel: { fontSize: 13, color: COLORS.textLight, marginBottom: 12 },
   recipientPill: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 50, paddingVertical: 8, paddingHorizontal: 16, gap: 10, borderWidth: 1, borderColor: '#E5E7EB', marginBottom: 24 },
   pillAvatar: { width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
   pillInitials: { color: '#fff', fontWeight: '800', fontSize: 13 },
   pillName: { fontSize: 14, fontWeight: '600', color: COLORS.textDark },
-  amountDisplay: { fontSize: 60, fontWeight: '800', color: COLORS.textDark, letterSpacing: -2 },
+  amountDisplay: { fontSize: 60, fontWeight: '800', color: COLORS.navy, letterSpacing: -2 },
   amountUsdc: { fontSize: 15, color: COLORS.textLight, marginTop: 4 },
   amountRate: { fontSize: 12, color: COLORS.textLight, marginTop: 4 },
   numpad: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 20, marginTop: 8 },
-  numKey: { width: '33.333%', height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', borderWidth: 0.5, borderColor: '#E5E7EB' },
-  numKeyText: { fontSize: 24, fontWeight: '500', color: COLORS.textDark },
+  numKey: { width: '33.333%', height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white, borderWidth: 0.5, borderColor: COLORS.border },
+  numKeyText: { fontSize: 24, fontWeight: '500', color: COLORS.navy },
 
   // Payment step
   summaryCard: { marginHorizontal: 20, borderRadius: 20, padding: 22, marginTop: 12, marginBottom: 20, overflow: 'hidden' },
@@ -515,33 +515,33 @@ const styles = StyleSheet.create({
   summaryDetailVal: { color: '#fff', fontSize: 13 },
 
   payLabel: { fontSize: 13, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.8, marginHorizontal: 24, marginBottom: 10 },
-  payTabs: { flexDirection: 'row', marginHorizontal: 20, marginBottom: 12, backgroundColor: '#F3F4F6', borderRadius: 14, padding: 4 },
+  payTabs: { flexDirection: 'row', marginHorizontal: 20, marginBottom: 12, backgroundColor: COLORS.border, borderRadius: 14, padding: 4 },
   payTab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 10 },
   payTabActive: { backgroundColor: '#fff', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
   payTabEmoji: { fontSize: 18 },
   payTabLabel: { fontSize: 13, fontWeight: '600', color: COLORS.textMid },
-  payTabLabelActive: { color: COLORS.primary },
+  payTabLabelActive: { color: COLORS.navy },
 
-  payPanel: { marginHorizontal: 20, backgroundColor: '#fff', borderRadius: 16, padding: 20, marginBottom: 20, borderWidth: 1, borderColor: '#E5E7EB' },
-  payPanelTitle: { fontSize: 15, fontWeight: '700', color: COLORS.textDark, marginBottom: 12 },
+  payPanel: { marginHorizontal: 20, backgroundColor: COLORS.white, borderRadius: 16, padding: 20, marginBottom: 20, borderWidth: 1, borderColor: COLORS.border },
+  payPanelTitle: { fontSize: 15, fontWeight: '700', color: COLORS.navy, marginBottom: 12 },
   payPanelDesc: { fontSize: 13, color: COLORS.textMid, lineHeight: 20, marginBottom: 14 },
   payPanelNote: { fontSize: 11, color: COLORS.textLight, marginTop: 10 },
   balanceRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   balanceLabel: { fontSize: 13, color: COLORS.textMid },
-  balanceVal: { fontSize: 17, fontWeight: '800', color: COLORS.primary },
+  balanceVal: { fontSize: 17, fontWeight: '800', color: COLORS.gold },
   warningBox: { backgroundColor: '#FEF2F2', borderRadius: 10, padding: 12, marginTop: 6 },
   warningText: { fontSize: 12, color: '#EF4444', lineHeight: 18 },
   cardIcons: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 },
-  cardIconChip: { backgroundColor: '#F3F4F6', borderRadius: 6, paddingVertical: 4, paddingHorizontal: 8 },
+  cardIconChip: { backgroundColor: COLORS.cream, borderRadius: 6, paddingVertical: 4, paddingHorizontal: 8 },
   cardIconText: { fontSize: 11, fontWeight: '600', color: COLORS.textMid },
 
   // Send/CTA
-  sendBtn: { backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginHorizontal: 20, marginTop: 8 },
+  sendBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginHorizontal: 20, marginTop: 8 },
   sendBtnLarge: { marginBottom: 12 },
-  sendBtnText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  sendBtnText: { color: COLORS.navy, fontSize: 17, fontWeight: '800' },
 
   // Success
-  successTitle: { fontSize: 28, fontWeight: '800', color: COLORS.textDark, marginBottom: 10, textAlign: 'center' },
+  successTitle: { fontSize: 28, fontWeight: '800', color: COLORS.navy, marginBottom: 10, textAlign: 'center' },
   successSub: { fontSize: 15, color: COLORS.textMid, textAlign: 'center', lineHeight: 22 },
   txRef: { fontSize: 12, color: COLORS.textLight, marginTop: 8, marginBottom: 24 },
 });

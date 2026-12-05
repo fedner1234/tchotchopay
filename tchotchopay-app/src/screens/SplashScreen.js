@@ -17,7 +17,7 @@ export default function SplashScreen({ navigation }) {
   }, []);
 
   return (
-    <LinearGradient colors={['#00AEEF', '#020B2D']} style={styles.container}>
+    <LinearGradient colors={['#011240', '#010b28']} style={styles.container}>
       <Animated.View style={[styles.inner, { transform: [{ scale }], opacity }]}>
         <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
         <Text style={styles.tagline}>lajan an nan men nou</Text>

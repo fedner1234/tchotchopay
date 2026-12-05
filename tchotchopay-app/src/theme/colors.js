@@ -1,23 +1,26 @@
-// TchotchoPay Brand Colors — matched exactly from tchotchopay.com
+// TchotchoPay Brand Colors — matched to designer's cream/navy/gold system
 export const COLORS = {
-  // Primary brand blues
-  primary:     '#1055CC',   // main buttons, links, active tab
-  navy:        '#0A1F6E',   // balance card dark end, section bg
-  deepNavy:    '#020B2D',   // deepest background (hero)
+  // Core brand
+  navy:        '#011240',   // primary navy — headers, cards, text
+  cream:       '#FFF7ED',   // page background
+  gold:        '#C4A035',   // primary CTA buttons, accents
+  blue:        '#1557D6',   // secondary links, active states
 
-  // Accent
-  cyan:        '#00AEEF',   // highlights, icons
-
-  // Backgrounds
-  bgLight:     '#F0F4FF',   // light card/section bg
-  bgWhite:     '#FFFFFF',
-  bgPage:      '#F3F4F6',   // app page background
+  // Surfaces
+  white:       '#FFFFFF',
+  bgPage:      '#FFF7ED',   // cream — app background
+  bgCard:      '#FFFFFF',   // white cards on cream
+  bgSection:   '#F5EFE4',   // slightly darker cream for sections
 
   // Text
-  textDark:    '#020B2D',
-  textMid:     '#374151',
-  textLight:   '#9CA3AF',
+  textDark:    '#011240',   // navy — primary text
+  textMid:     '#5C6780',   // muted — secondary text
+  textLight:   '#9aabc8',   // light — placeholders, hints
   textWhite:   '#FFFFFF',
+
+  // Input / borders
+  border:      '#E8DFD0',   // warm cream border
+  inputBg:     '#FFFFFF',
 
   // Status
   success:     '#10B981',
@@ -25,7 +28,14 @@ export const COLORS = {
   warning:     '#F59E0B',
 
   // Tab bar
-  tabActive:   '#1055CC',
-  tabInactive: '#9CA3AF',
-  tabBorder:   '#E5E7EB',
+  tabActive:   '#011240',
+  tabInactive: '#9aabc8',
+  tabBorder:   '#E8DFD0',
+
+  // Legacy aliases (keep existing screens working)
+  primary:     '#1557D6',
+  deepNavy:    '#010b28',
+  cyan:        '#C4A035',   // mapped to gold
+  bgLight:     '#FFF7ED',
+  bgWhite:     '#FFFFFF',
 };

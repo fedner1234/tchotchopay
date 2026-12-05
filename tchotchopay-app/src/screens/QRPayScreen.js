@@ -25,7 +25,7 @@ function QRCode({ value, size = 240, color = '#020B2D', bg = '#fff' }) {
     }
   }, [value]);
 
-  if (!matrix) return <Text style={{ color: COLORS.textLight }}>QR unavailable</Text>;
+  if (!matrix) return <Text style={{ color: COLORS.textMid }}>QR unavailable</Text>;
 
   const { grid, dim } = matrix;
   const cell = size / dim;
@@ -152,51 +152,51 @@ export default function QRPayScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: COLORS.bgPage },
+  safe: { flex: 1, backgroundColor: COLORS.cream },
   container: { paddingHorizontal: 20, paddingBottom: 20 },
 
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 8 },
   backBtn: { width: 40, height: 40, justifyContent: 'center' },
-  backArrow: { fontSize: 24, color: COLORS.textDark },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.textDark },
-  subtitle: { textAlign: 'center', fontSize: 14, color: COLORS.textLight, marginBottom: 20 },
+  backArrow: { fontSize: 24, color: COLORS.navy },
+  title: { fontSize: 20, fontWeight: '800', color: COLORS.navy },
+  subtitle: { textAlign: 'center', fontSize: 14, color: COLORS.textMid, marginBottom: 20 },
 
   // QR Card
   qrCard: {
-    backgroundColor: '#fff', borderRadius: 24, padding: 24, alignItems: 'center',
-    borderWidth: 1, borderColor: '#E5E7EB',
+    backgroundColor: COLORS.white, borderRadius: 24, padding: 24, alignItems: 'center',
+    borderWidth: 1, borderColor: COLORS.border,
     shadowColor: '#000', shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06, shadowRadius: 12, elevation: 4,
     marginBottom: 16,
   },
-  avatar: { width: 64, height: 64, borderRadius: 32, backgroundColor: COLORS.primary, justifyContent: 'center', alignItems: 'center', marginBottom: 10 },
+  avatar: { width: 64, height: 64, borderRadius: 32, backgroundColor: COLORS.navy, justifyContent: 'center', alignItems: 'center', marginBottom: 10 },
   avatarText: { color: '#fff', fontSize: 24, fontWeight: '800' },
-  displayName: { fontSize: 18, fontWeight: '800', color: COLORS.textDark },
-  displayId: { fontSize: 13, color: COLORS.textLight, marginBottom: 20, marginTop: 2 },
+  displayName: { fontSize: 18, fontWeight: '800', color: COLORS.navy },
+  displayId: { fontSize: 13, color: COLORS.textMid, marginBottom: 20, marginTop: 2 },
 
   qrWrapper: { position: 'relative', alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   qrCenter: {
     position: 'absolute', width: 40, height: 40, borderRadius: 8,
-    backgroundColor: COLORS.primary, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: COLORS.navy, alignItems: 'center', justifyContent: 'center',
     borderWidth: 3, borderColor: '#fff',
   },
   qrCenterText: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  scanLabel: { fontSize: 13, color: COLORS.textLight, fontWeight: '600' },
+  scanLabel: { fontSize: 13, color: COLORS.textMid, fontWeight: '600' },
 
   // Hint
-  hintRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', borderRadius: 12, padding: 14, marginBottom: 16, gap: 10 },
+  hintRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.bgSection, borderRadius: 12, padding: 14, marginBottom: 16, gap: 10 },
   hintIcon: { fontSize: 18 },
-  hintText: { flex: 1, fontSize: 13, color: COLORS.primary, fontWeight: '600' },
+  hintText: { flex: 1, fontSize: 13, color: COLORS.navy, fontWeight: '600' },
 
   // Buttons
-  shareBtn: { backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 10 },
+  shareBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 10 },
   shareBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  copyBtn: { backgroundColor: '#fff', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 20, borderWidth: 1.5, borderColor: '#E5E7EB' },
-  copyBtnText: { color: COLORS.textDark, fontSize: 16, fontWeight: '700' },
+  copyBtn: { backgroundColor: COLORS.white, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 20, borderWidth: 1.5, borderColor: COLORS.border },
+  copyBtnText: { color: COLORS.navy, fontSize: 16, fontWeight: '700' },
 
   // How it works
-  howSection: { backgroundColor: '#fff', borderRadius: 16, padding: 20, borderWidth: 1, borderColor: '#E5E7EB' },
-  howTitle: { fontSize: 15, fontWeight: '800', color: COLORS.textDark, marginBottom: 14 },
+  howSection: { backgroundColor: COLORS.white, borderRadius: 16, padding: 20, borderWidth: 1, borderColor: COLORS.border },
+  howTitle: { fontSize: 15, fontWeight: '800', color: COLORS.navy, marginBottom: 14 },
   howRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 12 },
   howEmoji: { fontSize: 20, width: 28 },
   howText: { flex: 1, fontSize: 13, color: COLORS.textMid, lineHeight: 18 },

@@ -39,7 +39,7 @@ function MiniQR({ value, size = 180 }) {
     );
   } catch {
     return (
-      <View style={{ width: size, height: size, backgroundColor: '#F3F4F6', borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: size, height: size, backgroundColor: COLORS.cream, borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: 11, color: '#9CA3AF', textAlign: 'center' }}>QR unavailable</Text>
       </View>
     );
@@ -285,7 +285,7 @@ export default function WalletScreen({ route }) {
     <SafeAreaView style={styles.safe}>
       <ScrollView
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={COLORS.primary} />
+          <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={COLORS.navy} />
         }
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 48 }}
@@ -294,12 +294,12 @@ export default function WalletScreen({ route }) {
         <Text style={styles.sub}>USDC · Digital Dollar Wallet</Text>
 
         {loading ? (
-          <ActivityIndicator color={COLORS.primary} size="large" style={{ marginTop: 60 }} />
+          <ActivityIndicator color={COLORS.navy} size="large" style={{ marginTop: 60 }} />
         ) : (
           <>
             {/* ── Balance Card ── */}
             <LinearGradient
-              colors={[COLORS.navy, COLORS.primary]}
+              colors={[COLORS.navy, COLORS.navy]}
               style={styles.balanceCard}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
@@ -373,7 +373,7 @@ export default function WalletScreen({ route }) {
               <Text style={styles.savingsSub}>Keep your value. USDC = $1 always.</Text>
               <View style={styles.savingsBar}>
                 <LinearGradient
-                  colors={[COLORS.primary, COLORS.cyan]}
+                  colors={[COLORS.navy, COLORS.cyan]}
                   start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                   style={[styles.savingsFill, { width: `${Math.min((balance / 1000) * 100, 100)}%` }]}
                 />
@@ -442,7 +442,7 @@ export default function WalletScreen({ route }) {
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Cash Out 🏦</Text>
             <Text style={styles.modalSub}>
-              Balance: <Text style={{ color: COLORS.primary, fontWeight: '800' }}>${balance.toFixed(2)} USDC</Text>
+              Balance: <Text style={{ color: COLORS.gold, fontWeight: '800' }}>${balance.toFixed(2)} USDC</Text>
             </Text>
 
             {/* Method selector */}
@@ -489,7 +489,7 @@ export default function WalletScreen({ route }) {
                 <TouchableOpacity style={styles.coMethodCardSavings} onPress={() => setCashOutModal(false)}>
                   <Text style={styles.coMethodEmoji}>💎</Text>
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.coMethodName, { color: COLORS.primary }]}>Keep as USDC</Text>
+                    <Text style={[styles.coMethodName, { color: COLORS.navy }]}>Keep as USDC</Text>
                     <Text style={styles.coMethodDesc}>Hold your digital dollars — no fees, no loss of value</Text>
                   </View>
                 </TouchableOpacity>
@@ -694,7 +694,7 @@ export default function WalletScreen({ route }) {
             {fundsTab === 'ach' && (
               <>
                 {bankLoading ? (
-                  <ActivityIndicator color={COLORS.primary} size="large" style={{ marginVertical: 24 }} />
+                  <ActivityIndicator color={COLORS.navy} size="large" style={{ marginVertical: 24 }} />
                 ) : linkedBank ? (
                   <>
                     {/* Linked bank card */}
@@ -744,7 +744,7 @@ export default function WalletScreen({ route }) {
                     </TouchableOpacity>
 
                     <TouchableOpacity onPress={handleConnectBank} style={{ alignItems: 'center', marginTop: 12 }}>
-                      <Text style={{ color: COLORS.primary, fontSize: 13, fontWeight: '600' }}>Change bank account</Text>
+                      <Text style={{ color: COLORS.gold, fontSize: 13, fontWeight: '600' }}>Change bank account</Text>
                     </TouchableOpacity>
                   </>
                 ) : (
@@ -808,9 +808,9 @@ export default function WalletScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#F8FAFF' },
+  safe: { flex: 1, backgroundColor: COLORS.cream },
 
-  heading: { fontSize: 26, fontWeight: '800', color: COLORS.textDark, marginHorizontal: 20, marginTop: 16, marginBottom: 2 },
+  heading: { fontSize: 26, fontWeight: '800', color: COLORS.navy, marginHorizontal: 20, marginTop: 16, marginBottom: 2 },
   sub: { fontSize: 13, color: COLORS.textLight, marginHorizontal: 20, marginBottom: 16 },
 
   // Balance card
@@ -827,42 +827,42 @@ const styles = StyleSheet.create({
 
   // Actions
   actionRow: { flexDirection: 'row', marginHorizontal: 20, marginBottom: 20, gap: 10 },
-  actionBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: '#E5E7EB' },
+  actionBtn: { flex: 1, backgroundColor: COLORS.white, borderRadius: 14, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: COLORS.border },
   actionEmoji: { fontSize: 20, marginBottom: 4 },
   actionLabel: { fontSize: 10, fontWeight: '700', color: COLORS.textMid },
 
   // Wallet address card
-  walletAddrCard: { marginHorizontal: 20, backgroundColor: '#fff', borderRadius: 18, padding: 18, marginBottom: 20, borderWidth: 1.5, borderColor: '#E5E7EB' },
+  walletAddrCard: { marginHorizontal: 20, backgroundColor: COLORS.white, borderRadius: 18, padding: 18, marginBottom: 20, borderWidth: 1.5, borderColor: COLORS.border },
   walletAddrHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
-  walletAddrTitle: { fontSize: 15, fontWeight: '700', color: COLORS.textDark },
-  chainBadge: { backgroundColor: COLORS.primary, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
+  walletAddrTitle: { fontSize: 15, fontWeight: '700', color: COLORS.navy },
+  chainBadge: { backgroundColor: COLORS.navy, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
   chainBadgeText: { color: '#fff', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
   walletAddrDesc: { fontSize: 12, color: COLORS.textLight, marginBottom: 12, lineHeight: 18 },
-  addrFullBox: { backgroundColor: '#F8FAFF', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: '#E5E7EB', marginBottom: 12 },
+  addrFullBox: { backgroundColor: COLORS.cream, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: COLORS.border, marginBottom: 12 },
   addrLabel: { fontSize: 10, color: COLORS.textLight, fontWeight: '600', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 },
-  addrFull: { fontSize: 12, color: COLORS.textDark, fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace', lineHeight: 20, letterSpacing: 0.3 },
+  addrFull: { fontSize: 12, color: COLORS.navy, fontFamily: Platform.OS === 'ios' ? 'Courier New' : 'monospace', lineHeight: 20, letterSpacing: 0.3 },
   addrActions: { flexDirection: 'row', gap: 8 },
-  addrActionBtn: { flex: 1, backgroundColor: '#F3F4F6', borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
-  addrActionQR: { backgroundColor: COLORS.primary },
-  addrActionText: { fontSize: 12, fontWeight: '700', color: COLORS.textDark },
+  addrActionBtn: { flex: 1, backgroundColor: COLORS.cream, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
+  addrActionQR: { backgroundColor: COLORS.gold },
+  addrActionText: { fontSize: 12, fontWeight: '700', color: COLORS.navy },
 
   // Savings
-  savingsCard: { marginHorizontal: 20, backgroundColor: '#fff', borderRadius: 16, padding: 18, marginBottom: 20, borderWidth: 1, borderColor: '#E5E7EB' },
-  savingsTitle: { fontSize: 15, fontWeight: '700', color: COLORS.textDark, marginBottom: 4 },
+  savingsCard: { marginHorizontal: 20, backgroundColor: COLORS.white, borderRadius: 16, padding: 18, marginBottom: 20, borderWidth: 1, borderColor: COLORS.border },
+  savingsTitle: { fontSize: 15, fontWeight: '700', color: COLORS.navy, marginBottom: 4 },
   savingsSub: { fontSize: 12, color: COLORS.textLight, marginBottom: 12 },
-  savingsBar: { height: 8, backgroundColor: '#F3F4F6', borderRadius: 8, overflow: 'hidden', marginBottom: 8 },
+  savingsBar: { height: 8, backgroundColor: COLORS.cream, borderRadius: 8, overflow: 'hidden', marginBottom: 8 },
   savingsFill: { height: '100%', borderRadius: 8, minWidth: 8 },
   savingsGoal: { fontSize: 12, color: COLORS.textMid, fontWeight: '600' },
 
   // Transactions
-  sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.textDark, marginHorizontal: 20, marginBottom: 12 },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: COLORS.navy, marginHorizontal: 20, marginBottom: 12 },
   emptyBox: { alignItems: 'center', padding: 32 },
   emptyEmoji: { fontSize: 40, marginBottom: 8 },
   emptyText: { fontSize: 16, fontWeight: '700', color: COLORS.textMid },
   emptySub: { fontSize: 13, color: COLORS.textLight, marginTop: 4 },
-  txRow: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, backgroundColor: '#fff', borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: '#F3F4F6' },
+  txRow: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, backgroundColor: COLORS.white, borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: COLORS.cream },
   txIcon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  txDesc: { fontSize: 14, fontWeight: '600', color: COLORS.textDark },
+  txDesc: { fontSize: 14, fontWeight: '600', color: COLORS.navy },
   txDate: { fontSize: 11, color: COLORS.textLight, marginTop: 2 },
   txAmt: { fontSize: 15, fontWeight: '800' },
   txOut: { color: '#EF4444' },
@@ -870,63 +870,63 @@ const styles = StyleSheet.create({
 
   // Modals
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
-  modalCard: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingBottom: 40 },
-  modalTitle: { fontSize: 20, fontWeight: '800', color: COLORS.textDark, marginBottom: 4 },
+  modalCard: { backgroundColor: COLORS.white, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, paddingBottom: 40 },
+  modalTitle: { fontSize: 20, fontWeight: '800', color: COLORS.navy, marginBottom: 4 },
   modalSub: { fontSize: 13, color: COLORS.textLight, marginBottom: 20 },
 
-  fundsTabs: { flexDirection: 'row', backgroundColor: '#F3F4F6', borderRadius: 12, padding: 4, marginBottom: 20 },
+  fundsTabs: { flexDirection: 'row', backgroundColor: COLORS.cream, borderRadius: 12, padding: 4, marginBottom: 20 },
   fundsTab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 11, borderRadius: 9 },
-  fundsTabActive: { backgroundColor: '#fff', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
+  fundsTabActive: { backgroundColor: COLORS.white, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
   fundsTabEmoji: { fontSize: 16 },
   fundsTabLabel: { fontSize: 12, fontWeight: '600', color: COLORS.textMid },
-  fundsTabLabelActive: { color: COLORS.primary },
+  fundsTabLabelActive: { color: COLORS.navy },
 
   label: { fontSize: 12, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 },
-  amtRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 14, marginBottom: 12 },
+  amtRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: COLORS.border, borderRadius: 12, paddingHorizontal: 14, marginBottom: 12 },
   dollarSign: { fontSize: 22, color: COLORS.textMid, marginRight: 4 },
-  amtInput: { flex: 1, fontSize: 28, fontWeight: '700', color: COLORS.textDark, paddingVertical: 14 },
+  amtInput: { flex: 1, fontSize: 28, fontWeight: '700', color: COLORS.navy, paddingVertical: 14 },
   quickRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  quickBtn: { flex: 1, paddingVertical: 10, backgroundColor: '#F3F4F6', borderRadius: 10, alignItems: 'center' },
-  quickBtnActive: { backgroundColor: COLORS.primary },
-  quickBtnText: { fontSize: 14, fontWeight: '700', color: COLORS.textDark },
+  quickBtn: { flex: 1, paddingVertical: 10, backgroundColor: COLORS.cream, borderRadius: 10, alignItems: 'center' },
+  quickBtnActive: { backgroundColor: COLORS.gold },
+  quickBtnText: { fontSize: 14, fontWeight: '700', color: COLORS.navy },
   cardNote: { fontSize: 11, color: COLORS.textLight, textAlign: 'center', marginBottom: 16 },
-  addBtn: { backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
+  addBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
   addBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 
   // ACH / Bank
   bankCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F0FDF4', borderRadius: 14, padding: 14, marginBottom: 16, borderWidth: 1, borderColor: '#BBF7D0', gap: 12 },
   bankIconBox: { width: 44, height: 44, backgroundColor: '#DCFCE7', borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  bankName: { fontSize: 14, fontWeight: '700', color: COLORS.textDark },
+  bankName: { fontSize: 14, fontWeight: '700', color: COLORS.navy },
   bankMask: { fontSize: 12, color: COLORS.textLight, marginTop: 2 },
   bankLinkedBadge: { backgroundColor: '#10B981', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   bankLinkedText: { color: '#fff', fontSize: 11, fontWeight: '700' },
   bankEmptyBox: { alignItems: 'center', paddingVertical: 16, marginBottom: 8 },
-  bankEmptyTitle: { fontSize: 18, fontWeight: '800', color: COLORS.textDark, marginBottom: 8 },
+  bankEmptyTitle: { fontSize: 18, fontWeight: '800', color: COLORS.navy, marginBottom: 8 },
   bankEmptyDesc: { fontSize: 13, color: COLORS.textLight, textAlign: 'center', lineHeight: 20 },
-  achInfoBox: { backgroundColor: '#F8FAFF', borderRadius: 12, padding: 14, marginBottom: 16, gap: 6 },
+  achInfoBox: { backgroundColor: COLORS.cream, borderRadius: 12, padding: 14, marginBottom: 16, gap: 6 },
   achInfoText: { fontSize: 12, color: COLORS.textMid, lineHeight: 20 },
 
   usdcDesc: { fontSize: 13, color: COLORS.textMid, lineHeight: 20, marginBottom: 16 },
-  qrCenter: { alignItems: 'center', marginBottom: 16, padding: 12, backgroundColor: '#F8FAFF', borderRadius: 16 },
+  qrCenter: { alignItems: 'center', marginBottom: 16, padding: 12, backgroundColor: COLORS.cream, borderRadius: 16 },
 
   modalBtnRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  modalBtn: { flex: 1, backgroundColor: '#F3F4F6', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
-  modalBtnShare: { backgroundColor: COLORS.primary },
-  modalBtnText: { fontSize: 14, fontWeight: '700', color: COLORS.textDark },
+  modalBtn: { flex: 1, backgroundColor: COLORS.cream, borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  modalBtnShare: { backgroundColor: COLORS.gold },
+  modalBtnText: { fontSize: 14, fontWeight: '700', color: COLORS.navy },
 
   closeBtn: { alignItems: 'center', paddingVertical: 14 },
   closeBtnText: { fontSize: 15, color: COLORS.textLight, fontWeight: '600' },
 
   // Cash Out
   coMethodTitle: { fontSize: 13, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 12 },
-  coMethodCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F8FAFF', borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#E5E7EB', gap: 12 },
-  coMethodCardSavings: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#BFDBFE', gap: 12 },
+  coMethodCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.cream, borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: COLORS.border, gap: 12 },
+  coMethodCardSavings: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.bgSection, borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#BFDBFE', gap: 12 },
   coMethodEmoji: { fontSize: 28 },
-  coMethodName: { fontSize: 15, fontWeight: '700', color: COLORS.textDark, marginBottom: 2 },
+  coMethodName: { fontSize: 15, fontWeight: '700', color: COLORS.navy, marginBottom: 2 },
   coMethodDesc: { fontSize: 12, color: COLORS.textLight, lineHeight: 18 },
   coMethodArrow: { fontSize: 22, color: COLORS.textLight, fontWeight: '700' },
   coBackBtn: { marginBottom: 12 },
-  coBackText: { fontSize: 14, color: COLORS.primary, fontWeight: '700' },
-  coSelectedBadge: { backgroundColor: '#EFF6FF', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 16, alignSelf: 'flex-start' },
-  coSelectedText: { fontSize: 14, fontWeight: '700', color: COLORS.primary },
+  coBackText: { fontSize: 14, color: COLORS.gold, fontWeight: '700' },
+  coSelectedBadge: { backgroundColor: COLORS.bgSection, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 16, alignSelf: 'flex-start' },
+  coSelectedText: { fontSize: 14, fontWeight: '700', color: COLORS.navy },
 });

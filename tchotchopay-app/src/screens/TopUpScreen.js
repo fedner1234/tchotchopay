@@ -257,7 +257,7 @@ export default function TopUpScreen() {
         <ScrollView contentContainerStyle={styles.payContainer} showsVerticalScrollIndicator={false}>
 
           {/* Summary card */}
-          <LinearGradient colors={[COLORS.navy, COLORS.primary]} style={styles.summaryCard} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+          <LinearGradient colors={[COLORS.navy, COLORS.navy]} style={styles.summaryCard} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
             <Text style={styles.summaryLabel}>Top-Up Summary</Text>
             <Text style={styles.summaryAmount}>${amt.toFixed(2)}</Text>
             <Text style={styles.summarySub}>
@@ -311,7 +311,7 @@ export default function TopUpScreen() {
             <View style={styles.payPanel}>
               <Text style={styles.payPanelTitle}>💳 Pay from USDC Wallet</Text>
               {walletBalance === null ? (
-                <ActivityIndicator color={COLORS.primary} style={{ marginVertical: 12 }} />
+                <ActivityIndicator color={COLORS.navy} style={{ marginVertical: 12 }} />
               ) : (
                 <>
                   <View style={styles.balanceRow}>
@@ -394,7 +394,7 @@ export default function TopUpScreen() {
           <Text style={styles.sub}>Send airtime to 13+ countries</Text>
 
           {/* Live Rate Banner */}
-          <LinearGradient colors={[COLORS.primary, COLORS.cyan]} style={styles.rateBanner} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
+          <LinearGradient colors={[COLORS.navy, COLORS.cyan]} style={styles.rateBanner} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
             {rateLoading ? (
               <ActivityIndicator color="#fff" size="small" />
             ) : (
@@ -504,47 +504,47 @@ export default function TopUpScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: COLORS.bgPage },
+  safe: { flex: 1, backgroundColor: COLORS.cream },
   container: { flexGrow: 1, padding: 20, paddingBottom: 48 },
 
-  heading: { fontSize: 26, fontWeight: '800', color: COLORS.textDark, marginBottom: 4 },
-  sub: { fontSize: 14, color: COLORS.textLight, marginBottom: 16 },
+  heading: { fontSize: 26, fontWeight: '800', color: COLORS.navy, marginBottom: 4 },
+  sub: { fontSize: 14, color: COLORS.textMid, marginBottom: 16 },
 
   rateBanner: { borderRadius: 14, padding: 14, marginBottom: 20, alignItems: 'center' },
   rateText: { color: '#fff', fontSize: 18, fontWeight: '800' },
   rateSub: { color: 'rgba(255,255,255,0.75)', fontSize: 11, marginTop: 3 },
 
-  label: { fontSize: 13, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 10, marginTop: 18 },
+  label: { fontSize: 13, fontWeight: '700', color: COLORS.textMid, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 10, marginTop: 18 },
 
   countryScroll: { marginBottom: 0, flexGrow: 0 },
-  countryBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: '#fff', borderRadius: 12, marginRight: 8, borderWidth: 1.5, borderColor: '#E5E7EB' },
-  countryBtnActive: { borderColor: COLORS.primary, backgroundColor: '#EFF6FF' },
+  countryBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: COLORS.white, borderRadius: 12, marginRight: 8, borderWidth: 1.5, borderColor: COLORS.border },
+  countryBtnActive: { borderColor: COLORS.gold, backgroundColor: COLORS.bgSection },
   countryFlag: { fontSize: 18, marginRight: 6 },
   countryName: { fontSize: 12, color: COLORS.textMid, fontWeight: '600' },
-  countryNameActive: { color: COLORS.primary },
+  countryNameActive: { color: COLORS.navy },
 
   operatorRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  operatorCard: { flexBasis: '30%', flexGrow: 1, backgroundColor: '#fff', borderRadius: 14, padding: 14, alignItems: 'center', borderWidth: 1.5, borderColor: '#E5E7EB' },
+  operatorCard: { flexBasis: '30%', flexGrow: 1, backgroundColor: COLORS.white, borderRadius: 14, padding: 14, alignItems: 'center', borderWidth: 1.5, borderColor: COLORS.border },
   opEmoji: { fontSize: 24, marginBottom: 4 },
   opName: { fontSize: 12, color: COLORS.textMid, fontWeight: '600', textAlign: 'center' },
 
-  input: { borderWidth: 1.5, borderColor: '#E5E7EB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: COLORS.textDark, backgroundColor: '#fff', marginTop: 4 },
+  input: { borderWidth: 1.5, borderColor: COLORS.border, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: COLORS.navy, backgroundColor: COLORS.white, marginTop: 4 },
   amtGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 },
-  amtBtn: { paddingHorizontal: 18, paddingVertical: 12, backgroundColor: '#fff', borderRadius: 10, borderWidth: 1.5, borderColor: '#E5E7EB' },
-  amtBtnActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  amtBtnText: { color: COLORS.textDark, fontWeight: '700', fontSize: 14 },
+  amtBtn: { paddingHorizontal: 18, paddingVertical: 12, backgroundColor: COLORS.white, borderRadius: 10, borderWidth: 1.5, borderColor: COLORS.border },
+  amtBtnActive: { backgroundColor: COLORS.gold, borderColor: COLORS.gold },
+  amtBtnText: { color: COLORS.navy, fontWeight: '700', fontSize: 14 },
   amtBtnTextActive: { color: '#fff' },
 
   conversionRow: { backgroundColor: '#EFF6FF', borderRadius: 10, padding: 12, marginTop: 8 },
-  conversionText: { color: COLORS.primary, fontSize: 13, fontWeight: '600', textAlign: 'center' },
+  conversionText: { color: COLORS.gold, fontSize: 13, fontWeight: '600', textAlign: 'center' },
 
-  sendBtn: { backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 18, alignItems: 'center', marginTop: 24 },
+  sendBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 18, alignItems: 'center', marginTop: 24 },
   sendBtnText: { color: '#fff', fontSize: 17, fontWeight: '700' },
 
   // ── Payment step ──
   payContainer: { padding: 20, paddingBottom: 48 },
   backBtn: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 },
-  backArrow: { fontSize: 15, fontWeight: '600', color: COLORS.primary },
+  backArrow: { fontSize: 15, fontWeight: '600', color: COLORS.navy },
 
   summaryCard: { borderRadius: 20, padding: 22, marginBottom: 20 },
   summaryLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, fontWeight: '600', marginBottom: 4 },
@@ -556,35 +556,35 @@ const styles = StyleSheet.create({
   summaryDetailLabel: { color: 'rgba(255,255,255,0.65)', fontSize: 13 },
   summaryDetailVal: { color: '#fff', fontSize: 13 },
 
-  payLabel: { fontSize: 13, fontWeight: '700', color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 10 },
-  payTabs: { flexDirection: 'row', backgroundColor: '#F3F4F6', borderRadius: 14, padding: 4, marginBottom: 14 },
+  payLabel: { fontSize: 13, fontWeight: '700', color: COLORS.textMid, textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 10 },
+  payTabs: { flexDirection: 'row', backgroundColor: COLORS.cream, borderRadius: 14, padding: 4, marginBottom: 14 },
   payTab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 11 },
-  payTabActive: { backgroundColor: '#fff', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
+  payTabActive: { backgroundColor: COLORS.white, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
   payTabEmoji: { fontSize: 18 },
   payTabLabel: { fontSize: 13, fontWeight: '600', color: COLORS.textMid },
-  payTabLabelActive: { color: COLORS.primary },
+  payTabLabelActive: { color: COLORS.navy },
 
-  payPanel: { backgroundColor: '#fff', borderRadius: 16, padding: 20, marginBottom: 20, borderWidth: 1, borderColor: '#E5E7EB' },
-  payPanelTitle: { fontSize: 15, fontWeight: '700', color: COLORS.textDark, marginBottom: 12 },
+  payPanel: { backgroundColor: COLORS.white, borderRadius: 16, padding: 20, marginBottom: 20, borderWidth: 1, borderColor: COLORS.border },
+  payPanelTitle: { fontSize: 15, fontWeight: '700', color: COLORS.navy, marginBottom: 12 },
   payPanelDesc: { fontSize: 13, color: COLORS.textMid, lineHeight: 20, marginBottom: 14 },
-  payPanelNote: { fontSize: 11, color: COLORS.textLight, marginTop: 10 },
+  payPanelNote: { fontSize: 11, color: COLORS.textMid, marginTop: 10 },
   balanceRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   balanceLabel: { fontSize: 13, color: COLORS.textMid },
-  balanceVal: { fontSize: 18, fontWeight: '800', color: COLORS.primary },
+  balanceVal: { fontSize: 18, fontWeight: '800', color: COLORS.navy },
   warningBox: { backgroundColor: '#FEF2F2', borderRadius: 10, padding: 12, marginTop: 4 },
   warningText: { fontSize: 12, color: '#EF4444', lineHeight: 18 },
   okBox: { backgroundColor: '#ECFDF5', borderRadius: 10, padding: 12, marginTop: 4 },
   okText: { fontSize: 12, color: '#10B981', fontWeight: '600' },
   cardIcons: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 },
-  cardIconChip: { backgroundColor: '#F3F4F6', borderRadius: 6, paddingVertical: 4, paddingHorizontal: 8 },
+  cardIconChip: { backgroundColor: COLORS.cream, borderRadius: 6, paddingVertical: 4, paddingHorizontal: 8 },
   cardIconText: { fontSize: 11, fontWeight: '600', color: COLORS.textMid },
 
   // Success
   successPage: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
-  successTitle: { fontSize: 32, fontWeight: '800', color: COLORS.primary, marginBottom: 8 },
+  successTitle: { fontSize: 32, fontWeight: '800', color: COLORS.gold, marginBottom: 8 },
   successSub: { fontSize: 16, color: COLORS.textMid },
-  successPhone: { fontSize: 20, fontWeight: '700', color: COLORS.textDark, marginTop: 4 },
-  successOp: { fontSize: 14, color: COLORS.textLight, marginTop: 4, marginBottom: 4 },
-  successBtn: { backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 16, paddingHorizontal: 40, marginTop: 32 },
+  successPhone: { fontSize: 20, fontWeight: '700', color: COLORS.navy, marginTop: 4 },
+  successOp: { fontSize: 14, color: COLORS.textMid, marginTop: 4, marginBottom: 4 },
+  successBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, paddingHorizontal: 40, marginTop: 32 },
   successBtnText: { color: '#fff', fontSize: 17, fontWeight: '700' },
 });

@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import { COLORS } from '../theme/colors';
 import * as Clipboard from 'expo-clipboard';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useAuth } from '../context/AuthContext';
@@ -345,17 +346,17 @@ export default function ProfileScreen({ navigation }) {
     {
       title: t.account || 'Account',
       items: [
-        { emoji: '👤', label: 'Personal Info',       desc: 'Name, email, phone',             bg: '#F3F4F6' },
+        { emoji: '👤', label: 'Personal Info',       desc: 'Name, email, phone',             bg: COLORS.cream },
         { emoji: '🔒', label: 'Security & KYC',      desc: 'Face ID · Identity verified',    bg: '#FEF3C7' },
-        { emoji: '🏦', label: 'Linked Bank Account', desc: 'Add or change bank',             bg: '#F3F4F6' },
+        { emoji: '🏦', label: 'Linked Bank Account', desc: 'Add or change bank',             bg: COLORS.cream },
       ],
     },
     {
       title: t.support || 'Support',
       items: [
-        { emoji: '💬', label: 'Chat Support',    desc: 'Talk to our team 24/7',       bg: '#F3F4F6' },
-        { emoji: '📖', label: 'FAQ',             desc: 'Frequently asked questions',  bg: '#F3F4F6' },
-        { emoji: '📜', label: 'Terms & Privacy', desc: 'Legal & privacy policy',      bg: '#F3F4F6' },
+        { emoji: '💬', label: 'Chat Support',    desc: 'Talk to our team 24/7',       bg: COLORS.cream },
+        { emoji: '📖', label: 'FAQ',             desc: 'Frequently asked questions',  bg: COLORS.cream },
+        { emoji: '📜', label: 'Terms & Privacy', desc: 'Legal & privacy policy',      bg: COLORS.cream },
       ],
     },
   ];
@@ -497,60 +498,60 @@ export default function ProfileScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#f8f9fa' },
+  safe: { flex: 1, backgroundColor: COLORS.cream },
 
   // Header
-  profileHeader: { alignItems: 'center', paddingTop: 28, paddingBottom: 20, backgroundColor: '#fff' },
+  profileHeader: { alignItems: 'center', paddingTop: 28, paddingBottom: 20, backgroundColor: COLORS.white, borderBottomWidth: 1, borderBottomColor: COLORS.border },
   avatar: { width: 80, height: 80, borderRadius: 40, justifyContent: 'center', alignItems: 'center', marginBottom: 12 },
   avatarText: { color: '#fff', fontSize: 28, fontWeight: '800' },
-  name: { fontSize: 22, fontWeight: '800', color: '#2d3436' },
-  email: { fontSize: 14, color: '#636e72', marginTop: 4 },
+  name: { fontSize: 22, fontWeight: '800', color: COLORS.navy },
+  email: { fontSize: 14, color: COLORS.textMid, marginTop: 4 },
   verifiedBadge: { marginTop: 10, backgroundColor: '#d4edda', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
   verifiedText: { color: '#155724', fontSize: 12, fontWeight: '600' },
 
   // Stats
-  statsRow: { flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#f0f0f0', marginBottom: 16 },
+  statsRow: { flexDirection: 'row', backgroundColor: COLORS.white, borderTopWidth: 1, borderTopColor: COLORS.border, marginBottom: 16 },
   statCard: { flex: 1, alignItems: 'center', paddingVertical: 18 },
-  statDivider: { width: 1, backgroundColor: '#E5E7EB', marginVertical: 12 },
-  statNum: { fontSize: 22, fontWeight: '800', color: '#2d3436' },
-  statLabel: { fontSize: 11, color: '#636e72', marginTop: 4 },
+  statDivider: { width: 1, backgroundColor: COLORS.border, marginVertical: 12 },
+  statNum: { fontSize: 22, fontWeight: '800', color: COLORS.navy },
+  statLabel: { fontSize: 11, color: COLORS.textMid, marginTop: 4 },
 
   // Toggles
-  biometricRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', marginHorizontal: 20, borderRadius: 14, padding: 16, marginBottom: 8 },
-  biometricLabel: { fontSize: 15, fontWeight: '600', color: '#2d3436' },
+  biometricRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, marginHorizontal: 20, borderRadius: 14, padding: 16, marginBottom: 8 },
+  biometricLabel: { fontSize: 15, fontWeight: '600', color: COLORS.navy },
 
   // Menu
   section: { marginHorizontal: 20, marginBottom: 16 },
-  sectionTitle: { fontSize: 11, fontWeight: '700', color: '#b2bec3', letterSpacing: 0.8, marginBottom: 8, marginLeft: 4 },
-  sectionCard: { backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden' },
+  sectionTitle: { fontSize: 11, fontWeight: '700', color: COLORS.textMid, letterSpacing: 0.8, marginBottom: 8, marginLeft: 4 },
+  sectionCard: { backgroundColor: COLORS.white, borderRadius: 16, borderWidth: 1, borderColor: COLORS.border, overflow: 'hidden' },
   menuItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14 },
-  menuItemBorder: { borderBottomWidth: 1, borderBottomColor: '#f5f5f5' },
+  menuItemBorder: { borderBottomWidth: 1, borderBottomColor: COLORS.border },
   menuIconBox: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
   menuText: { flex: 1 },
-  menuLabel: { fontSize: 15, color: '#2d3436', fontWeight: '600' },
-  menuDesc: { fontSize: 12, color: '#b2bec3', marginTop: 2 },
-  chevron: { fontSize: 22, color: '#b2bec3' },
+  menuLabel: { fontSize: 15, color: COLORS.navy, fontWeight: '600' },
+  menuDesc: { fontSize: 12, color: COLORS.textMid, marginTop: 2 },
+  chevron: { fontSize: 22, color: COLORS.textMid },
 
   // Language switcher
-  langBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 12, backgroundColor: '#F3F4F6' },
+  langBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 12, backgroundColor: COLORS.cream },
   langBtnActive: { backgroundColor: '#EFF6FF', borderWidth: 2, borderColor: '#1055CC' },
   langFlag: { fontSize: 22, marginBottom: 4 },
-  langLabel: { fontSize: 11, fontWeight: '700', color: '#636e72' },
-  langLabelActive: { color: '#1055CC' },
+  langLabel: { fontSize: 11, fontWeight: '700', color: COLORS.textMid },
+  langLabelActive: { color: COLORS.gold },
 
   logoutBtn: { marginHorizontal: 20, backgroundColor: '#fff', borderRadius: 14, paddingVertical: 16, alignItems: 'center', borderWidth: 1.5, borderColor: '#e17055', marginBottom: 16 },
   logoutText: { color: '#e17055', fontWeight: '700', fontSize: 16 },
-  version: { textAlign: 'center', color: '#b2bec3', fontSize: 12, marginBottom: 8 },
+  version: { textAlign: 'center', color: COLORS.textMid, fontSize: 12, marginBottom: 8 },
 
   // ── Shared modal base ──
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
   vcClose: { paddingVertical: 14, alignItems: 'center', marginTop: 8 },
-  vcCloseText: { color: '#636e72', fontSize: 15, fontWeight: '600' },
+  vcCloseText: { color: COLORS.textMid, fontSize: 15, fontWeight: '600' },
 
   // ── Virtual Card modal ──
   vcModal: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 28, paddingBottom: 40 },
-  vcTitle: { fontSize: 22, fontWeight: '800', color: '#2d3436', textAlign: 'center', marginBottom: 4 },
-  vcSub: { fontSize: 13, color: '#636e72', textAlign: 'center', marginBottom: 20 },
+  vcTitle: { fontSize: 22, fontWeight: '800', color: COLORS.navy, textAlign: 'center', marginBottom: 4 },
+  vcSub: { fontSize: 13, color: COLORS.textMid, textAlign: 'center', marginBottom: 20 },
   vcCard: { borderRadius: 20, padding: 22, marginBottom: 8, minHeight: 200 },
   vcCardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
   vcBrand: { color: '#fff', fontSize: 13, fontWeight: '800', letterSpacing: 1.5 },
@@ -565,51 +566,51 @@ const styles = StyleSheet.create({
   vcCvvRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vcCvvBar: { flex: 1, height: 36, backgroundColor: 'rgba(255,255,255,0.25)', borderRadius: 4 },
   vcCvvBox: { backgroundColor: '#fff', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 6 },
-  vcCvvText: { fontSize: 18, fontWeight: '800', color: '#2d3436' },
+  vcCvvText: { fontSize: 18, fontWeight: '800', color: COLORS.navy },
   vcBackNote: { color: 'rgba(255,255,255,0.5)', fontSize: 11, textAlign: 'center', marginTop: 16 },
-  vcHint: { textAlign: 'center', color: '#b2bec3', fontSize: 12, marginBottom: 16 },
+  vcHint: { textAlign: 'center', color: COLORS.textMid, fontSize: 12, marginBottom: 16 },
   vcActions: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  vcActionBtn: { flex: 1, backgroundColor: '#F3F4F6', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  vcActionBtn: { flex: 1, backgroundColor: COLORS.cream, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   vcActionEmoji: { fontSize: 20, marginBottom: 4 },
-  vcActionLabel: { fontSize: 11, fontWeight: '600', color: '#636e72' },
+  vcActionLabel: { fontSize: 11, fontWeight: '600', color: COLORS.textMid },
   vcStatusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 4 },
   vcDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#10B981' },
-  vcStatus: { fontSize: 12, color: '#636e72' },
+  vcStatus: { fontSize: 12, color: COLORS.textMid },
 
   // ── Refer modal ──
   referModal: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 28, paddingBottom: 40 },
-  referTitle: { fontSize: 24, fontWeight: '800', color: '#2d3436', textAlign: 'center', marginBottom: 8 },
-  referSub: { fontSize: 14, color: '#636e72', textAlign: 'center', lineHeight: 21, marginBottom: 20 },
+  referTitle: { fontSize: 24, fontWeight: '800', color: COLORS.navy, textAlign: 'center', marginBottom: 8 },
+  referSub: { fontSize: 14, color: COLORS.textMid, textAlign: 'center', lineHeight: 21, marginBottom: 20 },
   referCodeBox: { backgroundColor: '#EFF6FF', borderRadius: 14, padding: 18, alignItems: 'center', marginBottom: 16, borderWidth: 1.5, borderColor: '#DBEAFE' },
-  referCodeLabel: { fontSize: 10, fontWeight: '700', color: '#1055CC', letterSpacing: 1.5, marginBottom: 6 },
-  referCode: { fontSize: 28, fontWeight: '900', color: '#1055CC', letterSpacing: 4 },
-  referShareBtn: { backgroundColor: '#1055CC', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 10 },
+  referCodeLabel: { fontSize: 10, fontWeight: '700', color: COLORS.gold, letterSpacing: 1.5, marginBottom: 6 },
+  referCode: { fontSize: 28, fontWeight: '900', color: COLORS.gold, letterSpacing: 4 },
+  referShareBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginBottom: 10 },
   referShareText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  referCopyBtn: { backgroundColor: '#F3F4F6', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginBottom: 20 },
-  referCopyText: { color: '#2d3436', fontSize: 15, fontWeight: '600' },
+  referCopyBtn: { backgroundColor: COLORS.cream, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginBottom: 20 },
+  referCopyText: { color: COLORS.navy, fontSize: 15, fontWeight: '600' },
   referStats: { flexDirection: 'row', gap: 12, marginBottom: 8 },
   referStat: { flex: 1, backgroundColor: '#F8F9FA', borderRadius: 12, padding: 16, alignItems: 'center' },
-  referStatNum: { fontSize: 26, fontWeight: '800', color: '#2d3436' },
-  referStatLabel: { fontSize: 12, color: '#636e72', marginTop: 2 },
+  referStatNum: { fontSize: 26, fontWeight: '800', color: COLORS.navy },
+  referStatLabel: { fontSize: 12, color: COLORS.textMid, marginTop: 2 },
 
   // ── Personal Info modal ──
   infoModal: { backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 28, paddingBottom: 40 },
-  infoTitle: { fontSize: 22, fontWeight: '800', color: '#2d3436', marginBottom: 20 },
-  infoRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: '#F3F4F6' },
-  infoLabel: { fontSize: 13, color: '#636e72', fontWeight: '500' },
-  infoVal: { fontSize: 14, color: '#2d3436', fontWeight: '600', maxWidth: '60%', textAlign: 'right' },
-  infoEditBtn: { marginTop: 20, backgroundColor: '#F3F4F6', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  infoEditText: { fontSize: 14, fontWeight: '600', color: '#2d3436' },
+  infoTitle: { fontSize: 22, fontWeight: '800', color: COLORS.navy, marginBottom: 20 },
+  infoRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: COLORS.cream },
+  infoLabel: { fontSize: 13, color: COLORS.textMid, fontWeight: '500' },
+  infoVal: { fontSize: 14, color: COLORS.navy, fontWeight: '600', maxWidth: '60%', textAlign: 'right' },
+  infoEditBtn: { marginTop: 20, backgroundColor: COLORS.cream, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  infoEditText: { fontSize: 14, fontWeight: '600', color: COLORS.navy },
 
   // Edit mode styles
   editToggle: { paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#EFF6FF', borderRadius: 10 },
-  editToggleText: { fontSize: 13, fontWeight: '700', color: '#1055CC' },
+  editToggleText: { fontSize: 13, fontWeight: '700', color: COLORS.gold },
   fieldLabel: { fontSize: 12, fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6, marginTop: 14 },
   fieldInput: {
     borderWidth: 1.5, borderColor: '#E5E7EB', borderRadius: 12,
     paddingHorizontal: 16, paddingVertical: 13,
-    fontSize: 15, color: '#020B2D', backgroundColor: '#F8FAFF',
+    fontSize: 15, color: '#020B2D', backgroundColor: COLORS.cream,
   },
-  saveBtn: { backgroundColor: '#1055CC', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 20 },
+  saveBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 20 },
   saveBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 });

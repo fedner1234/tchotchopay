@@ -31,7 +31,7 @@ const Icon = ({ label, focused }) => (
 const Stack = createNativeStackNavigator();
 const Tab   = createBottomTabNavigator();
 
-const BRAND = { primary: '#1055CC', inactive: '#9CA3AF', bg: '#ffffff', green: '#10B981' };
+const BRAND = { primary: '#011240', inactive: '#9aabc8', bg: '#FFF7ED', green: '#10B981', gold: '#C4A035' };
 
 // ── Regular user tabs (Home | Send | Market | Profile) ──────────────────
 function MainTabs({ isAgent }) {
@@ -40,12 +40,12 @@ function MainTabs({ isAgent }) {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: BRAND.primary,
+        tabBarActiveTintColor: BRAND.gold,
         tabBarInactiveTintColor: BRAND.inactive,
         tabBarStyle: {
           backgroundColor: BRAND.bg,
           borderTopWidth: 1,
-          borderTopColor: '#E5E7EB',
+          borderTopColor: '#E8DFD0',
           paddingBottom: 8,
           paddingTop: 4,
           height: 64,
@@ -136,7 +136,7 @@ export default function AppNavigator() {
 
   if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#020B2D' }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#011240' }}>
         <ActivityIndicator size="large" color="#ffffff" />
       </View>
     );
