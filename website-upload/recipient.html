@@ -821,5 +821,6 @@ if(mc) mc.addEventListener('click', function(){ mn.classList.remove('open'); });
 </script>
 <script>var lb=document.getElementById("langBtn"),ld=document.getElementById("langDrop");
 if(lb&&ld){lb.addEventListener("click",function(e){e.stopPropagation();ld.classList.toggle("open")});document.addEventListener("click",function(){ld.classList.remove("open")});document.querySelectorAll(".lang-opt").forEach(function(o){o.addEventListener("click",function(){document.querySelectorAll(".lang-opt").forEach(function(x){x.classList.remove("active")});o.classList.add("active");document.getElementById("langLabel").textContent=o.dataset.lang.toUpperCase();ld.classList.remove("open")})});}</script>
+<script src="chat-widget.js" defer></script>
 </body>
 </html>
