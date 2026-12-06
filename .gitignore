@@ -21,5 +21,8 @@ deploy-log.txt
 !website-upload/sec-*.jpg
 !website-upload/tp logo.jpg
 !website-upload/d*.jpg
+# Allow Expo app assets — required for mobile app build
+!tchotchopay-app/assets/*.png
+!tchotchopay-app/assets/*.jpg
 netlify/functions/node_modules/
 zi*

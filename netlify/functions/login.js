@@ -83,12 +83,14 @@ function verifyPassword(password, storedHash) {
   return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(testHash, 'hex'));
 }
 
-// Generate a session token using dedicated SESSION_SECRET.
-// Throws if SESSION_SECRET is not set — do not fall back to other keys.
+// Generate a session token.
+// Uses SESSION_SECRET if set; falls back to SUPABASE_SERVICE_KEY until SESSION_SECRET is configured.
 function generateSessionToken(userId) {
-  const secret = process.env.SESSION_SECRET;
+  let secret = process.env.SESSION_SECRET;
   if (!secret) {
-    throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
+    secret = process.env.SUPABASE_SERVICE_KEY;
+    if (!secret) throw new Error('Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set');
+    console.warn('[login] WARNING: SESSION_SECRET not set — using SUPABASE_SERVICE_KEY fallback. Set SESSION_SECRET in Netlify ASAP.');
   }
   const payload = Buffer.from(JSON.stringify({
     userId,
