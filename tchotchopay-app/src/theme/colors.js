@@ -1,21 +1,21 @@
-// TchotchoPay Brand Colors — matched to designer's cream/navy/gold system
-export const COLORS = {
+// TchotchoPay Brand Colors - matched to designer's cream/navy/gold system
+const COLORS = {
   // Core brand
-  navy:        '#011240',   // primary navy — headers, cards, text
-  cream:       '#FFF7ED',   // page background — designer mobile screens (same as website)
+  navy:        '#011240',   // primary navy - headers, cards, text
+  cream:       '#FFF7ED',   // page background - designer mobile screens
   gold:        '#C4A035',   // primary CTA buttons, accents
   blue:        '#1557D6',   // secondary links, active states
 
   // Surfaces
   white:       '#FFFFFF',
-  bgPage:      '#FFF7ED',   // cream — app background
+  bgPage:      '#FFF7ED',   // cream - app background
   bgCard:      '#FFFFFF',   // white cards on cream
   bgSection:   '#EDD9C0',   // slightly darker cream for sections
 
   // Text
-  textDark:    '#011240',   // navy — primary text
-  textMid:     '#5C6780',   // muted — secondary text
-  textLight:   '#9aabc8',   // light — placeholders, hints
+  textDark:    '#011240',   // navy - primary text
+  textMid:     '#5C6780',   // muted - secondary text
+  textLight:   '#9aabc8',   // light - placeholders, hints
   textWhite:   '#FFFFFF',
 
   // Input / borders
@@ -39,3 +39,6 @@ export const COLORS = {
   bgLight:     '#FFF7ED',
   bgWhite:     '#FFFFFF',
 };
+
+export { COLORS };
+export default COLORS;
