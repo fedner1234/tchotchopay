@@ -2,28 +2,13 @@
 // Keeps STRIPE_SECRET_KEY server-side; frontend never sees it.
 // POST body: { amount (USD), wallet ('moncash'|'natcash'), phoneNumber, sessionToken }
 // Requires valid session token — unauthenticated requests are rejected.
+//
+// Security hardening (Dec 6 2026 audit):
+//   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback to SUPABASE_SERVICE_KEY
+//   - Added kyc_status check — blocks non-approved users
 
 const STRIPE_API = 'https://api.stripe.com/v1';
-const crypto     = require('crypto');
-
-// ── Session token verification ─────────────────────────────────
-function verifySessionToken(token) {
-  try {
-    if (!token) return null;
-    const dot      = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload  = token.slice(0, dot);
-    const sig      = token.slice(dot + 1);
-    const secret   = process.env.SESSION_SECRET || process.env.SUPABASE_SERVICE_KEY;
-    if (!secret) return null;
-    const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-    if (sig.length !== 64 || expected.length !== 64) return null;
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch { return null; }
-}
+const { verifySessionToken } = require('./lib/auth');
 
 // ── Daily limit check via Supabase ─────────────────────────────
 // Returns total USD sent by user today (resets at midnight UTC)
@@ -121,6 +106,37 @@ exports.handler = async (event) => {
         headers: HEADERS,
         body: JSON.stringify({ error: 'Authentication required. Please sign in to send money.' }),
       };
+    }
+
+    // ── KYC enforcement — block non-approved users ───────────────
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
+    if (supabaseUrl && supabaseKey) {
+      try {
+        const kycRes = await fetch(
+          `${supabaseUrl}/rest/v1/users?id=eq.${encodeURIComponent(userId)}&select=kyc_status&limit=1`,
+          { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } }
+        );
+        const kycRows = kycRes.ok ? await kycRes.json() : [];
+        const kycStatus = kycRows?.[0]?.kyc_status;
+        if (kycStatus !== 'approved') {
+          return {
+            statusCode: 403,
+            headers: HEADERS,
+            body: JSON.stringify({
+              error: 'Identity verification required before sending money.',
+              kyc_status: kycStatus || 'pending',
+            }),
+          };
+        }
+      } catch (kycErr) {
+        console.error('[send-payment] KYC check error:', kycErr.message);
+        return {
+          statusCode: 500,
+          headers: HEADERS,
+          body: JSON.stringify({ error: 'Could not verify account status. Please try again.' }),
+        };
+      }
     }
 
     // ── Daily transaction limit: $2,000 per user ─────────────────
