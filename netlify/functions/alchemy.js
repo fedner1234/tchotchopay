@@ -3,12 +3,16 @@
 // Provides: USDC balance, transaction history, token transfers
 // Complements Circle API with direct on-chain reads
 //
+// NOTE: TchotchoPay wallets live on Circle's Arc mainnet (blockchain: ARC).
+// This function is for wallets on Base mainnet only (e.g. external deposits).
+// For TchotchoPay wallet balances, use Supabase users.usdc_balance (ledger-backed).
+//
 // Required env var: ALCHEMY_API_KEY (set in Netlify dashboard)
-// Base Sepolia RPC: https://base-sepolia.g.alchemy.com/v2/{key}
 // Base Mainnet RPC: https://base-mainnet.g.alchemy.com/v2/{key}
 
 const ALCHEMY_API_KEY = process.env.ALCHEMY_API_KEY;
-const NETWORK = process.env.ALCHEMY_NETWORK || 'base-sepolia'; // 'base-mainnet' for prod
+// Default to base-mainnet — base-sepolia is testnet only
+const NETWORK = process.env.ALCHEMY_NETWORK || 'base-mainnet';
 
 // USDC contract addresses
 const USDC_CONTRACTS = {

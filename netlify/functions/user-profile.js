@@ -1,9 +1,12 @@
 // netlify/functions/user-profile.js
 // Returns full user profile + USDC balance for the logged-in dashboard
 // Requires: Authorization: Bearer <session_token>
+//
+// Security hardening (Dec 6 2026 audit):
+//   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback to SUPABASE_SERVICE_KEY
 
 const https  = require('https');
-const crypto = require('crypto');
+const { verifySessionToken } = require('./lib/auth');
 
 const SUPABASE_URL         = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -19,23 +22,6 @@ const CORS_HEADERS = {
 
 function respond(statusCode, body) {
   return { statusCode, headers: CORS_HEADERS, body: JSON.stringify(body) };
-}
-
-// ── Verify HMAC session token ──────────────────────────────────────────────
-function verifySessionToken(token) {
-  try {
-    if (!token) return null;
-    const dot     = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload  = token.slice(0, dot);
-    const sig      = token.slice(dot + 1);
-    const expected = crypto.createHmac('sha256', SUPABASE_SERVICE_KEY).update(payload).digest('hex');
-    if (sig.length !== 64 || expected.length !== 64) return null;
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch { return null; }
 }
 
 // ── Supabase fetch ─────────────────────────────────────────────────────────
