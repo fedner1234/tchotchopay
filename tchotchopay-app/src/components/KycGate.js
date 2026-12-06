@@ -39,7 +39,7 @@ export default function KycGate({ navigation, children }) {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: COLORS.cream,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800', color: COLORS.navy, textAlign: 'center', marginBottom: 12 },
   body:  { fontSize: 15, color: '#374151', textAlign: 'center', lineHeight: 24, marginBottom: 32 },
   btn: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.navy,
     borderRadius: 12,
     paddingVertical: 14,
     paddingHorizontal: 32,

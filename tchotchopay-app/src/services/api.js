@@ -75,4 +75,18 @@ export const agentTopupZelle = (agentToken, amountUSD, zelleConfirmation) =>
 export const agentTopup = (agentToken, amountUSD, method) =>
   api.post('/.netlify/functions/agent-topup', { agentToken, amountUSD, method });
 
+// --- PHONE VERIFICATION (sign-up step 1–2) ---
+export const sendOtp = (phone) =>
+  api.post('/.netlify/functions/send-otp', { phone });
+
+export const verifyOtp = (phone, code) =>
+  api.post('/.netlify/functions/verify-otp', { phone, code });
+
+// --- VIRTUAL CARD (Lithic) ---
+export const getCardStatus = () =>
+  api.get('/.netlify/functions/lithic-card', { params: { action: 'status' } });
+
+export const createCard = () =>
+  api.post('/.netlify/functions/lithic-card?action=create', {});
+
 export default api;

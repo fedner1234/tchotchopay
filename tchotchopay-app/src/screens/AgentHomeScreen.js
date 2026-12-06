@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { getToken } from '../services/storage';
 
 const API   = 'https://tchotchopay.com/.netlify/functions';
-const BRAND = { primary: '#1055CC', green: '#10B981', red: '#EF4444', yellow: '#F59E0B', bg: '#F9FAFB', card: '#FFFFFF', border: '#E5E7EB', muted: '#6B7280', dark: '#111827' };
+const BRAND = { primary: COLORS.gold, green: '#10B981', red: '#EF4444', yellow: '#F59E0B', bg: '#F9FAFB', card: '#FFFFFF', border: '#E5E7EB', muted: '#6B7280', dark: '#111827' };
 
 export default function AgentHomeScreen({ navigation }) {
   const { user } = useAuth();

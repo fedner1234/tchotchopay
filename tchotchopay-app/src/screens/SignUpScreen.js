@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../theme/colors';
 import { WebView } from 'react-native-webview';
 import { useAuth } from '../context/AuthContext';
+import PhoneStep from '../components/PhoneStep';
 
 const PERSONA_TEMPLATE_ID = 'itmpl_YOUR_TEMPLATE_ID'; // Replace with your Persona template ID
 
@@ -14,7 +15,7 @@ const STEPS = ['account', 'kyc'];
 
 export default function SignUpScreen({ navigation }) {
   const { register } = useAuth();
-  const [step, setStep] = useState('account');
+  const [step, setStep] = useState('phone'); // phone → account → kyc
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
@@ -67,6 +68,15 @@ export default function SignUpScreen({ navigation }) {
       setLoading(false);
     }
   };
+
+  if (step === 'phone') {
+    return (
+      <PhoneStep
+        onBack={() => navigation.goBack()}
+        onVerified={(phone) => { setForm((f) => ({ ...f, phone })); setStep('account'); }}
+      />
+    );
+  }
 
   if (step === 'kyc') {
     const personaUrl = `https://withpersona.com/verify?inquiry-template-id=${PERSONA_TEMPLATE_ID}&environment=sandbox&fields[name-first]=${encodeURIComponent(form.firstName)}&fields[name-last]=${encodeURIComponent(form.lastName)}&fields[email-address]=${encodeURIComponent(form.email)}`;
@@ -130,7 +140,7 @@ export default function SignUpScreen({ navigation }) {
 
           <Text style={styles.label}>Phone Number</Text>
           <TextInput style={styles.input} placeholder="+1 (305) 000-0000" placeholderTextColor="#b2bec3"
-            value={form.phone} onChangeText={set('phone')} keyboardType="phone-pad" />
+            value={form.phone} editable={false} keyboardType="phone-pad" />
 
           <Text style={styles.label}>Password</Text>
           <TextInput style={styles.input} placeholder="Min. 8 characters" placeholderTextColor="#b2bec3"

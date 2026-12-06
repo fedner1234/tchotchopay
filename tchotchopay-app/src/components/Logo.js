@@ -21,7 +21,7 @@ export default function Logo({ size = 'md' }) {
         {/* horizontal top bar */}
         <View style={{
           position: 'absolute', top: 0, left: 0, right: 0,
-          height: barH, backgroundColor: '#0A1F6E', borderRadius: 3,
+          height: barH, backgroundColor: COLORS.navy, borderRadius: 3,
         }} />
         {/* vertical stem — centered */}
         <View style={{
@@ -30,7 +30,7 @@ export default function Logo({ size = 'md' }) {
           left: (iconSize - stemW) / 2,
           width: stemW,
           bottom: 0,
-          backgroundColor: '#1055CC', borderRadius: 3,
+          backgroundColor: COLORS.blue, borderRadius: 3,
         }} />
         {/* red accent dot — bottom-left of stem */}
         <View style={{
@@ -60,6 +60,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   textRow: { flexDirection: 'row', alignItems: 'baseline' },
   tchotcho: { fontWeight: '800', color: '#020B2D', letterSpacing: -0.3 },
-  pay:      { fontWeight: '800', color: '#1055CC', letterSpacing: -0.3 },
+  pay:      { fontWeight: '800', color: COLORS.blue, letterSpacing: -0.3 },
   tagline:  { color: '#9CA3AF', fontWeight: '500', marginTop: 1 },
 });

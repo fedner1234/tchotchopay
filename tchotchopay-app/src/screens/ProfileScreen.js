@@ -34,7 +34,7 @@ function VirtualCardModal({ visible, onClose, user }) {
           {/* Card visual */}
           <TouchableOpacity onPress={() => setFlipped(f => !f)} activeOpacity={0.85}>
             <LinearGradient
-              colors={['#0A1F6E', '#1055CC', '#00AEEF']}
+              colors={[COLORS.navy, COLORS.gold, COLORS.gold]}
               start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
               style={styles.vcCard}
             >
@@ -308,7 +308,9 @@ export default function ProfileScreen({ navigation }) {
   const handleMenuItem = (label) => {
     switch (label) {
       case 'Virtual Card':
-        return setShowCard(true);
+        return navigation.navigate('Card');
+      case 'Plus Vault':
+        return navigation.navigate('Vault');
       case 'Refer & Earn':
         return setShowRefer(true);
       case 'Transaction History':
@@ -338,7 +340,8 @@ export default function ProfileScreen({ navigation }) {
     {
       title: t.wallet || 'Wallet',
       items: [
-        { emoji: '💳', label: 'Virtual Card',        desc: 'Spend USD anywhere online',    bg: '#DBEAFE' },
+        { emoji: '💳', label: 'Virtual Card',        desc: 'Spend USD anywhere Visa is accepted', bg: '#DBEAFE' },
+        { emoji: '📈', label: 'Plus Vault',          desc: 'Save in digital dollars',      bg: '#FEF3C7' },
         { emoji: '👥', label: 'Refer & Earn',        desc: 'Get $5 for each friend invited', bg: '#D1FAE5' },
         { emoji: '📋', label: 'Transaction History', desc: 'View all payments & receipts',   bg: '#EDE9FE' },
       ],
@@ -373,7 +376,7 @@ export default function ProfileScreen({ navigation }) {
 
         {/* Profile Header */}
         <View style={styles.profileHeader}>
-          <LinearGradient colors={['#1055CC', '#00AEEF']} style={styles.avatar}>
+          <LinearGradient colors={[COLORS.gold, COLORS.gold]} style={styles.avatar}>
             <Text style={styles.avatarText}>{initials.toUpperCase()}</Text>
           </LinearGradient>
           <Text style={styles.name}>{displayFirst} {displayLast}</Text>
@@ -407,7 +410,7 @@ export default function ProfileScreen({ navigation }) {
           <Switch
             value={biometric}
             onValueChange={enableBiometric}
-            trackColor={{ false: '#dfe6e9', true: '#1055CC' }}
+            trackColor={{ false: COLORS.border, true: COLORS.gold }}
             thumbColor="#fff"
           />
         </View>
@@ -418,7 +421,7 @@ export default function ProfileScreen({ navigation }) {
           <Switch
             value={notifications}
             onValueChange={setNotifications}
-            trackColor={{ false: '#dfe6e9', true: '#1055CC' }}
+            trackColor={{ false: COLORS.border, true: COLORS.gold }}
             thumbColor="#fff"
           />
         </View>
@@ -534,7 +537,7 @@ const styles = StyleSheet.create({
 
   // Language switcher
   langBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 12, backgroundColor: COLORS.cream },
-  langBtnActive: { backgroundColor: '#EFF6FF', borderWidth: 2, borderColor: '#1055CC' },
+  langBtnActive: { backgroundColor: '#EFF6FF', borderWidth: 2, borderColor: COLORS.gold },
   langFlag: { fontSize: 22, marginBottom: 4 },
   langLabel: { fontSize: 11, fontWeight: '700', color: COLORS.textMid },
   langLabelActive: { color: COLORS.gold },

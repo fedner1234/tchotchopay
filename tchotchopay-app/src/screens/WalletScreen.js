@@ -9,7 +9,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Rect } from 'react-native-svg';
 import * as Clipboard from 'expo-clipboard';
 import { useStripe } from '@stripe/stripe-react-native';
-import { getWalletBalance, getTransactions, addFundsToWallet } from '../services/api';
+import { getWalletBalance, getTransactions, addFundsToWallet, getExchangeRates } from '../services/api';
+import { useLang } from '../context/LangContext';
+import { BalanceCard, ListCard, Flag } from '../components/DesignKit';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { COLORS } from '../theme/colors';
@@ -48,7 +50,16 @@ function MiniQR({ value, size = 180 }) {
 
 export default function WalletScreen({ route }) {
   const { user } = useAuth();
+  const { lang, setLang } = useLang();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
+  const [htgRate, setHtgRate] = useState(null);
+  useEffect(() => {
+    getExchangeRates().then((res) => {
+      const r = res.data?.data?.rates ?? res.data?.rates ?? res.data;
+      const htg = parseFloat(r?.HTG ?? r?.htg);
+      if (htg > 0) setHtgRate(htg);
+    }).catch(() => {});
+  }, []);
   const openedFromHome = useRef(false);
 
   // ── Wallet data ──
@@ -290,51 +301,53 @@ export default function WalletScreen({ route }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 48 }}
       >
-        <Text style={styles.heading}>Pòtmonè mwen 💳</Text>
-        <Text style={styles.sub}>USD · Digital Dollar Wallet</Text>
+        <View style={styles.dzHeader}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.dzCaps}>POTMONE MWEN</Text>
+            <Text style={styles.dzTitle}>USD · dola dijital</Text>
+          </View>
+          <View style={styles.dzChip}>
+            <Text style={styles.dzChipText} numberOfLines={1}>
+              {(user?.firstName || (user?.full_name || '').split(' ')[0]) || 'Guest'}
+            </Text>
+          </View>
+        </View>
 
         {loading ? (
           <ActivityIndicator color={COLORS.navy} size="large" style={{ marginTop: 60 }} />
         ) : (
           <>
-            {/* ── Balance Summary (cream card) ── */}
-            <View style={styles.balanceSummary}>
-              <View>
-                <Text style={styles.balLabel}>Available Balance</Text>
-                <Text style={styles.balAmount}>${balance.toFixed(2)}</Text>
-              </View>
-              <View style={styles.balBadge}>
-                <Text style={styles.balBadgeText}>USD</Text>
-              </View>
+            {/* ── Available balance (designer card) ── */}
+            <BalanceCard style={{ marginHorizontal: 16, marginBottom: 14 }} minHeight={170}>
+              <Text style={styles.dzLabel}>DISPONIB</Text>
+              <Text style={styles.dzAmount}>${balance.toFixed(2)}</Text>
+              <Text style={styles.dzSub}>
+                {htgRate ? `≈ ${Math.round(balance * htgRate).toLocaleString('en-US')} HTG` : ' '}
+              </Text>
+            </BalanceCard>
+
+            {/* ── Language chips ── */}
+            <View style={styles.dzLangs}>
+              {[['ht', 'ht', 'HT'], ['en', 'us', 'EN'], ['fr', 'fr', 'FR'], ['es', 'es', 'ES']].map(([code, flag, label]) => {
+                const on = lang === code;
+                return (
+                  <TouchableOpacity key={code} style={[styles.dzLang, on && styles.dzLangOn]} onPress={() => setLang(code)} activeOpacity={0.8}>
+                    <Flag code={flag} width={22} />
+                    <Text style={[styles.dzLangText, on && { color: '#fff' }]}>{label}</Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
 
-            {/* ── Virtual Card Visual ── */}
-            <LinearGradient
-              colors={['#1557D6', '#011240']}
-              style={styles.virtualCard}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            >
-              {/* decorative circles */}
-              <View style={styles.cardDec1} />
-              <View style={styles.cardDec2} />
+            {/* ── Fees ── */}
+            <ListCard
+              style={{ marginHorizontal: 16, marginBottom: 14 }}
+              rows={[{ label: 'Cash out', value: '1%' }, { label: 'P2P', value: '$0' }]}
+            />
 
-              <View style={styles.cardTop}>
-                <Text style={styles.cardBrand}>TchotchoPay</Text>
-                <Text style={styles.cardChip}>▪▪▪▪</Text>
-              </View>
-              <Text style={styles.cardNumber}>•••• •••• •••• {shortAddr ? shortAddr.slice(-4) : '4242'}</Text>
-              <View style={styles.cardBottom}>
-                <View>
-                  <Text style={styles.cardMetaLabel}>BALANCE</Text>
-                  <Text style={styles.cardMetaVal}>${balance.toFixed(2)}</Text>
-                </View>
-                <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={styles.cardMetaLabel}>NETWORK</Text>
-                  <Text style={styles.cardMetaVal}>VISA</Text>
-                </View>
-              </View>
-            </LinearGradient>
+            <TouchableOpacity style={styles.dzAdd} onPress={() => { setFundsTab('card'); setAddFundsModal(true); }} activeOpacity={0.85}>
+              <Text style={styles.dzAddText}>Ajoute lajan</Text>
+            </TouchableOpacity>
 
             {/* ── Quick Actions ── */}
             <View style={styles.actionRow}>
@@ -827,6 +840,25 @@ export default function WalletScreen({ route }) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.cream },
+
+  // Designer wallet top
+  dzHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 18, paddingBottom: 12 },
+  dzCaps: { fontSize: 12.5, color: COLORS.textMid, letterSpacing: 0.4 },
+  dzTitle: { fontSize: 24, fontWeight: '800', color: COLORS.navy, marginTop: 2 },
+  dzChip: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16, backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, maxWidth: 130 },
+  dzChipText: { fontSize: 14, fontWeight: '700', color: COLORS.navy },
+  dzLabel: { color: '#D9B44A', fontSize: 15, fontWeight: '600', letterSpacing: 0.6, marginTop: 8 },
+  dzAmount: { color: '#FFFFFF', fontSize: 40, fontWeight: '800', marginTop: 8 },
+  dzSub: { color: 'rgba(255,255,255,0.75)', fontSize: 17, marginTop: 6 },
+  dzLangs: { flexDirection: 'row', gap: 8, marginHorizontal: 16, marginBottom: 14 },
+  dzLang: {
+    flex: 1, height: 48, borderRadius: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border,
+  },
+  dzLangOn: { backgroundColor: '#03103F', borderColor: '#03103F' },
+  dzLangText: { fontSize: 14, fontWeight: '800', color: COLORS.navy },
+  dzAdd: { marginHorizontal: 16, height: 56, borderRadius: 18, backgroundColor: '#03103F', alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
+  dzAddText: { color: '#fff', fontSize: 18, fontWeight: '700' },
 
   heading: { fontSize: 26, fontWeight: '800', color: COLORS.navy, marginHorizontal: 20, marginTop: 16, marginBottom: 2 },
   sub: { fontSize: 13, color: COLORS.textLight, marginHorizontal: 20, marginBottom: 16 },
