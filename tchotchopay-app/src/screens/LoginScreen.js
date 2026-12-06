@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1.5, borderColor: '#E8DFD0', borderRadius: 12,
     paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#011240',
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#F5E6D3',
   },
   passRow: { flexDirection: 'row', alignItems: 'center' },
   eyeBtn: { padding: 12, marginLeft: 8 },
