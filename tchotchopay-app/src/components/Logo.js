@@ -60,7 +60,7 @@ export default function Logo({ size = 'md' }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   textRow: { flexDirection: 'row', alignItems: 'baseline' },
-  tchotcho: { fontWeight: '800', color: '#020B2D', letterSpacing: -0.3 },
+  tchotcho: { fontWeight: '800', color: '#011240', letterSpacing: -0.3 },
   pay:      { fontWeight: '800', color: COLORS.blue, letterSpacing: -0.3 },
   tagline:  { color: '#9CA3AF', fontWeight: '500', marginTop: 1 },
 });

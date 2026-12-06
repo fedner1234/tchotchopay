@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import { COLORS } from '../theme/colors';
 
 /** Render a QR code from a string using toqr + react-native-svg */
-function QRCode({ value, size = 240, color = '#020B2D', bg = '#fff' }) {
+function QRCode({ value, size = 240, color = '#011240', bg = '#fff' }) {
   const matrix = useMemo(() => {
     try {
       const flat = toQR(value);           // Uint8Array, length = dim²
@@ -104,7 +104,7 @@ export default function QRPayScreen({ navigation }) {
 
           {/* QR Code */}
           <View style={styles.qrWrapper}>
-            <QRCode value={qrValue} size={220} color="#020B2D" bg="#ffffff" />
+            <QRCode value={qrValue} size={220} color="#011240" bg="#ffffff" />
             {/* Center logo badge */}
             <View style={styles.qrCenter}>
               <Text style={styles.qrCenterText}>T</Text>

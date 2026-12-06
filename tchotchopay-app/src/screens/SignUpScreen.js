@@ -90,7 +90,7 @@ export default function SignUpScreen({ navigation }) {
         </View>
         {loading ? (
           <View style={styles.center}>
-            <ActivityIndicator size="large" color="#1055CC" />
+            <ActivityIndicator size="large" color="#C4A035" />
             <Text style={styles.loadingText}>Creating your account…</Text>
           </View>
         ) : (

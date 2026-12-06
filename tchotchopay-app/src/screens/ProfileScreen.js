@@ -612,7 +612,7 @@ const styles = StyleSheet.create({
   fieldInput: {
     borderWidth: 1.5, borderColor: '#E5E7EB', borderRadius: 12,
     paddingHorizontal: 16, paddingVertical: 13,
-    fontSize: 15, color: '#020B2D', backgroundColor: COLORS.cream,
+    fontSize: 15, color: COLORS.navy, backgroundColor: COLORS.cream,
   },
   saveBtn: { backgroundColor: COLORS.gold, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 20 },
   saveBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
