@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../theme/colors';
+import { BrandMark } from '../components/DesignKit';
 
 const { width } = Dimensions.get('window');
 
@@ -54,7 +55,7 @@ export default function OnboardingScreen({ navigation }) {
     <SafeAreaView style={styles.safe}>
       {/* Logo header */}
       <View style={styles.logoHeader}>
-        <Image source={require('../../assets/tp-logo.jpg')} style={styles.headerLogo} resizeMode="contain" />
+        <BrandMark size={44} showTagline={false} />
       </View>
 
       {/* Skip */}

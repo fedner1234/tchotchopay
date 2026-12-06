@@ -1,3 +1,4 @@
+import { COLORS } from '../theme/colors';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,

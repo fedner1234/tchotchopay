@@ -1,7 +1,7 @@
 // TchotchoPay design kit — icons, flags and shared pieces from the designer's mobile screens.
 // Every small sign in the designs lives here so all screens draw them the same way.
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Rect, Circle, Line, Polygon, G } from 'react-native-svg';
 import { COLORS } from '../theme/colors';
@@ -217,6 +217,26 @@ export function ListCard({ rows, style }) {
 }
 
 export const DISPLAY_FONT = { fontWeight: '800', letterSpacing: -0.6 };
+
+// TchotchoPay brand mark: gold-framed T logo + name + tagline.
+// onDark = white text (navy screens); otherwise navy text (cream screens).
+export function BrandMark({ onDark = false, size = 64, showTagline = true }) {
+  const text = onDark ? '#FFFFFF' : COLORS.navy;
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <View style={{
+        width: size + 22, height: size + 22, borderRadius: (size + 22) * 0.26, borderWidth: 2, borderColor: '#D9B44A',
+        backgroundColor: onDark ? '#03103F' : '#FFFFFF', alignItems: 'center', justifyContent: 'center', marginBottom: 12,
+      }}>
+        <Image source={require('../../assets/t-mark.png')} style={{ width: size, height: size }} resizeMode="contain" />
+      </View>
+      <Text style={{ fontSize: 28, color: text, ...DISPLAY_FONT }}>TchotchoPay</Text>
+      {showTagline ? (
+        <Text style={{ fontSize: 14, color: onDark ? 'rgba(255,255,255,0.8)' : COLORS.textMid, marginTop: 2 }}>Money for the Caribbean</Text>
+      ) : null}
+    </View>
+  );
+}
 
 const kit = StyleSheet.create({
   cardOuter: {

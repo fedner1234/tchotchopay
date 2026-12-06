@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
+import { BrandMark } from '../components/DesignKit';
 
 export default function LoginScreen({ navigation }) {
   const { login } = useAuth();
@@ -32,11 +33,8 @@ export default function LoginScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           {/* Logo area */}
           <View style={styles.logoBox}>
-            <Image
-              source={require('../../assets/tp-logo.jpg')}
-              style={styles.logoImg}
-              resizeMode="contain"
-            />
+            <BrandMark onDark size={56} />
+            <View style={{ height: 10 }} />
             <Text style={styles.tagline}>Voye lajan — fasil, vit, san komisyon</Text>
           </View>
 

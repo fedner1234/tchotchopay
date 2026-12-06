@@ -1,3 +1,4 @@
+import { COLORS } from '../theme/colors';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
