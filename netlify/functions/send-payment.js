@@ -6,6 +6,11 @@
 // Security hardening (Dec 6 2026 audit):
 //   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback to SUPABASE_SERVICE_KEY
 //   - Added kyc_status check — blocks non-approved users
+//
+// ⚠️  MonCash and NatCash payout is DISABLED — provider not integrated.
+// This endpoint returns 503 for moncash/natcash wallet types until official
+// API credentials are obtained. No Stripe charge is created, no funds moved.
+// TO RE-ENABLE: Remove the PROVIDER_DISABLED check below.
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 const { verifySessionToken } = require('./lib/auth');
@@ -109,34 +114,42 @@ exports.handler = async (event) => {
     }
 
     // ── KYC enforcement — block non-approved users ───────────────
+    // Fail closed: if Supabase is not configured, block the request rather than
+    // allowing unverified users to bypass KYC.
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_KEY;
-    if (supabaseUrl && supabaseKey) {
-      try {
-        const kycRes = await fetch(
-          `${supabaseUrl}/rest/v1/users?id=eq.${encodeURIComponent(userId)}&select=kyc_status&limit=1`,
-          { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } }
-        );
-        const kycRows = kycRes.ok ? await kycRes.json() : [];
-        const kycStatus = kycRows?.[0]?.kyc_status;
-        if (kycStatus !== 'approved') {
-          return {
-            statusCode: 403,
-            headers: HEADERS,
-            body: JSON.stringify({
-              error: 'Identity verification required before sending money.',
-              kyc_status: kycStatus || 'pending',
-            }),
-          };
-        }
-      } catch (kycErr) {
-        console.error('[send-payment] KYC check error:', kycErr.message);
+    if (!supabaseUrl || !supabaseKey) {
+      console.error('[send-payment] SUPABASE_URL or SUPABASE_SERVICE_KEY not set — blocking all payments');
+      return {
+        statusCode: 503,
+        headers: HEADERS,
+        body: JSON.stringify({ error: 'Payment service not configured. Please try again later.' }),
+      };
+    }
+    try {
+      const kycRes = await fetch(
+        `${supabaseUrl}/rest/v1/users?id=eq.${encodeURIComponent(userId)}&select=kyc_status&limit=1`,
+        { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } }
+      );
+      const kycRows = kycRes.ok ? await kycRes.json() : [];
+      const kycStatus = kycRows?.[0]?.kyc_status;
+      if (kycStatus !== 'approved') {
         return {
-          statusCode: 500,
+          statusCode: 403,
           headers: HEADERS,
-          body: JSON.stringify({ error: 'Could not verify account status. Please try again.' }),
+          body: JSON.stringify({
+            error: 'Identity verification required before sending money.',
+            kyc_status: kycStatus || 'pending',
+          }),
         };
       }
+    } catch (kycErr) {
+      console.error('[send-payment] KYC check error:', kycErr.message);
+      return {
+        statusCode: 500,
+        headers: HEADERS,
+        body: JSON.stringify({ error: 'Could not verify account status. Please try again.' }),
+      };
     }
 
     // ── Daily transaction limit: $2,000 per user ─────────────────
@@ -159,6 +172,21 @@ exports.handler = async (event) => {
         statusCode: 400,
         headers: HEADERS,
         body: JSON.stringify({ error: 'Amount must be between $10 and $1,000' }),
+      };
+    }
+
+    // ── DISABLED: MonCash/NatCash provider not yet integrated ────────
+    // No Stripe charge created, no funds deducted.
+    // Remove this block when official credentials are obtained.
+    const PROVIDER_DISABLED = true;
+    if (PROVIDER_DISABLED) {
+      return {
+        statusCode: 503,
+        headers: HEADERS,
+        body: JSON.stringify({
+          error: 'MonCash and NatCash transfers are coming soon. No charge has been made.',
+          code: 'PROVIDER_UNAVAILABLE',
+        }),
       };
     }
 

@@ -1667,8 +1667,11 @@
     try {
       const res  = await fetch('/.netlify/functions/deposit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount, userId }),
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': `Bearer ${sessionToken}`,
+        },
+        body: JSON.stringify({ amount }),
       });
       const data = await res.json();
       if (!res.ok || !data.clientSecret) throw new Error(data.error || 'Could not create payment');

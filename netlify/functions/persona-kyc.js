@@ -138,8 +138,10 @@ exports.handler = async (event) => {
 
       if (userId && (status === 'completed' || status === 'approved')) {
         try {
+          // Set kyc_status = 'approved' so payment functions can gate on it.
+          // wallet-pay.js and send-payment.js check kyc_status !== 'approved'.
           await supabaseUpdate(userId, {
-            kyc_status: 'verified',
+            kyc_status: 'approved',
             kyc_inquiry_id: inquiryId,
             kyc_completed_at: new Date().toISOString(),
           });
@@ -262,8 +264,9 @@ exports.handler = async (event) => {
       if (userId) {
         try {
           if (status === 'completed' || status === 'approved') {
+            // Set kyc_status = 'approved' — matches the gate in wallet-pay.js / send-payment.js
             await supabaseUpdate(userId, {
-              kyc_status: 'verified',
+              kyc_status: 'approved',
               kyc_inquiry_id: inquiryId,
               kyc_completed_at: new Date().toISOString(),
             });

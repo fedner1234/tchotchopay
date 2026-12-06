@@ -75,14 +75,18 @@ async function isRateLimited(ip) {
   return false;
 }
 
-// Generate HMAC-signed session token (same logic as login.js)
+// Generate HMAC-signed session token using dedicated SESSION_SECRET.
+// Throws if SESSION_SECRET is not configured — do not fall back to other keys.
 function generateSessionToken(userId) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
+  }
   const payload = Buffer.from(JSON.stringify({
     userId,
     iat: Date.now(),
     exp: Date.now() + (7 * 24 * 60 * 60 * 1000), // 7 days
   })).toString('base64');
-  const secret = process.env.SESSION_SECRET || process.env.SUPABASE_SERVICE_KEY || 'fallback-secret';
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex');
   return `${payload}.${sig}`;
 }

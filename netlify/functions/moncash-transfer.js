@@ -1,13 +1,17 @@
 // TchotchoPay — MonCash & NatCash Wallet Transfer
 //
-// Called AFTER Stripe payment is confirmed on the frontend.
-// Verifies the PaymentIntent is actually paid via Stripe API,
-// then disburses funds to the recipient's MonCash or NatCash wallet.
+// ⚠️  DISABLED — PROVIDER NOT INTEGRATED
+// TchotchoPay does not currently have official MonCash or NatCash API
+// credentials. This endpoint is intentionally disabled until production
+// API access is obtained from Digicel and Natcom directly.
 //
-// Required env vars for each wallet:
-//   MonCash:  MONCASH_CLIENT_ID, MONCASH_CLIENT_SECRET
-//   NatCash:  NATCASH_CLIENT_ID, NATCASH_CLIENT_SECRET
-//   Both:     MONCASH_SANDBOX=false (default: sandbox ON)
+// All requests return 503 Service Unavailable.
+// No customer balances are deducted. No payouts are attempted.
+//
+// TO RE-ENABLE: Remove the PROVIDER_DISABLED guard in exports.handler
+// and set the following Netlify env vars:
+//   MonCash:  MONCASH_CLIENT_ID, MONCASH_CLIENT_SECRET, MONCASH_SANDBOX=false
+//   NatCash:  NATCASH_CLIENT_ID, NATCASH_CLIENT_SECRET, NATCASH_SANDBOX=false
 //
 // If credentials are absent, the transfer is queued for manual
 // processing — all details are stored in Stripe PaymentIntent
@@ -169,6 +173,10 @@ function isRateLimited(ip) {
   return false;
 }
 
+// ── PROVIDER_DISABLED guard ────────────────────────────────────
+// Remove this block when official MonCash/NatCash credentials are obtained.
+const PROVIDER_DISABLED = true;
+
 // ── Handler ───────────────────────────────────────────────────
 exports.handler = async (event) => {
   const origin  = event.headers['origin'] || event.headers['Origin'] || '';
@@ -177,6 +185,19 @@ exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers: HEADERS, body: '' };
   }
+
+  // ── DISABLED: No MonCash/NatCash API credentials ──────────────
+  if (PROVIDER_DISABLED) {
+    return {
+      statusCode: 503,
+      headers: HEADERS,
+      body: JSON.stringify({
+        error: 'MonCash and NatCash cash-out is coming soon. No funds have been deducted.',
+        code: 'PROVIDER_UNAVAILABLE',
+      }),
+    };
+  }
+
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, headers: HEADERS, body: JSON.stringify({ error: 'Method not allowed' }) };
   }

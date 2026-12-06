@@ -15,18 +15,30 @@ exports.handler = async (event) => {
   try {
     const body = event.body;
     const signature = event.headers["x-webhook-signature"] || "";
-    const webhookSecret = process.env.COINBASE_WEBHOOK_SECRET || "";
+    const webhookSecret = process.env.COINBASE_WEBHOOK_SECRET;
 
-    // Verify signature if secret is configured
-    if (webhookSecret && signature) {
-      const hmac = crypto
-        .createHmac("sha256", webhookSecret)
-        .update(body)
-        .digest("hex");
-      if (hmac !== signature) {
-        console.error("Invalid webhook signature");
-        return { statusCode: 401, body: "Unauthorized" };
-      }
+    // Fail-closed: if secret is not configured, reject all requests.
+    // An unconfigured secret means anyone can POST fake events.
+    if (!webhookSecret) {
+      console.error("[coinbase-webhook] COINBASE_WEBHOOK_SECRET is not set — rejecting all requests");
+      return { statusCode: 500, body: "Webhook secret not configured" };
+    }
+
+    if (!signature) {
+      console.error("[coinbase-webhook] Missing x-webhook-signature header");
+      return { statusCode: 401, body: "Unauthorized" };
+    }
+
+    // Verify HMAC-SHA256 signature (timing-safe)
+    const hmac = crypto.createHmac("sha256", webhookSecret).update(body).digest("hex");
+    const sigBuf = Buffer.from(signature, "hex");
+    const hmacBuf = Buffer.from(hmac, "hex");
+    const sigValid = sigBuf.length === hmacBuf.length &&
+      crypto.timingSafeEqual(sigBuf, hmacBuf);
+
+    if (!sigValid) {
+      console.error("[coinbase-webhook] Invalid webhook signature");
+      return { statusCode: 401, body: "Unauthorized" };
     }
 
     const payload = JSON.parse(body);
