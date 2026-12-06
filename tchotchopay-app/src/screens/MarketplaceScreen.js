@@ -151,7 +151,7 @@ export default function MarketplaceScreen({ navigation }) {
         <Text style={{ fontSize: 72, marginBottom: 16 }}>🎉</Text>
         <Text style={styles.successTitle}>{t.paymentSent || 'Payment Sent!'}</Text>
         <Text style={styles.successSub}>
-          {successItem} · ${amt.toFixed(2)} USDC{'\n'}No cash needed!
+          {successItem} · ${amt.toFixed(2)} USD{'\n'}No cash needed!
         </Text>
         <TouchableOpacity style={styles.successBtn} onPress={() => setSuccessItem(null)}>
           <Text style={styles.successBtnText}>{t.done || 'Done'}</Text>
@@ -165,7 +165,7 @@ export default function MarketplaceScreen({ navigation }) {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>{t.marketplace || 'Marketplace'} 🏪</Text>
-        <Text style={styles.sub}>{t.marketSub || 'Pay for anything in Haiti with USDC'}</Text>
+        <Text style={styles.sub}>{t.marketSub || 'Pay for anything in Haiti with USD'}</Text>
       </View>
 
       {/* Search */}
@@ -292,7 +292,7 @@ export default function MarketplaceScreen({ navigation }) {
                   onPress={() => setPayMethod('wallet')}
                 >
                   <Text style={styles.payTabEmoji}>💳</Text>
-                  <Text style={[styles.payTabLabel, payMethod === 'wallet' && styles.payTabLabelActive]}>USDC Wallet</Text>
+                  <Text style={[styles.payTabLabel, payMethod === 'wallet' && styles.payTabLabelActive]}>USD Wallet</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.payTab, payMethod === 'card' && styles.payTabActive]}
@@ -312,7 +312,7 @@ export default function MarketplaceScreen({ navigation }) {
                     <View style={styles.balRow}>
                       <Text style={styles.balLabel}>{t.availableBalance || 'Available balance'}</Text>
                       <Text style={[styles.balVal, walletBal < total && amt > 0 && { color: COLORS.error }]}>
-                        ${walletBal.toFixed(2)} USDC
+                        ${walletBal.toFixed(2)} USD
                       </Text>
                     </View>
                   )}

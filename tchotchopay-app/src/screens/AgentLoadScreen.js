@@ -152,7 +152,7 @@ export default function AgentLoadScreen({ navigation }) {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={s.customerName}>{customer.customerName}</Text>
-                    <Text style={s.customerSub}>{phone} · Wallet: ${customer.walletBalance?.toFixed(2) || '0.00'} USDC</Text>
+                    <Text style={s.customerSub}>{phone} · Wallet: ${customer.walletBalance?.toFixed(2) || '0.00'} USD</Text>
                   </View>
                   <View style={s.verifiedBadge}>
                     <Text style={s.verifiedTxt}>✓ Verified</Text>
@@ -213,7 +213,7 @@ export default function AgentLoadScreen({ navigation }) {
               <View style={s.receipt}>
                 <View style={s.receiptRow}>
                   <Text style={s.receiptLabel}>Amount Loaded</Text>
-                  <Text style={[s.receiptVal, { color: BRAND.green }]}>${parseFloat(amount).toFixed(2)} USDC</Text>
+                  <Text style={[s.receiptVal, { color: BRAND.green }]}>${parseFloat(amount).toFixed(2)} USD</Text>
                 </View>
                 <View style={s.receiptRow}>
                   <Text style={s.receiptLabel}>Customer</Text>
@@ -221,7 +221,7 @@ export default function AgentLoadScreen({ navigation }) {
                 </View>
                 <View style={s.receiptRow}>
                   <Text style={s.receiptLabel}>New Wallet Balance</Text>
-                  <Text style={s.receiptVal}>${result.customerNewBalance?.toFixed(2)} USDC</Text>
+                  <Text style={s.receiptVal}>${result.customerNewBalance?.toFixed(2)} USD</Text>
                 </View>
                 <View style={[s.receiptRow, { borderTopWidth: 1, borderTopColor: BRAND.border, marginTop: 8, paddingTop: 8 }]}>
                   <Text style={s.receiptLabel}>Your Float Remaining</Text>

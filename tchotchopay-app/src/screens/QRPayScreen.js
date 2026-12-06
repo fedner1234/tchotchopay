@@ -135,7 +135,7 @@ export default function QRPayScreen({ navigation }) {
           {[
             { emoji: '📲', text: 'Share your QR code with friends & family' },
             { emoji: '📸', text: 'They scan it with TchotchoPay or any camera' },
-            { emoji: '💸', text: 'Money lands in your USDC wallet instantly' },
+            { emoji: '💸', text: 'Money lands in your USD wallet instantly' },
             { emoji: '🆓', text: 'Transfers inside TchotchoPay are free' },
           ].map(({ emoji, text }) => (
             <View key={text} style={styles.howRow}>

@@ -29,7 +29,7 @@ function VirtualCardModal({ visible, onClose, user }) {
       <View style={styles.overlay}>
         <View style={styles.vcModal}>
           <Text style={styles.vcTitle}>💳 Virtual Card</Text>
-          <Text style={styles.vcSub}>Spend your USDC anywhere Visa is accepted</Text>
+          <Text style={styles.vcSub}>Spend your USD anywhere Visa is accepted</Text>
 
           {/* Card visual */}
           <TouchableOpacity onPress={() => setFlipped(f => !f)} activeOpacity={0.85}>
@@ -131,7 +131,7 @@ function ReferModal({ visible, onClose, user }) {
         <View style={styles.referModal}>
           <Text style={{ fontSize: 56, textAlign: 'center', marginBottom: 8 }}>🎁</Text>
           <Text style={styles.referTitle}>Refer & Earn</Text>
-          <Text style={styles.referSub}>Invite friends — you both get <Text style={{ color: '#10B981', fontWeight: '800' }}>$5 USDC</Text> when they send their first transfer.</Text>
+          <Text style={styles.referSub}>Invite friends — you both get <Text style={{ color: '#10B981', fontWeight: '800' }}>$5 USD</Text> when they send their first transfer.</Text>
 
           <View style={styles.referCodeBox}>
             <Text style={styles.referCodeLabel}>YOUR CODE</Text>
@@ -338,7 +338,7 @@ export default function ProfileScreen({ navigation }) {
     {
       title: t.wallet || 'Wallet',
       items: [
-        { emoji: '💳', label: 'Virtual Card',        desc: 'Spend USDC anywhere online',    bg: '#DBEAFE' },
+        { emoji: '💳', label: 'Virtual Card',        desc: 'Spend USD anywhere online',    bg: '#DBEAFE' },
         { emoji: '👥', label: 'Refer & Earn',        desc: 'Get $5 for each friend invited', bg: '#D1FAE5' },
         { emoji: '📋', label: 'Transaction History', desc: 'View all payments & receipts',   bg: '#EDE9FE' },
       ],

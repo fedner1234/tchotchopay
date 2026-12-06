@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import {
-  View, Text, StyleSheet, TouchableOpacity,
+  View, Text, StyleSheet, TouchableOpacity, Image,
   FlatList, Dimensions, Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -52,6 +52,11 @@ export default function OnboardingScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.safe}>
+      {/* Logo header */}
+      <View style={styles.logoHeader}>
+        <Image source={require('../../assets/tp-logo.jpg')} style={styles.headerLogo} resizeMode="contain" />
+      </View>
+
       {/* Skip */}
       <TouchableOpacity style={styles.skipBtn} onPress={skip}>
         <Text style={styles.skipText}>Skip</Text>
@@ -105,6 +110,9 @@ export default function OnboardingScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.cream },
+
+  logoHeader: { alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
+  headerLogo: { width: 140, height: 90, borderRadius: 10, backgroundColor: COLORS.white },
 
   skipBtn: { alignSelf: 'flex-end', paddingHorizontal: 24, paddingTop: 8, paddingBottom: 4 },
   skipText: { fontSize: 14, color: COLORS.textMid, fontWeight: '600' },

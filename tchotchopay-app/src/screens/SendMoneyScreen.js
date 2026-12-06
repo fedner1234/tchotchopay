@@ -15,7 +15,7 @@ import { COLORS } from '../theme/colors';
 const PROVIDERS = [
   { id: 'moncash', name: 'MonCash', emoji: '📱', color: '#00A651' },
   { id: 'natcash', name: 'NatCash', emoji: '📲', color: '#003087' },
-  { id: 'wallet',  name: 'USDC Wallet', emoji: '💳', color: COLORS.navy },
+  { id: 'wallet',  name: 'USD Wallet', emoji: '💳', color: COLORS.navy },
 ];
 
 const RECENT = [
@@ -35,7 +35,7 @@ export default function SendMoneyScreen({ navigation }) {
   const [step, setStep] = useState('recipient');
   const [provider, setProvider]   = useState('moncash');
   const [recipient, setRecipient] = useState(null);
-  const [walletAddr, setWalletAddr] = useState('');   // destination wallet address (USDC sends)
+  const [walletAddr, setWalletAddr] = useState('');   // destination wallet address (USD sends)
   const [walletAddrInput, setWalletAddrInput] = useState(''); // typing state
   const [amountStr, setAmountStr] = useState('0');
   const [payMethod, setPayMethod] = useState('wallet'); // 'wallet' | 'card'
@@ -79,7 +79,7 @@ export default function SendMoneyScreen({ navigation }) {
     }
     setLoading(true);
     try {
-      // USDC wallet-to-wallet transfer (direct on-chain)
+      // USD wallet-to-wallet transfer (direct on-chain)
       if (provider === 'wallet') {
         const destAddr = walletAddr.trim();
         if (!destAddr) throw new Error('Please enter a valid wallet address.');
@@ -215,7 +215,7 @@ export default function SendMoneyScreen({ navigation }) {
             ))}
           </View>
 
-          {/* ── USDC Wallet: address input ── */}
+          {/* ── USD Wallet: address input ── */}
           {isWalletSend ? (
             <>
               <Text style={styles.sectionLabel}>Recipient Wallet Address</Text>
@@ -304,7 +304,7 @@ export default function SendMoneyScreen({ navigation }) {
             <Text style={styles.pillName}>{recipient?.name}</Text>
           </View>
           <Text style={styles.amountDisplay}>${amountStr}</Text>
-          <Text style={styles.amountUsdc}>{amount.toFixed(2)} USDC</Text>
+          <Text style={styles.amountUsdc}>{amount.toFixed(2)} USD</Text>
           {amount > 0 && (
             <Text style={styles.amountRate}>≈ {htgVal.toLocaleString()} HTG · Fee: ${fee.toFixed(2)}</Text>
           )}
@@ -372,7 +372,7 @@ export default function SendMoneyScreen({ navigation }) {
           >
             <Text style={styles.payTabEmoji}>💳</Text>
             <Text style={[styles.payTabLabel, payMethod === 'wallet' && styles.payTabLabelActive]}>
-              USDC Wallet
+              USD Wallet
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -389,7 +389,7 @@ export default function SendMoneyScreen({ navigation }) {
         {/* Wallet panel */}
         {payMethod === 'wallet' && (
           <View style={styles.payPanel}>
-            <Text style={styles.payPanelTitle}>💳 Pay from USDC Wallet</Text>
+            <Text style={styles.payPanelTitle}>💳 Pay from USD Wallet</Text>
             {walletBalance === null ? (
               <ActivityIndicator color={COLORS.navy} style={{ marginVertical: 12 }} />
             ) : (
@@ -400,7 +400,7 @@ export default function SendMoneyScreen({ navigation }) {
                     styles.balanceVal,
                     walletBalance < total && { color: '#EF4444' },
                   ]}>
-                    ${walletBalance.toFixed(2)} USDC
+                    ${walletBalance.toFixed(2)} USD
                   </Text>
                 </View>
                 {walletBalance < total && (

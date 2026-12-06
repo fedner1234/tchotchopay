@@ -111,7 +111,7 @@ export default function WalletScreen({ route }) {
     }
   }, [route?.params?.openAddFunds]);
 
-  // Auto-open Receive (USDC tab) when navigated from HomeScreen "Receive" button
+  // Auto-open Receive (USD tab) when navigated from HomeScreen "Receive" button
   useEffect(() => {
     if (route?.params?.openReceive && !openedReceive.current) {
       openedReceive.current = true;
@@ -273,7 +273,7 @@ export default function WalletScreen({ route }) {
 
   const shareAddress = async () => {
     if (!walletAddress) return;
-    await Share.share({ message: `My Tchotcho Pay USDC wallet address:\n${walletAddress}` });
+    await Share.share({ message: `My Tchotcho Pay USD wallet address:\n${walletAddress}` });
   };
 
   // Truncate address for display: first 8 + … + last 6
@@ -291,7 +291,7 @@ export default function WalletScreen({ route }) {
         contentContainerStyle={{ paddingBottom: 48 }}
       >
         <Text style={styles.heading}>Pòtmonè mwen 💳</Text>
-        <Text style={styles.sub}>USDC · Digital Dollar Wallet</Text>
+        <Text style={styles.sub}>USD · Digital Dollar Wallet</Text>
 
         {loading ? (
           <ActivityIndicator color={COLORS.navy} size="large" style={{ marginTop: 60 }} />
@@ -365,7 +365,7 @@ export default function WalletScreen({ route }) {
                 </View>
               </View>
               <Text style={styles.walletAddrDesc}>
-                Send USDC to this address to fund your wallet. Funds arrive in minutes.
+                Send USD to this address to fund your wallet. Funds arrive in minutes.
               </Text>
               <TouchableOpacity style={styles.addrFullBox} onPress={copyAddress} activeOpacity={0.7}>
                 <Text style={styles.addrFull} numberOfLines={2} selectable>
@@ -387,8 +387,8 @@ export default function WalletScreen({ route }) {
 
             {/* ── Savings Progress ── */}
             <View style={styles.savingsCard}>
-              <Text style={styles.savingsTitle}>💰 USDC Savings Goal</Text>
-              <Text style={styles.savingsSub}>Keep your value. USDC = $1 always.</Text>
+              <Text style={styles.savingsTitle}>💰 USD Savings Goal</Text>
+              <Text style={styles.savingsSub}>Keep your value in US Dollars, always stable.</Text>
               <View style={styles.savingsBar}>
                 <LinearGradient
                   colors={[COLORS.navy, COLORS.cyan]}
@@ -432,7 +432,7 @@ export default function WalletScreen({ route }) {
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Arc Wallet Address</Text>
-            <Text style={styles.modalSub}>Your USDC receiving address on the Arc network</Text>
+            <Text style={styles.modalSub}>Your USD receiving address on the Arc network</Text>
             <View style={styles.qrCenter}>
               <MiniQR value={walletAddress || 'tchotchopay'} size={200} />
             </View>
@@ -460,7 +460,7 @@ export default function WalletScreen({ route }) {
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Cash Out 🏦</Text>
             <Text style={styles.modalSub}>
-              Balance: <Text style={{ color: COLORS.gold, fontWeight: '800' }}>${balance.toFixed(2)} USDC</Text>
+              Balance: <Text style={{ color: COLORS.gold, fontWeight: '800' }}>${balance.toFixed(2)} USD</Text>
             </Text>
 
             {/* Method selector */}
@@ -507,7 +507,7 @@ export default function WalletScreen({ route }) {
                 <TouchableOpacity style={styles.coMethodCardSavings} onPress={() => setCashOutModal(false)}>
                   <Text style={styles.coMethodEmoji}>💎</Text>
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.coMethodName, { color: COLORS.navy }]}>Keep as USDC</Text>
+                    <Text style={[styles.coMethodName, { color: COLORS.navy }]}>Keep as USD</Text>
                     <Text style={styles.coMethodDesc}>Hold your digital dollars — no fees, no loss of value</Text>
                   </View>
                 </TouchableOpacity>
@@ -562,7 +562,7 @@ export default function WalletScreen({ route }) {
                     </View>
                     <View style={styles.achInfoBox}>
                       <Text style={styles.achInfoText}>⚡ Usually arrives within minutes</Text>
-                      <Text style={styles.achInfoText}>💱 USDC → HTG converted at live rate</Text>
+                      <Text style={styles.achInfoText}>💱 USD → HTG converted at live rate</Text>
                       <Text style={styles.achInfoText}>💰 1% cash-out fee applies</Text>
                     </View>
                     <TouchableOpacity style={styles.addBtn} onPress={handleCashOut} disabled={cashOutSending}>
@@ -651,7 +651,7 @@ export default function WalletScreen({ route }) {
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Add Funds</Text>
-            <Text style={styles.modalSub}>Load your USDC wallet instantly</Text>
+            <Text style={styles.modalSub}>Load your USD wallet instantly</Text>
 
             <View style={styles.fundsTabs}>
               <TouchableOpacity
@@ -673,7 +673,7 @@ export default function WalletScreen({ route }) {
                 onPress={() => setFundsTab('usdc')}
               >
                 <Text style={styles.fundsTabEmoji}>🔗</Text>
-                <Text style={[styles.fundsTabLabel, fundsTab === 'usdc' && styles.fundsTabLabelActive]}>USDC</Text>
+                <Text style={[styles.fundsTabLabel, fundsTab === 'usdc' && styles.fundsTabLabelActive]}>USD</Text>
               </TouchableOpacity>
             </View>
 
@@ -791,11 +791,11 @@ export default function WalletScreen({ route }) {
               </>
             )}
 
-            {/* USDC RECEIVE TAB */}
+            {/* USD RECEIVE TAB */}
             {fundsTab === 'usdc' && (
               <>
                 <Text style={styles.usdcDesc}>
-                  Send USDC to your Arc wallet address below. Funds arrive within minutes.
+                  Send USD to your Arc wallet address below. Funds arrive within minutes.
                 </Text>
                 <View style={styles.qrCenter}>
                   <MiniQR value={walletAddress || 'tchotchopay'} size={180} />

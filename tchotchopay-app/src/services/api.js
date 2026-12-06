@@ -24,7 +24,7 @@ export const loginUser = (data) =>
   api.post('/.netlify/functions/login', data);
 
 // --- WALLET ---
-// Fetch USDC balance from Circle (POST with action: getBalance)
+// Fetch USD balance from Circle (POST with action: getBalance)
 export const getWalletBalance = (walletId) =>
   api.post('/.netlify/functions/circle-wallet', { action: 'getBalance', walletId });
 

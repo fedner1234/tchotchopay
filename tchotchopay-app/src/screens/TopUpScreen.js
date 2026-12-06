@@ -292,7 +292,7 @@ export default function TopUpScreen() {
             >
               <Text style={styles.payTabEmoji}>💳</Text>
               <Text style={[styles.payTabLabel, payMethod === 'wallet' && styles.payTabLabelActive]}>
-                USDC Wallet
+                USD Wallet
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -306,10 +306,10 @@ export default function TopUpScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* USDC Wallet panel */}
+          {/* USD Wallet panel */}
           {payMethod === 'wallet' && (
             <View style={styles.payPanel}>
-              <Text style={styles.payPanelTitle}>💳 Pay from USDC Wallet</Text>
+              <Text style={styles.payPanelTitle}>💳 Pay from USD Wallet</Text>
               {walletBalance === null ? (
                 <ActivityIndicator color={COLORS.navy} style={{ marginVertical: 12 }} />
               ) : (
@@ -320,7 +320,7 @@ export default function TopUpScreen() {
                       styles.balanceVal,
                       walletBalance < total && { color: '#EF4444' },
                     ]}>
-                      ${walletBalance.toFixed(2)} USDC
+                      ${walletBalance.toFixed(2)} USD
                     </Text>
                   </View>
                   {walletBalance < total && (

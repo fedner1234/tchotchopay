@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
+  View, Text, TextInput, TouchableOpacity, StyleSheet, Image,
   KeyboardAvoidingView, Platform, ScrollView, Alert, ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -32,8 +32,11 @@ export default function LoginScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           {/* Logo area */}
           <View style={styles.logoBox}>
-            <Text style={styles.logo}>💸</Text>
-            <Text style={styles.brand}>TchotchoPay</Text>
+            <Image
+              source={require('../../assets/tp-logo.jpg')}
+              style={styles.logoImg}
+              resizeMode="contain"
+            />
             <Text style={styles.tagline}>Voye lajan — fasil, vit, san komisyon</Text>
           </View>
 
@@ -102,8 +105,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#011240' },
   container: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 40 },
   logoBox: { alignItems: 'center', marginBottom: 36 },
-  logo: { fontSize: 64 },
-  brand: { fontSize: 28, fontWeight: '800', color: '#fff', marginTop: 8 },
+  logoImg: { width: 180, height: 116, marginBottom: 8, borderRadius: 12, backgroundColor: '#fff' },
   tagline: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 4, textAlign: 'center' },
   card: {
     backgroundColor: '#fff', borderRadius: 24, padding: 24,
