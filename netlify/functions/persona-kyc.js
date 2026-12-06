@@ -94,20 +94,24 @@ async function supabaseUpdate(userId, fields) {
 }
 
 // ── Webhook signature verification ──────────────────────────────
+// Fail-closed: returns false if PERSONA_WEBHOOK_SECRET is not set.
+// Uses timingSafeEqual to prevent timing attacks.
+const nodeCrypto = require('crypto');
 async function verifyPersonaWebhook(body, signature) {
-  if (!PERSONA_WEBHOOK_SECRET || !signature) return false;
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(PERSONA_WEBHOOK_SECRET),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(body));
-  const computed = 'sha256=' + Array.from(new Uint8Array(sig))
-    .map(b => b.toString(16).padStart(2, '0')).join('');
-  return computed === signature;
+  if (!PERSONA_WEBHOOK_SECRET) {
+    console.error('[persona-kyc] PERSONA_WEBHOOK_SECRET not set — rejecting all webhook requests');
+    return false;
+  }
+  if (!signature) return false;
+  try {
+    const hmac = nodeCrypto.createHmac('sha256', PERSONA_WEBHOOK_SECRET).update(body).digest('hex');
+    const computed = 'sha256=' + hmac;
+    // Timing-safe comparison — both must be same length first
+    if (computed.length !== signature.length) return false;
+    return nodeCrypto.timingSafeEqual(Buffer.from(computed), Buffer.from(signature));
+  } catch {
+    return false;
+  }
 }
 
 // ── Handler ──────────────────────────────────────────────────────
@@ -134,8 +138,10 @@ exports.handler = async (event) => {
 
       if (userId && (status === 'completed' || status === 'approved')) {
         try {
+          // Set kyc_status = 'approved' so payment functions can gate on it.
+          // wallet-pay.js and send-payment.js check kyc_status !== 'approved'.
           await supabaseUpdate(userId, {
-            kyc_status: 'verified',
+            kyc_status: 'approved',
             kyc_inquiry_id: inquiryId,
             kyc_completed_at: new Date().toISOString(),
           });
@@ -258,8 +264,9 @@ exports.handler = async (event) => {
       if (userId) {
         try {
           if (status === 'completed' || status === 'approved') {
+            // Set kyc_status = 'approved' — matches the gate in wallet-pay.js / send-payment.js
             await supabaseUpdate(userId, {
-              kyc_status: 'verified',
+              kyc_status: 'approved',
               kyc_inquiry_id: inquiryId,
               kyc_completed_at: new Date().toISOString(),
             });

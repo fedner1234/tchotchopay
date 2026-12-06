@@ -1,17 +1,30 @@
 // verify-otp.js — Twilio Verify API check (no phone number purchase needed)
 // Env vars: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID
+// Security hardening (Dec 6 2026 audit):
+//   - Added IP-based rate limiting (10 attempts per 10 minutes per IP)
+//   - Prevents brute-force OTP guessing at the network layer
 
 const https = require('https');
+const { limiters } = require('./lib/rate-limit');
 
 const headers = {
   'Access-Control-Allow-Origin': 'https://tchotchopay.com',
   'Access-Control-Allow-Headers': 'Content-Type',
-  'Content-Type': 'application/json'
+  'Content-Type': 'application/json',
 };
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
+
+  // ── Rate limiting: 10 verify attempts per 10 minutes per IP ──────
+  const clientIP = event.headers['x-nf-client-connection-ip']
+    || (event.headers['x-forwarded-for'] || '').split(',')[0].trim()
+    || 'unknown';
+
+  if (await limiters.verifyOtp(clientIP)) {
+    return { statusCode: 429, headers, body: JSON.stringify({ error: 'Too many verification attempts. Please wait before trying again.', verified: false }) };
+  }
 
   let phone, code;
   try {
@@ -19,6 +32,7 @@ exports.handler = async (event) => {
   } catch {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid request body' }) };
   }
+
   if (!phone || !code) return { statusCode: 400, headers, body: JSON.stringify({ error: 'Phone and code required' }) };
 
   const accountSid = process.env.TWILIO_ACCOUNT_SID;
@@ -58,7 +72,6 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers, body: JSON.stringify({ success: true, verified: true }) };
   }
 
-  // expired, wrong code, or already used
   const msg = data.status === 'canceled'  ? 'Code expired. Please request a new code.' :
               data.status === 'pending'    ? 'Incorrect code. Please try again.' :
               data.message                 || 'Verification failed.';

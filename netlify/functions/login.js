@@ -83,14 +83,18 @@ function verifyPassword(password, storedHash) {
   return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(testHash, 'hex'));
 }
 
-// Generate a simple session token
+// Generate a session token using dedicated SESSION_SECRET.
+// Throws if SESSION_SECRET is not set — do not fall back to other keys.
 function generateSessionToken(userId) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
+  }
   const payload = Buffer.from(JSON.stringify({
     userId,
     iat: Date.now(),
     exp: Date.now() + (7 * 24 * 60 * 60 * 1000), // 7 days
   })).toString('base64');
-  const secret = process.env.SESSION_SECRET || process.env.SUPABASE_SERVICE_KEY || 'fallback-secret';
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex');
   return `${payload}.${sig}`;
 }
@@ -120,36 +124,29 @@ async function getUserByEmail(email) {
   return rows[0] || null;
 }
 
-// Get Circle wallet balance via Alchemy
-async function getWalletBalance(walletAddress) {
-  if (!walletAddress) return null;
+// Get user's USD balance from Supabase ledger (source of truth).
+// The on-chain balance is on Circle's Arc mainnet — not queryable
+// via Alchemy's Base Sepolia endpoint. Use the DB balance for display;
+// the Circle API (circle-wallet.js getBalance) is for on-chain verification.
+async function getWalletBalance(userId) {
+  if (!userId) return '0.00';
   try {
-    const alchemyKey = process.env.ALCHEMY_API_KEY;
-    const network = process.env.ALCHEMY_NETWORK || 'base-sepolia';
-    const usdcContract = network.includes('sepolia')
-      ? '0x036CbD53842c5426634e7929541eC2318f3dCF7e'
-      : '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
-
-    const resp = await fetch(`https://${network}.g.alchemy.com/v2/${alchemyKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        jsonrpc: '2.0', id: 1, method: 'eth_call',
-        params: [{
-          to: usdcContract,
-          data: '0x70a08231000000000000000000000000' + walletAddress.slice(2),
-        }, 'latest'],
-      }),
-    });
-    const data = await resp.json();
-    if (data.result) {
-      const raw = parseInt(data.result, 16);
-      return (raw / 1e6).toFixed(2); // USDC has 6 decimals
-    }
+    const res = await fetch(
+      `${process.env.SUPABASE_URL}/rest/v1/users?id=eq.${encodeURIComponent(userId)}&select=usdc_balance&limit=1`,
+      {
+        headers: {
+          apikey: process.env.SUPABASE_SERVICE_KEY,
+          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`,
+        },
+      }
+    );
+    if (!res.ok) return '0.00';
+    const rows = await res.json();
+    return parseFloat(rows?.[0]?.usdc_balance || '0').toFixed(2);
   } catch (e) {
-    console.error('Balance fetch error:', e.message);
+    console.error('[login] Balance fetch error:', e.message);
+    return '0.00';
   }
-  return '0.00';
 }
 
 exports.handler = async (event) => {
@@ -210,8 +207,8 @@ exports.handler = async (event) => {
       };
     }
 
-    // Get wallet balance (non-blocking)
-    const usdcBalance = await getWalletBalance(user.wallet_address);
+    // Get wallet balance from Supabase ledger (source of truth)
+    const usdcBalance = await getWalletBalance(user.id);
 
     const sessionToken = generateSessionToken(user.id);
 

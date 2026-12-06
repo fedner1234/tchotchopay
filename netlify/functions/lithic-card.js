@@ -3,7 +3,10 @@
 // Handles: create account holder, issue card, freeze/unfreeze, reveal PAN
 // All secrets are server-side only (LITHIC_API_KEY in Netlify env vars — NEVER in code)
 
-const crypto = require('crypto');
+// Security hardening (Dec 6 2026 audit):
+//   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback-secret
+
+const { verifySessionToken } = require('./lib/auth');
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': 'https://tchotchopay.com',
@@ -19,17 +22,8 @@ function respond(statusCode, body) {
 }
 
 function verifySession(token) {
-  try {
-    const [payload, sig] = token.split('.');
-    const secret = process.env.SUPABASE_SERVICE_KEY || 'fallback-secret';
-    const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString());
-    if (Date.now() > data.exp) return null;
-    return data;
-  } catch {
-    return null;
-  }
+  // Returns userId (string) or null; delegates to shared lib/auth.js
+  return verifySessionToken(token);
 }
 
 // ── Supabase ──────────────────────────────────────────────────────────────────

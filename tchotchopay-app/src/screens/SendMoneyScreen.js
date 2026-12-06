@@ -12,10 +12,12 @@ import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { COLORS } from '../theme/colors';
 
+// MonCash and NatCash are disabled until official API credentials are obtained.
+// Set comingSoon: false and remove the disabled check below when ready.
 const PROVIDERS = [
-  { id: 'moncash', name: 'MonCash', emoji: '📱', color: '#00A651' },
-  { id: 'natcash', name: 'NatCash', emoji: '📲', color: '#003087' },
-  { id: 'wallet',  name: 'USD Wallet', emoji: '💳', color: COLORS.navy },
+  { id: 'moncash', name: 'MonCash',    emoji: '📱', color: '#00A651', comingSoon: true },
+  { id: 'natcash', name: 'NatCash',    emoji: '📲', color: '#003087', comingSoon: true },
+  { id: 'wallet',  name: 'USD Wallet', emoji: '💳', color: COLORS.navy, comingSoon: false },
 ];
 
 const RECENT = [
@@ -33,7 +35,8 @@ export default function SendMoneyScreen({ navigation }) {
 
   // Steps: 'recipient' → 'amount' → 'payment' → success
   const [step, setStep] = useState('recipient');
-  const [provider, setProvider]   = useState('moncash');
+  // Default to 'wallet' — MonCash/NatCash are coming soon
+  const [provider, setProvider]   = useState('wallet');
   const [recipient, setRecipient] = useState(null);
   const [walletAddr, setWalletAddr] = useState('');   // destination wallet address (USD sends)
   const [walletAddrInput, setWalletAddrInput] = useState(''); // typing state
@@ -71,6 +74,15 @@ export default function SendMoneyScreen({ navigation }) {
 
   /* ── execute send via wallet balance ── */
   const sendViaWallet = async () => {
+    // Guard: MonCash/NatCash not available — do not deduct balance
+    const selectedProvider = PROVIDERS.find(p => p.id === provider);
+    if (selectedProvider?.comingSoon) {
+      return Alert.alert(
+        'Provider Not Available',
+        'MonCash and NatCash cash-out is coming soon. No funds have been deducted.',
+      );
+    }
+
     if (walletBalance !== null && walletBalance < total) {
       return Alert.alert(
         'Insufficient Balance',
@@ -113,6 +125,15 @@ export default function SendMoneyScreen({ navigation }) {
 
   /* ── execute send via Stripe card ── */
   const sendViaCard = async () => {
+    // Guard: MonCash/NatCash not available — do not create a Stripe charge
+    const selectedProvider = PROVIDERS.find(p => p.id === provider);
+    if (selectedProvider?.comingSoon) {
+      return Alert.alert(
+        'Provider Not Available',
+        'MonCash and NatCash cash-out is coming soon. Your card has not been charged.',
+      );
+    }
+
     setLoading(true);
     try {
       // 1. Create Stripe payment intent for the full amount
@@ -204,13 +225,32 @@ export default function SendMoneyScreen({ navigation }) {
             {PROVIDERS.map(p => (
               <TouchableOpacity
                 key={p.id}
-                style={[styles.providerChip, provider === p.id && { borderColor: p.color, backgroundColor: '#EFF6FF' }]}
-                onPress={() => { setProvider(p.id); setWalletAddrInput(''); }}
+                style={[
+                  styles.providerChip,
+                  provider === p.id && !p.comingSoon && { borderColor: p.color, backgroundColor: '#EFF6FF' },
+                  p.comingSoon && { opacity: 0.55 },
+                ]}
+                onPress={() => {
+                  if (p.comingSoon) {
+                    Alert.alert(
+                      `${p.name} — Coming Soon`,
+                      'Cash-out to this provider is not yet available. We are working to integrate it. Try USD Wallet for peer-to-peer transfers.',
+                    );
+                    return;
+                  }
+                  setProvider(p.id);
+                  setWalletAddrInput('');
+                }}
               >
                 <Text style={{ fontSize: 20 }}>{p.emoji}</Text>
-                <Text style={[styles.providerLabel, provider === p.id && { color: p.color, fontWeight: '700' }]}>
+                <Text style={[styles.providerLabel, provider === p.id && !p.comingSoon && { color: p.color, fontWeight: '700' }]}>
                   {p.name}
                 </Text>
+                {p.comingSoon && (
+                  <Text style={{ fontSize: 9, color: '#888', fontWeight: '700', textTransform: 'uppercase' }}>
+                    Soon
+                  </Text>
+                )}
               </TouchableOpacity>
             ))}
           </View>

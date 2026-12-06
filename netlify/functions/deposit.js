@@ -1,8 +1,14 @@
 // deposit.js — Stripe Payment Intent for USDC wallet deposits
-// Env vars required: STRIPE_SECRET_KEY
+// Env vars required: STRIPE_SECRET_KEY, SESSION_SECRET
 // Amount range: $5 – $2000
+//
+// Security hardening (Dec 6 2026 audit):
+//   - userId is now derived from the verified session token, not from the POST body.
+//   - Prevents an unauthenticated caller from forging userId in Stripe PI metadata,
+//     which would have caused the webhook to credit an arbitrary user's account.
 
 const STRIPE_API = 'https://api.stripe.com/v1';
+const { verifySessionToken } = require('./lib/auth');
 
 const ALLOWED_ORIGINS = [
   'https://tchotchopay.com',
@@ -75,9 +81,17 @@ exports.handler = async (event) => {
     || (event.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (isRateLimited(ip)) return { statusCode: 429, headers, body: JSON.stringify({ error: 'Too many requests' }) };
 
-  let amount, userId;
+  // ── Authentication required — userId comes from verified session, not body ──
+  const authHeader = event.headers['authorization'] || event.headers['Authorization'] || '';
+  const rawToken   = authHeader.replace(/^Bearer\s+/i, '').trim();
+  const userId     = verifySessionToken(rawToken);
+  if (!userId) {
+    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Authentication required. Please sign in.' }) };
+  }
+
+  let amount;
   try {
-    ({ amount, userId } = JSON.parse(event.body || '{}'));
+    ({ amount } = JSON.parse(event.body || '{}'));
   } catch {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
@@ -85,9 +99,6 @@ exports.handler = async (event) => {
   const amtNum = Number(amount);
   if (isNaN(amtNum) || amtNum < 5 || amtNum > 2000) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Amount must be between $5 and $2,000' }) };
-  }
-  if (!userId) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'userId required' }) };
   }
 
   try {

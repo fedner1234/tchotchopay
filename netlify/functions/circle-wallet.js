@@ -5,33 +5,19 @@
 
 const { webcrypto } = require("node:crypto");
 const subtle = webcrypto.subtle;
-const crypto  = require("node:crypto");
+
+// Security hardening (Dec 6 2026 audit):
+//   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback to SUPABASE_SERVICE_KEY
+//   - Uses shared lib/rate-limit.js — Upstash Redis for persistent rate limiting
+const { verifySessionToken } = require("./lib/auth");
+const { limiters } = require("./lib/rate-limit");
 
 const CIRCLE_API_BASE = "https://api.circle.com/v1/w3s";
 const CIRCLE_API_KEY = process.env.CIRCLE_API_KEY;
 const CIRCLE_ENTITY_SECRET = process.env.CIRCLE_ENTITY_SECRET; // 32-byte hex
 
-// ── Auth: verify session token (same logic as update-profile.js) ──────────────
 // Actions that require a valid user session
 const AUTH_REQUIRED_ACTIONS = new Set(["sendUsdc", "getBalance", "getWallet", "listWallets", "getTransaction"]);
-
-function verifySessionToken(token) {
-  try {
-    if (!token) return null;
-    const dot = token.lastIndexOf(".");
-    if (dot < 0) return null;
-    const payload  = token.slice(0, dot);
-    const sig      = token.slice(dot + 1);
-    const secret   = process.env.SUPABASE_SERVICE_KEY;
-    if (!secret) return null;
-    const expected = crypto.createHmac("sha256", secret).update(payload).digest("hex");
-    if (sig.length !== 64 || expected.length !== 64) return null;
-    if (!crypto.timingSafeEqual(Buffer.from(sig, "hex"), Buffer.from(expected, "hex"))) return null;
-    const data = JSON.parse(Buffer.from(payload, "base64").toString("utf8"));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch { return null; }
-}
 
 // ── Allowed origins ────────────────────────────────────────────
 const ALLOWED_ORIGINS = [
@@ -55,19 +41,7 @@ function getCORSHeaders(requestOrigin) {
   };
 }
 
-// ── Rate limiter (5 calls/min per IP for mutating ops, 20 for reads) ──
-const rateLimitStore = {};
-function isRateLimited(ip, action) {
-  const mutating = ["createWalletSet", "createWallet", "sendUsdc"];
-  const max = mutating.includes(action) ? 5 : 20;
-  const key = `circle:${ip}:${action}`;
-  const now = Date.now();
-  if (!rateLimitStore[key]) rateLimitStore[key] = [];
-  rateLimitStore[key] = rateLimitStore[key].filter((t) => now - t < 60000);
-  if (rateLimitStore[key].length >= max) return true;
-  rateLimitStore[key].push(now);
-  return false;
-}
+// Rate limiting uses shared lib/rate-limit.js (Upstash Redis + in-memory fallback)
 
 // ── Encrypt entity secret with Circle's RSA public key ──────────────────────
 async function getEntitySecretCiphertext() {
@@ -196,12 +170,16 @@ exports.handler = async (event) => {
     };
   }
 
-  // Rate limiting
+  // Rate limiting — mutating actions use circleMutate (5/min), reads use circleRead (20/min)
   const clientIP =
     event.headers["x-nf-client-connection-ip"] ||
     (event.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
     "unknown";
-  if (isRateLimited(clientIP, action)) {
+  const mutatingActions = new Set(["createWalletSet", "createWallet", "sendUsdc"]);
+  const limited = mutatingActions.has(action)
+    ? await limiters.circleMutate(clientIP)
+    : await limiters.circleRead(clientIP);
+  if (limited) {
     return { statusCode: 429, headers, body: JSON.stringify({ error: "Too many requests. Please wait." }) };
   }
 

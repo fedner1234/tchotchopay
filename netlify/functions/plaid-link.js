@@ -2,8 +2,11 @@
 // Plaid bank-linking integration for TchotchoPay
 // Handles: createLinkToken, exchangeToken, getAccounts, initiateTransfer
 
+// Security hardening (Dec 6 2026 audit):
+//   - Uses shared lib/auth.js — SESSION_SECRET required, no fallback to SUPABASE_SERVICE_KEY
+
 const https  = require('https');
-const crypto = require('crypto');
+const { verifySessionToken } = require('./lib/auth');
 
 const PLAID_CLIENT_ID = process.env.PLAID_CLIENT_ID;
 const PLAID_SECRET    = process.env.PLAID_SECRET;
@@ -90,27 +93,7 @@ async function supabaseFetch(path, method = 'GET', body = null) {
   });
 }
 
-// ── Verify HMAC session token (issued by register.js / login.js) ──────────
-function verifySessionToken(token) {
-  try {
-    if (!token) return null;
-    const dot = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload = token.slice(0, dot);
-    const sig     = token.slice(dot + 1);
-    const secret  = SUPABASE_SERVICE_KEY;
-    if (!secret) return null;
-    const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');
-    // Constant-time compare (both must be 64-char hex)
-    if (sig.length !== 64 || expected.length !== 64) return null;
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch {
-    return null;
-  }
-}
+// verifySessionToken imported from lib/auth.js above
 
 // ── Verify Plaid webhook JWT (ES256, signed by Plaid) ─────────────────────
 async function verifyPlaidWebhookJWT(token) {

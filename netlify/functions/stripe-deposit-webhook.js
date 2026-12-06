@@ -61,6 +61,27 @@ async function verifyStripeSignature(rawBody, sigHeader, secret) {
 }
 
 // ── Supabase helpers ─────────────────────────────────────────────────────────
+async function supabaseRPC(functionName, params) {
+  const res = await fetch(
+    `${process.env.SUPABASE_URL}/rest/v1/rpc/${functionName}`,
+    {
+      method: 'POST',
+      headers: {
+        apikey:          process.env.SUPABASE_SERVICE_KEY,
+        Authorization:  `Bearer ${process.env.SUPABASE_SERVICE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer:         'return=representation',
+      },
+      body: JSON.stringify(params),
+    }
+  );
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Supabase RPC ${functionName} failed: ${text}`);
+  }
+  return res.json();
+}
+
 async function supabaseGet(userId) {
   const res = await fetch(
     `${process.env.SUPABASE_URL}/rest/v1/users?id=eq.${encodeURIComponent(userId)}&select=id,circle_wallet_id,wallet_address,usdc_balance`,
@@ -216,47 +237,63 @@ exports.handler = async (event) => {
   const depositAmt = parseFloat(pi.metadata.depositUSDC);
 
   if (!userId || isNaN(depositAmt) || depositAmt <= 0) {
-    console.error('Invalid deposit metadata:', pi.metadata);
+    console.error('[stripe-deposit] Invalid deposit metadata:', Object.keys(pi.metadata || {}));
     return { statusCode: 400, body: 'Invalid metadata' };
   }
+
+  // ── IDEMPOTENCY: abort if this Stripe PI was already processed ────────────
+  // Stripe retries webhooks. Without this check the same payment intent
+  // could credit a user twice. We use the atomic credit_balance_atomic()
+  // Supabase function which checks idempotency_key before crediting.
+  const idempotencyKey = `stripe:${pi.id}`;
 
   try {
     // 1. Fetch user from Supabase (need wallet_address for Arc transfer)
     const user = await supabaseGet(userId);
-    if (!user) throw new Error(`User ${userId} not found in Supabase`);
+    if (!user) throw new Error(`User not found`);
 
-    const treasuryWalletId = process.env.CIRCLE_TREASURY_WALLET_ID;
-    const userWalletAddress = user.wallet_address; // Arc blockchain address e.g. 0xabc...
+    // 2. Atomic credit via Supabase RPC — handles idempotency + balance + ledger row
+    const feeAmt = parseFloat(pi.metadata.feeCents || '0') / 100;
+    const creditResult = await supabaseRPC('credit_balance_atomic', {
+      p_user_id:          userId,
+      p_amount:           depositAmt,
+      p_fee:              feeAmt,
+      p_type:             'deposit',
+      p_description:      `Wallet deposit via Stripe`,
+      p_idempotency_key:  idempotencyKey,
+      p_stripe_pi_id:     pi.id,
+      p_provider_data:    JSON.stringify({ piId: pi.id, amountCents: pi.amount }),
+    });
 
-    // 2. Transfer USDC from treasury → user's Arc wallet
+    if (creditResult?.duplicate) {
+      console.log(`[stripe-deposit] Duplicate webhook ignored: ${pi.id}`);
+      return { statusCode: 200, body: 'Already processed' };
+    }
+
+    console.log(`[stripe-deposit] Credited ${depositAmt} USD to user (tx: ${creditResult?.transactionId})`);
+
+    const treasuryWalletId  = process.env.CIRCLE_TREASURY_WALLET_ID;
+    const userWalletAddress = user.wallet_address;
+
+    // 3. Transfer USDC from treasury → user's Arc wallet
     if (treasuryWalletId && userWalletAddress) {
       await transferUSDC(treasuryWalletId, userWalletAddress, depositAmt);
-      console.log(`✅ Transferred ${depositAmt} USDC → ${userWalletAddress} (user: ${userId})`);
 
-      // 3. Check treasury balance and alert if low
+      // 4. Check treasury balance and alert if low
       const balance = await getTreasuryBalance(treasuryWalletId);
       if (balance !== null && balance < ALERT_THRESHOLD) {
         await sendLowBalanceAlert(balance, ALERT_THRESHOLD);
       }
     } else {
-      // Treasury or user wallet not configured — log for manual processing
-      console.warn(`Circle not fully configured — recording ${depositAmt} USDC deposit for user ${userId} (manual credit needed)`);
+      console.warn(`[stripe-deposit] Circle treasury not configured — balance credited in DB only. Manual Circle transfer needed for user ${userId}`);
     }
 
-    // 4. Update Supabase balance (optimistic — reflects what was sent)
-    const currentBalance = parseFloat(user.usdc_balance) || 0;
-    await supabaseUpdate(userId, {
-      usdc_balance:    (currentBalance + depositAmt).toFixed(6),
-      last_deposit_at: new Date().toISOString(),
-      last_stripe_pi:  pi.id,
-    });
-
-    console.log(`Deposit complete: user=${userId} amount=${depositAmt} USDC pi=${pi.id}`);
     return { statusCode: 200, body: 'ok' };
 
   } catch (err) {
-    console.error('Deposit webhook error:', err.message);
-    // Return 200 so Stripe doesn't retry — error is logged for manual review
+    console.error('[stripe-deposit] Error:', err.message);
+    // Return 200 so Stripe does not retry indefinitely.
+    // The failed ledger insert means no balance was credited — safe to retry manually.
     return { statusCode: 200, body: `Error logged: ${err.message}` };
   }
 };
