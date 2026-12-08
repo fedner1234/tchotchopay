@@ -23,7 +23,6 @@
 <meta name="twitter:title" content="About Tchotcho Pay — Built for the Haitian Diaspora"/>
 <meta name="twitter:description" content="Tchotcho Pay is a fintech company built to serve Haitian families worldwide."/>
 <meta name="twitter:image" content="https://tchotchopay.com/og-image.png"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
 <style>
 @font-face{font-family:"Cook Conthic";src:url("fonts/CookConthic.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Segoe UI";src:url("fonts/SegoeUI.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
@@ -43,43 +42,47 @@ img{display:block;max-width:100%}
 .wrap{width:min(1140px,calc(100% - 48px));margin:0 auto}
 
 /* ── TOPBAR ── */
-.topbar{background:var(--navy);color:rgba(232,238,248,.85);font-size:12.5px;font-weight:600;padding:8px 0;letter-spacing:.01em}
-.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbar b{color:#fff}
+.topbar{background:var(--navy);color:#e8eef8;font-size:13px;font-weight:600;padding:9px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px}
+.topbar b{color:#fff;font-weight:700}
 
 /* ── HEADER ── */
-header{position:sticky;top:0;z-index:999;background:rgba(255,247,237,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-header .inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px;width:min(1140px,calc(100% - 48px));margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--navy)}
-.logo img{width:36px;height:36px;border-radius:8px}
-.logo-mark{width:36px;height:36px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--gold);font-weight:700;flex-shrink:0}
-nav{display:flex;gap:6px;align-items:center}
-.nav-a{font-size:14px;font-weight:500;color:var(--blue);padding:8px 12px;border-radius:8px;transition:background .15s}
-.nav-a:hover{background:rgba(21,87,214,.07)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 20px;border-radius:8px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(1,18,64,.18)}
-.btn-ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
-.btn-gold{background:var(--gold);color:var(--navy);font-weight:700;box-shadow:0 6px 14px rgba(196,160,53,.28)}
-
-/* lang */
-.lang-wrap{position:relative}
+header{position:sticky;top:0;z-index:50;background:rgba(255,247,237,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.02em}
+.logo img{width:38px;height:38px}
+.logo small{font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:-1px;letter-spacing:0}
+nav{display:flex;gap:20px;font-size:14px;font-weight:500;color:var(--blue)}
+nav a:hover{color:var(--navy)}
+nav a.active{color:var(--navy);font-weight:700}
+.actions{display:flex;gap:10px}
+.lang-wrap{position:relative;margin-left:4px}
 .lang-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)}
-.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(1,18,64,.12);min-width:136px;overflow:hidden;display:none;z-index:200}
+.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(1,18,64,.12);min-width:140px;overflow:hidden;display:none;z-index:200}
 .lang-drop.open{display:block}
-.lang-opt{display:block;width:100%;text-align:left;padding:11px 16px;border:none;background:none;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;font-family:var(--sans);transition:background .15s}
+.lang-opt{display:block;width:100%;text-align:left;padding:11px 16px;border:none;background:none;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;font-family:var(--sans)}
 .lang-opt:hover{background:var(--cream)}
 .lang-opt.active{color:var(--blue);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:14.5px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 18px rgba(1,18,64,.18)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700}
 
-/* mob nav */
-.mob-btn{display:none;flex-direction:column;gap:5px;width:38px;height:38px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+/* ── MOBILE NAV ── */
+.mob-btn{display:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;flex:0 0 40px}
 .mob-btn span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px}
-#mobNav{position:fixed;inset:0;background:rgba(1,18,64,.96);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .3s}
+#mobNav{position:fixed;inset:0;z-index:999;background:var(--cream);display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
 #mobNav.open{transform:translateX(0)}
-#mobNav a{font-size:22px;font-weight:700;color:#fff}
-#mobNav .mob-close{position:absolute;top:20px;right:20px;font-size:28px;color:#fff;cursor:pointer;background:none;border:none}
-
-@media(max-width:960px){nav,.lang-wrap{display:none}.mob-btn{display:flex}}
+.mob-nav-inner{padding:28px 24px 40px;display:flex;flex-direction:column;min-height:100%}
+.mob-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.mob-close{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mob-nav-links{display:flex;flex-direction:column}
+.mob-nav-links a{display:block;padding:15px 0;font-size:17px;font-weight:600;color:var(--navy);border-bottom:1px solid var(--line)}
+.mob-nav-actions{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.mob-nav-actions .btn{justify-content:center;width:100%;height:52px}
+@media(max-width:960px){.mob-btn{display:flex}header .actions,header nav,.lang-wrap{display:none}}
 
 /* ── HERO ── */
 .hero{padding:72px 0 56px;background:linear-gradient(180deg,var(--cream),#fff);border-bottom:1px solid var(--line);text-align:center}
@@ -206,60 +209,75 @@ footer{background:var(--navy);color:rgba(232,238,248,.6);font-size:13px;padding:
 </head>
 <body>
 
-<!-- TOPBAR -->
 <div class="topbar">
   <div class="wrap">
-    <span>🇭🇹 Built for Haiti — <b>Powered by the diaspora</b></span>
-    <span>💬 <a href="contact.html" style="color:inherit">hello@tchotchopay.com</a></span>
+    <div>🇭🇹 Built for Haiti &nbsp;·&nbsp; <b>Money for the Caribbean</b></div>
+    <div>hello@tchotchopay.com &nbsp;·&nbsp; 24/7 support</div>
   </div>
 </div>
 
-<!-- HEADER -->
 <header>
-  <div class="inner">
-    <a href="index.html" class="logo">
-      <div class="logo-mark"><img src="logo.png" alt="T" onerror="this.style.display='none';this.parentNode.textContent='T'"/></div>
-      <span>Tchotcho<span style="color:var(--blue)">Pay</span></span>
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.png" alt="TchotchoPay">
+      <div>TchotchoPay<small>Money for the Caribbean</small></div>
     </a>
     <nav>
-      <a href="send.html" class="nav-a">Send Money</a>
-      <a href="topup.html" class="nav-a">Top Up</a>
-      <a href="pricing.html" class="nav-a">Pricing</a>
-      <a href="faq.html" class="nav-a">Help</a>
+      <a href="send.html">Send</a>
+      <a href="topup.html">Top Up</a>
+      <a href="app.html">App</a>
+      <a href="card.html">Card</a>
+      <a href="compare.html">Compare</a>
+      <a href="about.html" class="active">About</a>
+      <a href="invest.html">Investors</a>
     </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <div class="lang-wrap">
-        <button class="lang-btn" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Language">
-          <i class="ti ti-world" style="font-size:15px"></i>
-          <span id="lang-cur">EN</span>
-          <i class="ti ti-chevron-down" style="font-size:12px"></i>
-        </button>
-        <div class="lang-drop" id="langDrop">
-          <button class="lang-opt active" data-lang="en" onclick="applyLang('en')">🇺🇸 English</button>
-          <button class="lang-opt" data-lang="ht" onclick="applyLang('ht')">🇭🇹 Kreyòl</button>
-          <button class="lang-opt" data-lang="fr" onclick="applyLang('fr')">🇫🇷 Français</button>
-          <button class="lang-opt" data-lang="es" onclick="applyLang('es')">🇪🇸 Español</button>
-        </div>
-      </div>
-      <a href="login.html" class="btn btn-ghost" style="height:38px;padding:0 16px;font-size:13.5px" id="hdr-login">Log In</a>
-      <a href="signup.html" class="btn btn-navy" style="height:38px;padding:0 16px;font-size:13.5px" id="hdr-signup">Get Started</a>
-      <button class="mob-btn" onclick="document.getElementById('mobNav').classList.add('open')" aria-label="Menu">
-        <span></span><span></span><span></span>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+        <span id="lang-cur">EN</span>
+        <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
+      <div class="lang-drop" id="langDrop">
+        <button class="lang-opt active" data-lang="en">🇺🇸 English</button>
+        <button class="lang-opt" data-lang="ht">🇭🇹 Kreyòl</button>
+        <button class="lang-opt" data-lang="fr">🇫🇷 Français</button>
+        <button class="lang-opt" data-lang="es">🇪🇸 Español</button>
+      </div>
     </div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="login.html">Log In</a>
+      <a class="btn btn-blue" href="signup.html">Get started</a>
+    </div>
+    <button class="mob-btn" id="mobBtn"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<!-- MOBILE NAV -->
 <div id="mobNav">
-  <button class="mob-close" onclick="document.getElementById('mobNav').classList.remove('open')">✕</button>
-  <a href="index.html">Home</a>
-  <a href="send.html">Send Money</a>
-  <a href="topup.html">Top Up</a>
-  <a href="pricing.html">Pricing</a>
-  <a href="faq.html">Help</a>
-  <a href="login.html">Log In</a>
-  <a href="signup.html" style="color:var(--gold)">Get Started</a>
+  <div class="mob-nav-inner">
+    <div class="mob-nav-head">
+      <a class="logo" href="index.html" id="mobNavClose0">
+        <img src="assets/logo.png" alt="" style="width:34px;height:34px">
+        <div>TchotchoPay<small>Money for the Caribbean</small></div>
+      </a>
+      <button class="mob-close" id="mobClose">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mob-nav-links">
+      <a href="send.html">Send Money</a>
+      <a href="topup.html">Top Up</a>
+      <a href="app.html">App</a>
+      <a href="card.html">Virtual Card</a>
+      <a href="compare.html">Compare</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="recipient.html">Receive in Haiti</a>
+    </nav>
+    <div class="mob-nav-actions">
+      <a class="btn btn-ghost" href="login.html" style="border-color:var(--navy);color:var(--navy)">Log In</a>
+      <a class="btn btn-blue" href="signup.html">Get started</a>
+    </div>
+  </div>
 </div>
 
 <!-- HERO -->
@@ -554,22 +572,29 @@ footer{background:var(--navy);color:rgba(232,238,248,.6);font-size:13px;padding:
       <a href="invest.html" style="color:var(--gold);font-weight:700">Investors</a>
     </div>
     <div class="foot-social">
-      <a href="https://www.instagram.com/tchotchopay" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
-      <a href="https://www.facebook.com/share/1DB3GnhrFS/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
-      <a href="https://x.com/tchotchopay" target="_blank" rel="noopener" aria-label="X/Twitter"><i class="ti ti-brand-x"></i></a>
+      <a href="https://www.instagram.com/tchotchopay" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      <a href="https://www.facebook.com/share/1DB3GnhrFS/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+      <a href="https://x.com/tchotchopay" target="_blank" rel="noopener" aria-label="X/Twitter">𝕏</a>
     </div>
     <div class="foot-copy" id="ft-copy">© 2026 Tchotcho Pay LLC. All rights reserved.</div>
   </div>
 </footer>
 
-<script src="lang.js"></script>
 <script>
-// scroll reveal
-const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+// Mobile nav
+const mobBtn=document.getElementById('mobBtn'),mobClose=document.getElementById('mobClose'),mobNav=document.getElementById('mobNav');
+if(mobBtn)mobBtn.addEventListener('click',()=>mobNav.classList.add('open'));
+if(mobClose)mobClose.addEventListener('click',()=>mobNav.classList.remove('open'));
 
-// close lang drop on outside click
-document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))document.getElementById('langDrop').classList.remove('open')});
+// Lang drop
+const langBtn=document.getElementById('langBtn'),langDrop=document.getElementById('langDrop');
+langBtn.addEventListener('click',e=>{e.stopPropagation();langDrop.classList.toggle('open')});
+document.addEventListener('click',()=>langDrop.classList.remove('open'));
+document.querySelectorAll('.lang-opt').forEach(opt=>{opt.addEventListener('click',()=>{applyLang(opt.dataset.lang);langDrop.classList.remove('open')})});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
 
 // translations
 const T={
@@ -747,7 +772,7 @@ function applyLang(l){
   s('adv-title',t.at);s('adv-sub',t.as);
   s('a1n',t.a1n);s('a1r',t.a1r);s('a2n',t.a2n);s('a2r',t.a2r);s('a3n',t.a3n);s('a3r',t.a3r);s('a4n',t.a4n);s('a4r',t.a4r);
   s('join-title',t.jt,true);s('join-sub',t.js);s('join-b1',t.jb1);s('join-b2',t.jb2);
-  s('hdr-login',t.login);s('hdr-signup',t.signup);s('ft-copy',t.copy);
+  s('ft-copy',t.copy);
 }
 applyLang(AL);
 </script>
