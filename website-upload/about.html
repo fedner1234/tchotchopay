@@ -1,982 +1,755 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Tchotcho Pay — Built for the Haitian Diaspora</title>
-  <!-- SEO & Open Graph -->
-  <meta name="description" content="Tchotcho Pay is a Haiti fintech company built to serve Haitian families worldwide. Our mission: make voye lajan Ayiti faster, cheaper, and more accessible for every Haitian diaspora member."/>
-  <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://tchotchopay.com/about.html"/>
-  <link rel="alternate" hreflang="en" href="https://tchotchopay.com/about.html"/>
-  <link rel="alternate" hreflang="ht" href="https://tchotchopay.com/about.html"/>
-  <link rel="alternate" hreflang="fr" href="https://tchotchopay.com/about.html"/>
-  <link rel="alternate" hreflang="es" href="https://tchotchopay.com/about.html"/>
-  <link rel="alternate" hreflang="x-default" href="https://tchotchopay.com/about.html"/>
-  <!-- Open Graph (Facebook, WhatsApp, iMessage) -->
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://tchotchopay.com/about.html"/>
-  <meta property="og:title" content="About Tchotcho Pay — Built for the Haitian Diaspora"/>
-  <meta property="og:description" content="Tchotcho Pay is a fintech company built to serve Haitian families worldwide. Our mission: make money movement faster, cheaper, and more accessible for every Haitian."/>
-  <meta property="og:image" content="https://tchotchopay.com/og-image.png"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-  <meta property="og:site_name" content="Tchotcho Pay"/>
-  <meta property="og:locale" content="en_US"/>
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:site" content="@TchotchoPay"/>
-  <meta name="twitter:title" content="About Tchotcho Pay — Built for the Haitian Diaspora"/>
-  <meta name="twitter:description" content="Tchotcho Pay is a fintech company built to serve Haitian families worldwide. Our mission: make money movement faster, cheaper, and more accessible for every Haitian."/>
-  <meta name="twitter:image" content="https://tchotchopay.com/og-image.png"/>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <style>
-    html { overflow-x: hidden; }
-    :root {
-      --navy:#020B2D; --blue:#0A1F6E; --mid:#1055CC;
-      --cyan:#00AEEF; --light:#7FD4F7; --gray:#8FA8CC;
-      --white:#F0F6FF; --green:#00C896; --gold:#F7B731;
-    }
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; }
-    body { background:var(--navy); color:var(--white); font-family:'Segoe UI',system-ui,sans-serif; overflow-x:hidden; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>About Tchotcho Pay — Built for the Haitian Diaspora</title>
+<meta name="description" content="Tchotcho Pay is a Haiti fintech company built to serve Haitian families worldwide. Our mission: make voye lajan Ayiti faster, cheaper, and more accessible for every Haitian diaspora member."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://tchotchopay.com/about.html"/>
+<link rel="alternate" hreflang="en" href="https://tchotchopay.com/about.html"/>
+<link rel="alternate" hreflang="ht" href="https://tchotchopay.com/about.html"/>
+<link rel="alternate" hreflang="fr" href="https://tchotchopay.com/about.html"/>
+<link rel="alternate" hreflang="es" href="https://tchotchopay.com/about.html"/>
+<link rel="alternate" hreflang="x-default" href="https://tchotchopay.com/about.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://tchotchopay.com/about.html"/>
+<meta property="og:title" content="About Tchotcho Pay — Built for the Haitian Diaspora"/>
+<meta property="og:description" content="Tchotcho Pay is a fintech company built to serve Haitian families worldwide. Our mission: make money movement faster, cheaper, and more accessible for every Haitian."/>
+<meta property="og:image" content="https://tchotchopay.com/og-image.png"/>
+<meta property="og:site_name" content="Tchotcho Pay"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@TchotchoPay"/>
+<meta name="twitter:title" content="About Tchotcho Pay — Built for the Haitian Diaspora"/>
+<meta name="twitter:description" content="Tchotcho Pay is a fintech company built to serve Haitian families worldwide."/>
+<meta name="twitter:image" content="https://tchotchopay.com/og-image.png"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+@font-face{font-family:"Cook Conthic";src:url("fonts/CookConthic.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Segoe UI";src:url("fonts/SegoeUI.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Segoe UI";src:url("fonts/SegoeUI-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --navy:#011240;--cream:#FFF7ED;--paper:#fff;--gold:#C4A035;
+  --blue:#1557D6;--ink:#0E1630;--muted:#5C6780;--line:#E6D9C4;
+  --bg2:#EDD9C0;--ok:#1FA971;
+  --display:"Cook Conthic",Impact,"Arial Narrow",sans-serif;
+  --sans:"Segoe UI",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1140px,calc(100% - 48px));margin:0 auto}
 
-    /* ── NAV ── */
-    nav {
-      position:fixed; top:0; left:0; right:0; z-index:9999;
-      display:flex; align-items:center; padding:14px 32px;
-      background:rgba(2,11,45,0.96); backdrop-filter:blur(12px);
-      border-bottom:1px solid rgba(0,174,239,0.2); gap:16px;
-    }
-    .nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
-    .nav-logo { width:34px; height:34px; border-radius:8px; overflow:hidden; flex-shrink:0; background:linear-gradient(135deg,#0A1F6E,#00AEEF); }
-    .nav-logo img { width:100%; height:100%; object-fit:cover; }
-    .nav-brand span { font-weight:700; font-size:1rem; }
-    .nav-brand em { color:var(--cyan); font-style:normal; }
-    .nav-back { margin-left:auto; color:var(--gray); text-decoration:none; font-size:0.85rem; display:flex; align-items:center; gap:6px; transition:color .2s; white-space:nowrap; }
-    .nav-back:hover { color:var(--white); }
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);color:rgba(232,238,248,.85);font-size:12.5px;font-weight:600;padding:8px 0;letter-spacing:.01em}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar b{color:#fff}
 
-    /* ── HERO ── */
-    .hero {
-      min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-      text-align:center; padding:120px 24px 80px;
-      position:relative; overflow:hidden;
-    }
-    .hero::before {
-      content:''; position:absolute; inset:0;
-      background:radial-gradient(ellipse 90% 60% at 50% 30%, rgba(0,174,239,0.13) 0%, transparent 70%),
-                 radial-gradient(ellipse 50% 40% at 80% 70%, rgba(16,85,204,0.12) 0%, transparent 60%);
-      pointer-events:none;
-    }
-    .haiti-flag-stripe {
-      position:absolute; top:0; left:0; right:0; height:4px;
-      background:linear-gradient(90deg, #003087 50%, #D21034 50%);
-    }
-    .hero-badge {
-      display:inline-flex; align-items:center; gap:8px;
-      background:rgba(0,174,239,0.12); border:1px solid rgba(0,174,239,0.3);
-      color:var(--cyan); padding:6px 18px; border-radius:50px;
-      font-size:0.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
-      margin-bottom:24px; position:relative; z-index:1;
-    }
-    .hero h1 {
-      font-size:clamp(2.2rem,5vw,3.8rem); font-weight:900; line-height:1.1;
-      margin-bottom:20px; position:relative; z-index:1;
-    }
-    .hero h1 em { color:var(--cyan); font-style:normal; }
-    .hero-sub {
-      color:var(--gray); font-size:1.1rem; max-width:600px; line-height:1.7;
-      margin:0 auto 40px; position:relative; z-index:1;
-    }
-    .hero-mission {
-      display:inline-block; background:rgba(247,183,49,0.1); border:1px solid rgba(247,183,49,0.3);
-      color:var(--gold); padding:16px 28px; border-radius:16px;
-      font-size:1rem; font-style:italic; line-height:1.5; max-width:560px;
-      position:relative; z-index:1;
-    }
-    .hero-mission::before { content:'"'; font-size:2.5rem; line-height:0; vertical-align:-0.4em; opacity:.4; margin-right:4px; }
-    .hero-mission::after  { content:'"'; font-size:2.5rem; line-height:0; vertical-align:-0.4em; opacity:.4; margin-left:4px; }
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:999;background:rgba(255,247,237,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header .inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px;width:min(1140px,calc(100% - 48px));margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--navy)}
+.logo img{width:36px;height:36px;border-radius:8px}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--gold);font-weight:700;flex-shrink:0}
+nav{display:flex;gap:6px;align-items:center}
+.nav-a{font-size:14px;font-weight:500;color:var(--blue);padding:8px 12px;border-radius:8px;transition:background .15s}
+.nav-a:hover{background:rgba(21,87,214,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 20px;border-radius:8px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(1,18,64,.18)}
+.btn-ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700;box-shadow:0 6px 14px rgba(196,160,53,.28)}
 
-    /* floating dots */
-    .dot { position:absolute; border-radius:50%; opacity:.08; pointer-events:none; }
+/* lang */
+.lang-wrap{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)}
+.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(1,18,64,.12);min-width:136px;overflow:hidden;display:none;z-index:200}
+.lang-drop.open{display:block}
+.lang-opt{display:block;width:100%;text-align:left;padding:11px 16px;border:none;background:none;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;font-family:var(--sans);transition:background .15s}
+.lang-opt:hover{background:var(--cream)}
+.lang-opt.active{color:var(--blue);font-weight:700}
 
-    /* ── SECTION SHARED ── */
-    section { padding:80px 24px; }
-    .container { max-width:1100px; margin:0 auto; }
-    .section-badge {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:0.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-      color:var(--cyan); margin-bottom:12px;
-    }
-    .section-badge::after { content:''; display:inline-block; width:40px; height:1px; background:rgba(0,174,239,0.4); }
-    .section-title { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; margin-bottom:14px; line-height:1.2; }
-    .section-title em { color:var(--cyan); font-style:normal; }
-    .section-sub { color:var(--gray); font-size:1rem; line-height:1.7; max-width:560px; }
+/* mob nav */
+.mob-btn{display:none;flex-direction:column;gap:5px;width:38px;height:38px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.mob-btn span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px}
+#mobNav{position:fixed;inset:0;background:rgba(1,18,64,.96);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .3s}
+#mobNav.open{transform:translateX(0)}
+#mobNav a{font-size:22px;font-weight:700;color:#fff}
+#mobNav .mob-close{position:absolute;top:20px;right:20px;font-size:28px;color:#fff;cursor:pointer;background:none;border:none}
 
-    /* ── STATS ── */
-    .stats-section { background:rgba(10,31,110,0.25); border-top:1px solid rgba(0,174,239,0.1); border-bottom:1px solid rgba(0,174,239,0.1); padding:56px 24px; }
-    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; max-width:1000px; margin:0 auto; }
-    .stat-card { text-align:center; padding:24px 16px; }
-    .stat-num { font-size:2.4rem; font-weight:900; background:linear-gradient(135deg,var(--cyan),var(--light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:6px; }
-    .stat-label { color:var(--gray); font-size:0.85rem; }
-    @media(max-width:640px) { .stats-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:960px){nav,.lang-wrap{display:none}.mob-btn{display:flex}}
 
-    /* ── STORY ── */
-    .story-section { padding:96px 24px; }
-    .story-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1100px; margin:0 auto; }
-    .story-visual {
-      background:linear-gradient(135deg,rgba(10,31,110,0.8),rgba(2,11,45,0.9));
-      border:1px solid rgba(0,174,239,0.2); border-radius:24px; padding:36px;
-      position:relative; overflow:hidden;
-    }
-    .story-visual::before {
-      content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
-      background:radial-gradient(circle, rgba(0,174,239,0.15), transparent 70%);
-    }
-    .haiti-map { font-size:5rem; text-align:center; margin-bottom:16px; }
-    .story-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .story-stat {
-      background:rgba(2,11,45,0.6); border:1px solid rgba(0,174,239,0.15);
-      border-radius:14px; padding:16px; text-align:center;
-    }
-    .story-stat-num { font-size:1.4rem; font-weight:800; color:var(--cyan); }
-    .story-stat-label { font-size:0.72rem; color:var(--gray); margin-top:2px; }
-    .story-text p { color:var(--gray); line-height:1.8; margin-bottom:16px; font-size:0.97rem; }
-    .story-text p strong { color:var(--white); }
-    @media(max-width:760px) { .story-inner { grid-template-columns:1fr; gap:40px; } }
+/* ── HERO ── */
+.hero{padding:72px 0 56px;background:linear-gradient(180deg,var(--cream),#fff);border-bottom:1px solid var(--line);text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:20px;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5vw,4rem);line-height:1;color:var(--navy);margin-bottom:18px}
+.hero h1 em{color:var(--blue);font-style:normal}
+.hero-lead{font-size:17px;color:var(--muted);max-width:580px;margin:0 auto 24px;line-height:1.7}
+.hero-quote{display:inline-block;background:#fff;border:1px solid rgba(196,160,53,.35);border-radius:16px;padding:16px 28px;font-size:1rem;font-style:italic;color:var(--ink);line-height:1.6;max-width:580px;margin:0 auto;position:relative}
+.hero-quote::before{content:'"';font-size:3rem;line-height:0;vertical-align:-.45em;color:var(--gold);opacity:.5;margin-right:4px}
+.hero-quote::after{content:'"';font-size:3rem;line-height:0;vertical-align:-.45em;color:var(--gold);opacity:.5;margin-left:4px}
 
-    /* ── VALUES ── */
-    .values-section { background:rgba(10,31,110,0.2); padding:80px 24px; }
-    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
-    .value-card {
-      background:linear-gradient(135deg,rgba(10,31,110,0.5),rgba(2,11,45,0.7));
-      border:1px solid rgba(0,174,239,0.15); border-radius:20px; padding:28px;
-      transition:transform .2s, border-color .2s;
-    }
-    .value-card:hover { transform:translateY(-4px); border-color:rgba(0,174,239,0.35); }
-    .value-icon { font-size:2rem; margin-bottom:14px; }
-    .value-title { font-size:1.05rem; font-weight:800; margin-bottom:8px; }
-    .value-desc { color:var(--gray); font-size:0.88rem; line-height:1.6; }
-    @media(max-width:640px) { .values-grid { grid-template-columns:1fr; } }
+/* ── STATS BAR ── */
+.stats-bar{background:var(--navy);padding:40px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:960px;margin:0 auto}
+.stat{text-align:center;padding:16px}
+.stat-num{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:13px;color:rgba(255,247,237,.7);font-weight:500}
+@media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
 
-    /* ── TIMELINE ── */
-    .timeline-section { padding:80px 24px; }
-    .timeline { position:relative; max-width:700px; margin:48px auto 0; padding-left:32px; }
-    .timeline::before { content:''; position:absolute; left:12px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--cyan), rgba(0,174,239,0.1)); }
-    .tl-item { position:relative; margin-bottom:40px; }
-    .tl-dot {
-      position:absolute; left:-27px; top:4px; width:14px; height:14px;
-      border-radius:50%; background:var(--cyan); border:2px solid var(--navy);
-      box-shadow:0 0 0 3px rgba(0,174,239,0.2);
-    }
-    .tl-dot.future { background:rgba(0,174,239,0.2); border:2px solid rgba(0,174,239,0.4); }
-    .tl-date { font-size:0.75rem; font-weight:700; color:var(--cyan); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
-    .tl-title { font-size:1rem; font-weight:700; margin-bottom:4px; }
-    .tl-desc { color:var(--gray); font-size:0.88rem; line-height:1.6; }
-    .tl-future .tl-date { color:var(--gray); }
-    .tl-future .tl-title { color:rgba(240,246,255,0.6); }
+/* ── SECTIONS SHARED ── */
+section{padding:80px 0}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.section-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:14px}
+.section-title em{color:var(--blue);font-style:normal}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:540px}
 
-    /* ── TEAM ── */
-    .team-section { background:rgba(10,31,110,0.2); padding:80px 24px; }
-    .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
-    .team-card {
-      background:linear-gradient(135deg,rgba(10,31,110,0.6),rgba(2,11,45,0.8));
-      border:1px solid rgba(0,174,239,0.15); border-radius:20px; padding:28px;
-      text-align:center; transition:transform .2s, border-color .2s;
-    }
-    .team-card:hover { transform:translateY(-4px); border-color:rgba(0,174,239,0.3); }
-    .team-avatar {
-      width:80px; height:80px; border-radius:50%; margin:0 auto 16px;
-      display:flex; align-items:center; justify-content:center;
-      font-size:2rem; border:2px solid rgba(0,174,239,0.3);
-      position:relative; overflow:hidden;
-    }
-    .team-name { font-size:1rem; font-weight:800; margin-bottom:4px; }
-    .team-role { color:var(--cyan); font-size:0.8rem; font-weight:700; margin-bottom:10px; }
-    .team-bio { color:var(--gray); font-size:0.82rem; line-height:1.6; margin-bottom:14px; }
-    .team-flag { font-size:0.8rem; color:var(--gray); display:flex; align-items:center; justify-content:center; gap:4px; }
-    .team-links { display:flex; justify-content:center; gap:10px; margin-top:12px; }
-    .team-link {
-      width:32px; height:32px; border-radius:8px; border:1px solid rgba(0,174,239,0.2);
-      display:flex; align-items:center; justify-content:center;
-      color:var(--gray); text-decoration:none; font-size:0.9rem; transition:all .2s;
-    }
-    .team-link:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,174,239,0.08); }
-    @media(max-width:760px) { .team-grid { grid-template-columns:1fr 1fr; } }
-    @media(max-width:500px) { .team-grid { grid-template-columns:1fr; } }
+/* ── STORY ── */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.story-visual{background:var(--navy);border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.story-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(196,160,53,.18),transparent 70%)}
+.haiti-emoji{font-size:4.5rem;text-align:center;margin-bottom:20px;display:block}
+.story-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.story-stat{background:rgba(255,247,237,.08);border:1px solid rgba(196,160,53,.2);border-radius:12px;padding:14px;text-align:center}
+.story-stat-num{font-family:var(--display);font-size:1.4rem;color:var(--gold);font-weight:700}
+.story-stat-lbl{font-size:11px;color:rgba(255,247,237,.6);margin-top:3px}
+.story-text p{color:var(--muted);line-height:1.8;margin-bottom:14px;font-size:15.5px}
+.story-text p strong{color:var(--ink)}
+@media(max-width:760px){.story-grid{grid-template-columns:1fr;gap:36px}}
 
-    /* ── ADVISORS ── */
-    .advisors-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px; }
-    .advisor-card {
-      background:rgba(10,31,110,0.3); border:1px solid rgba(0,174,239,0.12);
-      border-radius:14px; padding:20px; text-align:center;
-    }
-    .advisor-avatar { width:56px; height:56px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; border:1.5px solid rgba(0,174,239,0.2); }
-    .advisor-name { font-size:0.88rem; font-weight:700; margin-bottom:2px; }
-    .advisor-role { color:var(--gray); font-size:0.75rem; }
-    @media(max-width:640px) { .advisors-grid { grid-template-columns:repeat(2,1fr); } }
+/* ── VALUES ── */
+.values-bg{background:#fff}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.value-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .2s,box-shadow .2s;position:relative}
+.value-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(1,18,64,.08)}
+.value-card::before{content:'';position:absolute;left:20%;right:20%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:0 0 2px 2px}
+.value-icon{font-size:1.8rem;margin-bottom:12px}
+.value-ttl{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:7px}
+.value-desc{color:var(--muted);font-size:14px;line-height:1.6}
+@media(max-width:640px){.values-grid{grid-template-columns:1fr}}
 
-    /* ── JOIN SECTION ── */
-    .join-section { padding:80px 24px; text-align:center; }
-    .join-card {
-      max-width:700px; margin:0 auto;
-      background:linear-gradient(135deg,rgba(10,31,110,0.6),rgba(16,85,204,0.3));
-      border:1px solid rgba(0,174,239,0.25); border-radius:28px; padding:56px 40px;
-      position:relative; overflow:hidden;
-    }
-    .join-card::before {
-      content:''; position:absolute; top:-60px; right:-60px;
-      width:200px; height:200px; border-radius:50%;
-      background:radial-gradient(circle,rgba(0,174,239,0.15),transparent 70%);
-    }
-    .join-card h2 { font-size:2rem; font-weight:800; margin-bottom:12px; line-height:1.2; }
-    .join-card h2 em { color:var(--cyan); font-style:normal; }
-    .join-card p { color:var(--gray); font-size:0.97rem; line-height:1.7; margin-bottom:28px; }
-    .join-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn-primary {
-      background:linear-gradient(135deg,var(--mid),var(--cyan)); color:#fff;
-      border:none; border-radius:50px; padding:14px 28px; font-size:0.95rem;
-      font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none;
-      display:inline-flex; align-items:center; gap:8px; transition:opacity .2s, transform .15s;
-    }
-    .btn-primary:hover { opacity:.9; transform:translateY(-2px); }
-    .btn-outline {
-      background:none; color:var(--white); border:1.5px solid rgba(0,174,239,0.4);
-      border-radius:50px; padding:13px 28px; font-size:0.95rem;
-      font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none;
-      display:inline-flex; align-items:center; gap:8px; transition:all .2s;
-    }
-    .btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+/* ── TIMELINE ── */
+.timeline-wrap{max-width:720px;margin:48px auto 0;padding-left:28px;position:relative}
+.timeline-wrap::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(196,160,53,.1));border-radius:2px}
+.tl-item{position:relative;margin-bottom:36px}
+.tl-dot{position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);box-shadow:0 0 0 3px rgba(196,160,53,.2)}
+.tl-dot.future{background:rgba(196,160,53,.25);border-color:rgba(196,160,53,.5)}
+.tl-date{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.tl-ttl{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.tl-desc{color:var(--muted);font-size:14px;line-height:1.6}
+.tl-future .tl-date{color:var(--muted)}
+.tl-future .tl-ttl{color:rgba(14,22,48,.5)}
 
-    /* ── PRESS ── */
-    .press-section { padding:60px 24px; background:rgba(10,31,110,0.15); border-top:1px solid rgba(0,174,239,0.08); }
-    .press-label { text-align:center; color:var(--gray); font-size:0.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:24px; }
-    .press-logos { display:flex; justify-content:center; align-items:center; gap:32px; flex-wrap:wrap; }
-    .press-logo {
-      padding:10px 20px; border-radius:10px; border:1px solid rgba(0,174,239,0.12);
-      color:rgba(143,168,204,0.5); font-size:0.9rem; font-weight:700; letter-spacing:.04em;
-      transition:all .2s;
-    }
-    .press-logo:hover { color:var(--gray); border-color:rgba(0,174,239,0.25); }
+/* ── TEAM ── */
+.team-bg{background:var(--navy)}
+.team-bg .section-title{color:#fff}
+.team-bg .section-sub{color:rgba(255,247,237,.65)}
+.team-bg .section-eyebrow{color:var(--gold)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.team-card{background:rgba(255,247,237,.07);border:1px solid rgba(196,160,53,.18);border-radius:18px;padding:26px;text-align:center;transition:transform .2s,border-color .2s}
+.team-card:hover{transform:translateY(-4px);border-color:rgba(196,160,53,.4)}
+.team-avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid rgba(196,160,53,.3)}
+.team-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px}
+.team-role{color:var(--gold);font-size:12px;font-weight:700;margin-bottom:9px;letter-spacing:.03em}
+.team-bio{color:rgba(255,247,237,.6);font-size:13px;line-height:1.6;margin-bottom:12px}
+.team-flag{font-size:12px;color:rgba(255,247,237,.4);display:flex;align-items:center;justify-content:center;gap:4px}
+.team-links{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.team-link{width:30px;height:30px;border-radius:7px;border:1px solid rgba(196,160,53,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,247,237,.4);font-size:14px;transition:all .2s}
+.team-link:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.team-grid{grid-template-columns:1fr}}
 
-    /* ── FOOTER MINI ── */
-    .page-footer { padding:32px 24px; text-align:center; color:var(--gray); font-size:0.82rem; border-top:1px solid rgba(0,174,239,0.08); }
-    .page-footer a { color:var(--gray); text-decoration:none; margin:0 10px; }
-    .page-footer a:hover { color:var(--cyan); }
+/* ── ADVISORS ── */
+.advisors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.adv-card{background:rgba(255,247,237,.05);border:1px solid rgba(196,160,53,.12);border-radius:14px;padding:18px;text-align:center}
+.adv-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1.5px solid rgba(196,160,53,.2)}
+.adv-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.adv-role{color:rgba(255,247,237,.5);font-size:12px}
+@media(max-width:640px){.advisors-grid{grid-template-columns:repeat(2,1fr)}}
 
-    /* Scroll reveal */
-    .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity:1; transform:none; }
-    .reveal-left { opacity:0; transform:translateX(-30px); transition:opacity .6s ease, transform .6s ease; }
-    .reveal-left.visible { opacity:1; transform:none; }
-    .reveal-right { opacity:0; transform:translateX(30px); transition:opacity .6s ease, transform .6s ease; }
-    .reveal-right.visible { opacity:1; transform:none; }
+/* ── JOIN CTA ── */
+.join-bg{background:var(--cream)}
+.join-card{max-width:720px;margin:0 auto;background:var(--navy);border-radius:28px;padding:56px 48px;text-align:center;position:relative;overflow:hidden}
+.join-card::before{content:'';position:absolute;left:20%;right:20%;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.join-card h2{font-family:var(--display);font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.1}
+.join-card h2 em{color:var(--gold);font-style:normal}
+.join-card p{color:rgba(255,247,237,.7);font-size:15.5px;line-height:1.7;margin-bottom:28px}
+.join-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:580px){.join-card{padding:40px 24px}}
 
-    @media(max-width:580px) {
-      nav { padding:12px 16px; }
-      .hero h1 { font-size:1.9rem; }
-      section, .story-section, .timeline-section { padding:56px 20px; }
-      .join-card { padding:36px 24px; }
-    }
-  
-    .nav-links{display:flex;gap:6px;margin-left:auto;align-items:center;}
-    .nav-link{color:var(--gray,#8FA8CC);text-decoration:none;font-size:.85rem;padding:7px 14px;border-radius:50px;transition:all .2s;}
-    .nav-link:hover{color:#F0F6FF;background:rgba(0,174,239,.08);}
-    .nav-cta{background:linear-gradient(135deg,#1055CC,#00AEEF);color:#fff!important;font-weight:700;padding:8px 18px;border-radius:50px;}
-  .nav-login { border: 1.5px solid var(--cyan); color: var(--cyan) !important; padding: 8px 18px; border-radius: 50px; font-weight: 600; font-size: 0.82rem; text-decoration:none; white-space:nowrap; }
-    .nav-login:hover { background: rgba(0,174,239,0.12) !important; color: var(--white) !important; }
-  </style>
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1331702829081068');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1331702829081068&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
-  <!-- GA4 Consent Mode: default denied until user accepts -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      wait_for_update: 500
-    });
-  </script>
-  <!-- Google Analytics -->
+/* ── FOOTER ── */
+footer{background:var(--navy);color:rgba(232,238,248,.6);font-size:13px;padding:40px 0 28px;border-top:1px solid rgba(196,160,53,.15)}
+.foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+.foot-links a{color:rgba(232,238,248,.6);transition:color .15s}
+.foot-links a:hover{color:#fff}
+.foot-social{display:flex;justify-content:center;gap:14px;margin-bottom:14px}
+.foot-social a{color:rgba(232,238,248,.4);font-size:18px;transition:color .15s}
+.foot-social a:hover{color:var(--gold)}
+.foot-copy{text-align:center;color:rgba(232,238,248,.35);font-size:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.vis{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .55s ease,transform .55s ease}
+.reveal-l.vis{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal-r.vis{opacity:1;transform:none}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1331702829081068');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1331702829081068&ev=PageView&noscript=1"/></noscript>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',wait_for_update:500});</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKXNGW0JJ5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-LKXNGW0JJ5');
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LKXNGW0JJ5');</script>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="nav-brand">
-    <div class="nav-logo"><img src="logo.png" alt="Tchotcho Pay" onerror="this.style.display='none'" /></div>
-    <span>Tchotcho<em>Pay</em></span>
-  </a>
-    <div class="nav-links">
-    <a href="pricing.html" class="nav-link">Pricing</a>
-    <a href="faq.html" class="nav-link">Help</a>
-    <a href="contact.html" class="nav-link">Contact</a>
-    <a href="login.html" class="nav-login">Log In</a>
-    <a href="signup.html" class="nav-cta nav-link">Get Started</a>
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="wrap">
+    <span>🇭🇹 Built for Haiti — <b>Powered by the diaspora</b></span>
+    <span>💬 <a href="contact.html" style="color:inherit">hello@tchotchopay.com</a></span>
   </div>
-<a href="invest.html">Investors</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><img src="logo.png" alt="T" onerror="this.style.display='none';this.parentNode.textContent='T'"/></div>
+      <span>Tchotcho<span style="color:var(--blue)">Pay</span></span>
+    </a>
+    <nav>
+      <a href="send.html" class="nav-a">Send Money</a>
+      <a href="topup.html" class="nav-a">Top Up</a>
+      <a href="pricing.html" class="nav-a">Pricing</a>
+      <a href="faq.html" class="nav-a">Help</a>
     </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="lang-wrap">
+        <button class="lang-btn" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Language">
+          <i class="ti ti-world" style="font-size:15px"></i>
+          <span id="lang-cur">EN</span>
+          <i class="ti ti-chevron-down" style="font-size:12px"></i>
+        </button>
+        <div class="lang-drop" id="langDrop">
+          <button class="lang-opt active" data-lang="en" onclick="applyLang('en')">🇺🇸 English</button>
+          <button class="lang-opt" data-lang="ht" onclick="applyLang('ht')">🇭🇹 Kreyòl</button>
+          <button class="lang-opt" data-lang="fr" onclick="applyLang('fr')">🇫🇷 Français</button>
+          <button class="lang-opt" data-lang="es" onclick="applyLang('es')">🇪🇸 Español</button>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-ghost" style="height:38px;padding:0 16px;font-size:13.5px" id="hdr-login">Log In</a>
+      <a href="signup.html" class="btn btn-navy" style="height:38px;padding:0 16px;font-size:13.5px" id="hdr-signup">Get Started</a>
+      <button class="mob-btn" onclick="document.getElementById('mobNav').classList.add('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div id="mobNav">
+  <button class="mob-close" onclick="document.getElementById('mobNav').classList.remove('open')">✕</button>
+  <a href="index.html">Home</a>
+  <a href="send.html">Send Money</a>
+  <a href="topup.html">Top Up</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="faq.html">Help</a>
+  <a href="login.html">Log In</a>
+  <a href="signup.html" style="color:var(--gold)">Get Started</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="haiti-flag-stripe"></div>
-
-  <!-- decorative dots -->
-  <div class="dot" style="width:300px;height:300px;top:10%;left:-80px;background:radial-gradient(circle,rgba(0,174,239,0.15),transparent 70%)"></div>
-  <div class="dot" style="width:200px;height:200px;bottom:15%;right:-50px;background:radial-gradient(circle,rgba(16,85,204,0.2),transparent 70%)"></div>
-
-  <div class="hero-badge"><span>🇭🇹</span> <span id="badge-text">Our Story</span></div>
-  <h1 id="hero-title">Built for Haiti.<br/><em>Powered by the diaspora.</em></h1>
-  <p class="hero-sub" id="hero-sub">We're a team of Haitian Americans who got tired of watching families lose 8–12% of every dollar sent home. So we built something better.</p>
-  <div class="hero-mission" id="hero-mission">Financial freedom should have no borders — especially not for Haiti.</div>
+  <div class="wrap">
+    <div class="hero-eyebrow">🇭🇹 <span id="hero-badge">Our Story</span></div>
+    <h1 id="hero-title">Built for Haiti.<br/><em>Powered by the diaspora.</em></h1>
+    <p class="hero-lead" id="hero-lead">We're a team of Haitian Americans who got tired of watching families lose 8–12% of every dollar sent home. So we built something better.</p>
+    <div class="hero-quote" id="hero-quote">Financial freedom should have no borders — especially not for Haiti.</div>
+  </div>
 </section>
 
 <!-- STATS BAR -->
-<div class="stats-section">
-  <div class="stats-grid">
-    <div class="stat-card reveal">
-      <div class="stat-num" id="stat1-num">$3.7B</div>
-      <div class="stat-label" id="stat1-label">Remittances sent to Haiti yearly</div>
-    </div>
-    <div class="stat-card reveal">
-      <div class="stat-num" id="stat2-num">8–12%</div>
-      <div class="stat-label" id="stat2-label">Lost to fees with traditional services</div>
-    </div>
-    <div class="stat-card reveal">
-      <div class="stat-num" id="stat3-num">&lt;1%</div>
-      <div class="stat-label" id="stat3-label">Our transaction fee — up to 10× cheaper</div>
-    </div>
-    <div class="stat-card reveal">
-      <div class="stat-num" id="stat4-num">~2 min</div>
-      <div class="stat-label" id="stat4-label">Average settlement time on Base</div>
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-num" id="s1n">$3.7B</div>
+        <div class="stat-lbl" id="s1l">Remittances sent to Haiti yearly</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num" id="s2n">8–12%</div>
+        <div class="stat-lbl" id="s2l">Lost to fees with traditional services</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num" id="s3n">&lt;1%</div>
+        <div class="stat-lbl" id="s3l">Our transaction fee — up to 10× cheaper</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num" id="s4n">~2 min</div>
+        <div class="stat-lbl" id="s4l">Average settlement time on Base</div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- STORY -->
-<section class="story-section">
-  <div class="story-inner">
-    <div class="story-visual reveal-left">
-      <div class="haiti-map">🇭🇹</div>
-      <div class="story-stat-grid">
-        <div class="story-stat">
-          <div class="story-stat-num">11.5M</div>
-          <div class="story-stat-label" id="ssl1">People in Haiti</div>
-        </div>
-        <div class="story-stat">
-          <div class="story-stat-num">4M+</div>
-          <div class="story-stat-label" id="ssl2">Haitian diaspora</div>
-        </div>
-        <div class="story-stat">
-          <div class="story-stat-num">37%</div>
-          <div class="story-stat-label" id="ssl3">of Haiti GDP is remittances</div>
-        </div>
-        <div class="story-stat">
-          <div class="story-stat-num">70%</div>
-          <div class="story-stat-label" id="ssl4">unbanked population</div>
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-visual reveal-l">
+        <span class="haiti-emoji">🇭🇹</span>
+        <div class="story-stat-grid">
+          <div class="story-stat">
+            <div class="story-stat-num">11.5M</div>
+            <div class="story-stat-lbl" id="ssl1">People in Haiti</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">4M+</div>
+            <div class="story-stat-lbl" id="ssl2">Haitian diaspora</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">37%</div>
+            <div class="story-stat-lbl" id="ssl3">of Haiti GDP is remittances</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">70%</div>
+            <div class="story-stat-lbl" id="ssl4">unbanked population</div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="story-text reveal-right">
-      <div class="section-badge" id="story-badge">Our Story</div>
-      <h2 class="section-title" id="story-title">Why we <em>built this</em></h2>
-      <p id="story-p1"><strong>Every month, millions of Haitians abroad send money home.</strong> They wait in line at Western Union. They pay $7 on a $100 transfer. They watch exchange rates that disappear into someone else's margin.</p>
-      <p id="story-p2">We grew up watching our families do this. We've done it ourselves. The diaspora sends over <strong>$3.7 billion to Haiti every year</strong> — and somewhere between 8% and 12% of every dollar evaporates before it reaches a family member.</p>
-      <p id="story-p3">Tchotcho Pay was born from a simple belief: <strong>the people who need money the most should lose the least of it in transit.</strong> With our secure payment rails, we can move dollars in minutes for fractions of a cent.</p>
-      <p id="story-p4">We're not just a remittance app. We're building <strong>Haiti's financial infrastructure</strong> — a wallet, a marketplace, a savings account, and a payment network, all in one.</p>
+      <div class="story-text reveal-r">
+        <div class="section-eyebrow" id="story-badge">Our Story</div>
+        <h2 class="section-title" id="story-title">Why we <em>built this</em></h2>
+        <p id="sp1"><strong>Every month, millions of Haitians abroad send money home.</strong> They wait in line at Western Union. They pay $7 on a $100 transfer. They watch exchange rates that disappear into someone else's margin.</p>
+        <p id="sp2">We grew up watching our families do this. We've done it ourselves. The diaspora sends over <strong>$3.7 billion to Haiti every year</strong> — and somewhere between 8% and 12% of every dollar evaporates before it reaches a family member.</p>
+        <p id="sp3">Tchotcho Pay was born from a simple belief: <strong>the people who need money the most should lose the least of it in transit.</strong> With our payment rails, we can move dollars in minutes for fractions of a cent.</p>
+        <p id="sp4">We're not just a remittance app. We're building <strong>Haiti's financial infrastructure</strong> — a wallet, a marketplace, a savings account, and a payment network, all in one.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- VALUES -->
-<section class="values-section">
-  <div class="container">
-    <div style="text-align:center; margin-bottom:8px;">
-      <div class="section-badge" id="values-badge" style="justify-content:center">Our Values</div>
-      <h2 class="section-title" id="values-title" style="text-align:center">What <em>drives us</em></h2>
+<section class="values-bg">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-eyebrow" id="val-badge">Our Values</div>
+      <h2 class="section-title" id="val-title">What <em>drives us</em></h2>
     </div>
     <div class="values-grid">
       <div class="value-card reveal">
         <div class="value-icon">🤝</div>
-        <div class="value-title" id="v1-title">Community First</div>
-        <div class="value-desc" id="v1-desc">Every decision we make starts with one question: does this help Haitian families? We exist to serve the community, not extract from it.</div>
+        <div class="value-ttl" id="v1t">Community First</div>
+        <div class="value-desc" id="v1d">Every decision we make starts with one question: does this help Haitian families? We exist to serve the community, not extract from it.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">🔍</div>
-        <div class="value-title" id="v2-title">Radical Transparency</div>
-        <div class="value-desc" id="v2-desc">No hidden fees. No surprise spreads. You see exactly what you pay and exactly what arrives before you send. Always.</div>
+        <div class="value-ttl" id="v2t">Radical Transparency</div>
+        <div class="value-desc" id="v2d">No hidden fees. No surprise spreads. You see exactly what you pay and exactly what arrives before you send. Always.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">⚡</div>
-        <div class="value-title" id="v3-title">Speed Matters</div>
-        <div class="value-desc" id="v3-desc">When someone sends money in an emergency, 3 business days is not acceptable. We move money in minutes because urgency is real.</div>
+        <div class="value-ttl" id="v3t">Speed Matters</div>
+        <div class="value-desc" id="v3d">When someone sends money in an emergency, 3 business days is not acceptable. We move money in minutes because urgency is real.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">🔒</div>
-        <div class="value-title" id="v4-title">Security & Trust</div>
-        <div class="value-desc" id="v4-desc">We hold ourselves to the highest compliance standards. Every user is KYC verified. Every transaction is monitored. Your money is safe.</div>
+        <div class="value-ttl" id="v4t">Security & Trust</div>
+        <div class="value-desc" id="v4d">We hold ourselves to the highest compliance standards. Every user is KYC verified. Every transaction is monitored. Your money is safe.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">📱</div>
-        <div class="value-title" id="v5-title">Accessible to All</div>
-        <div class="value-desc" id="v5-desc">Whether you're a tech savvy developer or picking up a smartphone for the first time, our product is designed to be simple and usable by everyone.</div>
+        <div class="value-ttl" id="v5t">Accessible to All</div>
+        <div class="value-desc" id="v5d">Whether you're a tech savvy developer or picking up a smartphone for the first time, our product is designed to be simple and usable by everyone.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">🌱</div>
-        <div class="value-title" id="v6-title">Long Term Vision</div>
-        <div class="value-desc" id="v6-desc">We're not building for an exit. We're building the financial rails Haiti deserves — a platform that grows with the country for the next 50 years.</div>
+        <div class="value-ttl" id="v6t">Long Term Vision</div>
+        <div class="value-desc" id="v6d">We're not building for an exit. We're building the financial rails Haiti deserves — a platform that grows with the country for the next 50 years.</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- TIMELINE -->
-<section class="timeline-section">
-  <div class="container" style="max-width:900px;">
-    <div class="section-badge" id="timeline-badge">Roadmap</div>
-    <h2 class="section-title" id="timeline-title">How we got here &amp; <em>where we're going</em></h2>
-    <div class="timeline">
+<section style="background:var(--cream)">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-eyebrow" id="tl-badge">Roadmap</div>
+    <h2 class="section-title" id="tl-title">How we got here &amp; <em>where we're going</em></h2>
+    <div class="timeline-wrap">
       <div class="tl-item reveal">
         <div class="tl-dot"></div>
-        <div class="tl-date" id="tl1-date">Q1 2025</div>
-        <div class="tl-title" id="tl1-title">Company Founded</div>
-        <div class="tl-desc" id="tl1-desc">Tchotcho Pay LLC incorporated. Core team assembled. Initial research into Haiti remittance corridors and USD infrastructure.</div>
+        <div class="tl-date" id="t1d">Q1 2025</div>
+        <div class="tl-ttl" id="t1t">Company Founded</div>
+        <div class="tl-desc" id="t1ds">Tchotcho Pay LLC incorporated. Core team assembled. Initial research into Haiti remittance corridors and USD infrastructure.</div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-dot"></div>
-        <div class="tl-date" id="tl2-date">Q2 2025</div>
-        <div class="tl-title" id="tl2-title">Product Architecture</div>
-        <div class="tl-desc" id="tl2-desc">USD on Base selected as core settlement layer. Smart contract architecture designed. Compliance framework established with legal counsel.</div>
+        <div class="tl-date" id="t2d">Q2 2025</div>
+        <div class="tl-ttl" id="t2t">Product Architecture</div>
+        <div class="tl-desc" id="t2ds">USD on Base selected as core settlement layer. Compliance framework established with legal counsel.</div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-dot"></div>
-        <div class="tl-date" id="tl3-date">Q3 2025</div>
-        <div class="tl-title" id="tl3-title">Beta Development</div>
-        <div class="tl-desc" id="tl3-desc">App prototype built. 50 beta users onboarded from the Haitian diaspora in New York, Miami, and Boston. First real transfer tested.</div>
+        <div class="tl-date" id="t3d">Q3 2025</div>
+        <div class="tl-ttl" id="t3t">Beta Development</div>
+        <div class="tl-desc" id="t3ds">App prototype built. 50 beta users onboarded from the Haitian diaspora in New York, Miami, and Boston. First real transfer tested.</div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-dot"></div>
-        <div class="tl-date" id="tl4-date">Q4 2025 — Q1 2026</div>
-        <div class="tl-title" id="tl4-title">Waitlist & Community Launch</div>
-        <div class="tl-desc" id="tl4-desc">Public waitlist opened. 2,000+ signups in first 30 days. Marketplace merchant pilot in Port-au-Prince with 12 businesses. Mobile top up launched.</div>
+        <div class="tl-date" id="t4d">Q4 2025 — Q1 2026</div>
+        <div class="tl-ttl" id="t4t">Waitlist & Community Launch</div>
+        <div class="tl-desc" id="t4ds">Public waitlist opened. 2,000+ signups in first 30 days. Marketplace merchant pilot in Port-au-Prince. Mobile top up launched.</div>
       </div>
       <div class="tl-item tl-future reveal">
         <div class="tl-dot future"></div>
-        <div class="tl-date" id="tl5-date">Q3 2026 — Target Launch</div>
-        <div class="tl-title" id="tl5-title">Full Public Launch</div>
-        <div class="tl-desc" id="tl5-desc">App available on iOS & Android. Full marketplace live. Agent network across Haiti. Bill pay (EDH, school fees). USD savings accounts.</div>
+        <div class="tl-date" id="t5d">Q3 2026 — Target Launch</div>
+        <div class="tl-ttl" id="t5t">Full Public Launch</div>
+        <div class="tl-desc" id="t5ds">App available on iOS & Android. Full marketplace live. Agent network across Haiti. Bill pay (EDH, school fees). USD savings accounts.</div>
       </div>
       <div class="tl-item tl-future reveal">
         <div class="tl-dot future"></div>
-        <div class="tl-date" id="tl6-date">2027</div>
-        <div class="tl-title" id="tl6-title">Expand to Caribbean & Africa</div>
-        <div class="tl-desc" id="tl6-desc">Replicate the model in Jamaica, Dominican Republic, and French speaking West Africa. Build the pan Caribbean USD payment network.</div>
+        <div class="tl-date" id="t6d">2027</div>
+        <div class="tl-ttl" id="t6t">Expand to Caribbean & Africa</div>
+        <div class="tl-desc" id="t6ds">Replicate the model in Jamaica, Dominican Republic, and French speaking West Africa. Build the pan-Caribbean USD payment network.</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- TEAM -->
-<section class="team-section">
-  <div class="container">
-    <div class="section-badge" id="team-badge">The Team</div>
+<section class="team-bg">
+  <div class="wrap">
+    <div class="section-eyebrow" id="team-badge">The Team</div>
     <h2 class="section-title" id="team-title">The people <em>building it</em></h2>
     <p class="section-sub" id="team-sub">We're Haitian, we're diaspora, and we've lived this problem ourselves.</p>
-
-    <div class="team-grid" style="margin-top:40px;">
-
+    <div class="team-grid">
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#1055CC,#00AEEF)">👨🏾‍💼</div>
-        <div class="team-name" id="tm1-name">Fedner François</div>
-        <div class="team-role" id="tm1-role">Founder & CEO</div>
-        <div class="team-bio" id="tm1-bio">Haitian American entrepreneur with a vision to transform how the diaspora sends money home. Led the product strategy and business development from day one.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#011240,#1557D6)">👨🏾‍💼</div>
+        <div class="team-name" id="tm1n">Fedner François</div>
+        <div class="team-role" id="tm1r">Founder & CEO</div>
+        <div class="team-bio" id="tm1b">Haitian American entrepreneur with a vision to transform how the diaspora sends money home. Led the product strategy and business development from day one.</div>
         <div class="team-flag">🇭🇹 🇺🇸 Port-au-Prince → United States</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
           <a href="#" class="team-link"><i class="ti ti-brand-twitter"></i></a>
         </div>
       </div>
-
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#00C896,#1055CC)">👨🏾‍💻</div>
-        <div class="team-name" id="tm2-name">Jean-Pierre Dumas</div>
-        <div class="team-role" id="tm2-role">CTO & Co Founder</div>
-        <div class="team-bio" id="tm2-bio">Full stack engineer and payment systems architect. Previously built payment infrastructure at a top fintech. Expert in real-time transfers, USD wallets, and secure settlement.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1FA971,#011240)">👨🏾‍💻</div>
+        <div class="team-name" id="tm2n">Jean-Pierre Dumas</div>
+        <div class="team-role" id="tm2r">CTO & Co-Founder</div>
+        <div class="team-bio" id="tm2b">Full stack engineer and payment systems architect. Previously built payment infrastructure at a top fintech. Expert in real-time transfers, USD wallets, and secure settlement.</div>
         <div class="team-flag">🇭🇹 🇨🇦 Cap-Haïtien → Montréal</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
           <a href="#" class="team-link"><i class="ti ti-brand-github"></i></a>
         </div>
       </div>
-
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#F7B731,#E20613)">👩🏾‍💼</div>
-        <div class="team-name" id="tm3-name">Marie-Claire Pierre</div>
-        <div class="team-role" id="tm3-role">COO & Co Founder</div>
-        <div class="team-bio" id="tm3-bio">Operations and compliance specialist. 10 years in financial services. Leads our regulatory strategy, KYC/AML framework, and Haiti agent network expansion.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#C4A035,#011240)">👩🏾‍💼</div>
+        <div class="team-name" id="tm3n">Marie-Claire Pierre</div>
+        <div class="team-role" id="tm3r">COO & Co-Founder</div>
+        <div class="team-bio" id="tm3b">Operations and compliance specialist. 10 years in financial services. Leads our regulatory strategy, KYC/AML framework, and Haiti agent network expansion.</div>
         <div class="team-flag">🇭🇹 🇫🇷 Pétionville → Paris</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
         </div>
       </div>
-
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#00AEEF)">👨🏾‍🎨</div>
-        <div class="team-name" id="tm4-name">David Estimé</div>
-        <div class="team-role" id="tm4-role">Head of Design</div>
-        <div class="team-bio" id="tm4-bio">Product designer focused on accessibility. Designed the Tchotcho Pay app to be usable by first time smartphone users in Haiti. Fluent in Kreyòl, French, English.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#1557D6)">👨🏾‍🎨</div>
+        <div class="team-name" id="tm4n">David Estimé</div>
+        <div class="team-role" id="tm4r">Head of Design</div>
+        <div class="team-bio" id="tm4b">Product designer focused on accessibility. Designed the Tchotcho Pay app to be usable by first-time smartphone users in Haiti. Fluent in Kreyòl, French, English.</div>
         <div class="team-flag">🇭🇹 🇺🇸 Jacmel → Miami</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
           <a href="#" class="team-link"><i class="ti ti-brand-dribbble"></i></a>
         </div>
       </div>
-
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#00C896,#F7B731)">👩🏾‍💻</div>
-        <div class="team-name" id="tm5-name">Nadège Joseph</div>
-        <div class="team-role" id="tm5-role">Head of Growth</div>
-        <div class="team-bio" id="tm5-bio">Growth strategist with deep roots in the Haitian diaspora community. Built referral campaigns that onboarded 10,000+ users for a previous fintech startup.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1FA971,#C4A035)">👩🏾‍💻</div>
+        <div class="team-name" id="tm5n">Nadège Joseph</div>
+        <div class="team-role" id="tm5r">Head of Growth</div>
+        <div class="team-bio" id="tm5b">Growth strategist with deep roots in the Haitian diaspora community. Built referral campaigns that onboarded 10,000+ users for a previous fintech startup.</div>
         <div class="team-flag">🇭🇹 🇺🇸 Gonaïves → Boston</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
           <a href="#" class="team-link"><i class="ti ti-brand-twitter"></i></a>
         </div>
       </div>
-
       <div class="team-card reveal">
-        <div class="team-avatar" style="background:linear-gradient(135deg,#1055CC,#8B5CF6)">👨🏾‍⚖️</div>
-        <div class="team-name" id="tm6-name">Réginald Belizaire</div>
-        <div class="team-role" id="tm6-role">General Counsel</div>
-        <div class="team-bio" id="tm6-bio">Fintech attorney specializing in money transmission licensing, AML compliance, and blockchain regulation. Licensed in NY, FL, and MA.</div>
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1557D6,#8B5CF6)">👨🏾‍⚖️</div>
+        <div class="team-name" id="tm6n">Réginald Belizaire</div>
+        <div class="team-role" id="tm6r">General Counsel</div>
+        <div class="team-bio" id="tm6b">Fintech attorney specializing in money transmission licensing, AML compliance, and blockchain regulation. Licensed in NY, FL, and MA.</div>
         <div class="team-flag">🇭🇹 🇺🇸 Les Cayes → New York</div>
         <div class="team-links">
           <a href="#" class="team-link"><i class="ti ti-brand-linkedin"></i></a>
         </div>
       </div>
-
     </div>
 
     <!-- Advisors -->
-    <div style="margin-top:60px;">
-      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;text-align:center;" id="advisors-title">Advisors</h3>
-      <p style="color:var(--gray);font-size:0.85rem;text-align:center;margin-bottom:0;" id="advisors-sub">Industry veterans guiding our growth.</p>
+    <div style="margin-top:60px">
+      <h3 style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:#fff;text-align:center;margin-bottom:6px" id="adv-title">Advisors</h3>
+      <p style="color:rgba(255,247,237,.5);font-size:14px;text-align:center;margin-bottom:0" id="adv-sub">Industry veterans guiding our growth.</p>
       <div class="advisors-grid">
-        <div class="advisor-card reveal">
-          <div class="advisor-avatar" style="background:rgba(0,174,239,0.1)">🏦</div>
-          <div class="advisor-name" id="adv1-name">Robert Chamblain</div>
-          <div class="advisor-role" id="adv1-role">Ex-VP, Citibank Caribbean</div>
+        <div class="adv-card reveal">
+          <div class="adv-avatar" style="background:rgba(196,160,53,.1)">🏦</div>
+          <div class="adv-name" id="a1n">Robert Chamblain</div>
+          <div class="adv-role" id="a1r">Ex-VP, Citibank Caribbean</div>
         </div>
-        <div class="advisor-card reveal">
-          <div class="advisor-avatar" style="background:rgba(247,183,49,0.1)">⛓️</div>
-          <div class="advisor-name" id="adv2-name">Dr. Lisa Chen</div>
-          <div class="advisor-role" id="adv2-role">Blockchain Economist, MIT</div>
+        <div class="adv-card reveal">
+          <div class="adv-avatar" style="background:rgba(196,160,53,.1)">⛓️</div>
+          <div class="adv-name" id="a2n">Dr. Lisa Chen</div>
+          <div class="adv-role" id="a2r">Blockchain Economist, MIT</div>
         </div>
-        <div class="advisor-card reveal">
-          <div class="advisor-avatar" style="background:rgba(0,200,150,0.1)">📱</div>
-          <div class="advisor-name" id="adv3-name">Marcus Williams</div>
-          <div class="advisor-role" id="adv3-role">Founder, African fintech startup</div>
+        <div class="adv-card reveal">
+          <div class="adv-avatar" style="background:rgba(196,160,53,.1)">📱</div>
+          <div class="adv-name" id="a3n">Marcus Williams</div>
+          <div class="adv-role" id="a3r">Founder, African fintech startup</div>
         </div>
-        <div class="advisor-card reveal">
-          <div class="advisor-avatar" style="background:rgba(247,183,49,.1)">🌍</div>
-          <div class="advisor-name" id="adv4-name">Carole Étienne</div>
-          <div class="advisor-role" id="adv4-role">Haiti Economic Policy Expert</div>
+        <div class="adv-card reveal">
+          <div class="adv-avatar" style="background:rgba(196,160,53,.1)">🌍</div>
+          <div class="adv-name" id="a4n">Carole Étienne</div>
+          <div class="adv-role" id="a4r">Haiti Economic Policy Expert</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRESS MENTIONS -->
-<section class="press-section">
-  <div class="press-label" id="press-label">As featured in</div>
-  <div class="press-logos">
-    <div class="press-logo">TechCrunch</div>
-    <div class="press-logo">CoinDesk</div>
-    <div class="press-logo">Haïti Liberté</div>
-    <div class="press-logo">Forbes</div>
-    <div class="press-logo">The Block</div>
-    <div class="press-logo">Reuters</div>
-  </div>
-</section>
-
 <!-- JOIN CTA -->
-<section class="join-section">
-  <div class="join-card reveal">
-    <h2 id="join-title">Ready to <em>join the mission?</em></h2>
-    <p id="join-sub">Whether you want to send money home, become a merchant, or partner with us — we're building this together with the community.</p>
-    <div class="join-btns">
-      <a href="index.html#waitlist" class="btn-primary"><i class="ti ti-user-plus"></i> <span id="join-btn1">Join the Waitlist</span></a>
-      <a href="mailto:hello@tchotchopay.com" class="btn-outline"><i class="ti ti-mail"></i> <span id="join-btn2">Contact Us</span></a>
+<section class="join-bg">
+  <div class="wrap">
+    <div class="join-card reveal">
+      <h2 id="join-title">Ready to <em>join the mission?</em></h2>
+      <p id="join-sub">Whether you want to send money home, become a merchant, or partner with us — we're building this together with the community.</p>
+      <div class="join-btns">
+        <a href="signup.html" class="btn btn-gold"><i class="ti ti-user-plus"></i> <span id="join-b1">Join the Waitlist</span></a>
+        <a href="mailto:hello@tchotchopay.com" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)"><i class="ti ti-mail"></i> <span id="join-b2">Contact Us</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="page-footer">
-  <div>
-    <a href="index.html" id="ft-home">Home</a>
-    <a href="faq.html" id="ft-faq">Help Center</a>
-    <a href="terms.html" id="ft-terms">Terms</a>
-    <a href="terms.html#privacy" id="ft-privacy">Privacy</a>
-    <a href="blog.html" id="ft-blog">Blog</a>
-    <a href="referral.html" id="ft-refer">Refer & Earn</a>
-    <a href="invest.html" style="color:#F7B731;font-weight:700;">💼 Investors</a>
-    <a href="social.html" style="color:var(--cyan);">📲 Social Media</a>
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="index.html" id="ft-home">Home</a>
+      <a href="send.html">Send Money</a>
+      <a href="topup.html">Top Up</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">Help Center</a>
+      <a href="terms.html">Terms</a>
+      <a href="terms.html#privacy">Privacy</a>
+      <a href="blog.html">Blog</a>
+      <a href="referral.html">Refer & Earn</a>
+      <a href="invest.html" style="color:var(--gold);font-weight:700">Investors</a>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.instagram.com/tchotchopay" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+      <a href="https://www.facebook.com/share/1DB3GnhrFS/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+      <a href="https://x.com/tchotchopay" target="_blank" rel="noopener" aria-label="X/Twitter"><i class="ti ti-brand-x"></i></a>
+    </div>
+    <div class="foot-copy" id="ft-copy">© 2026 Tchotcho Pay LLC. All rights reserved.</div>
   </div>
-  
-  <div style="margin-top:14px;display:flex;gap:14px;justify-content:center;align-items:center;">
-    <a href="https://www.instagram.com/tchotchopay" target="_blank" rel="noopener"
-       style="color:var(--gray);text-decoration:none;font-size:1.1rem;transition:.2s;"
-       onmouseenter="this.style.color='#00AEEF'" onmouseleave="this.style.color='var(--gray)'"
-       title="Instagram">
-      <i class="ti ti-brand-instagram"></i>
-    </a>
-    <a href="https://www.facebook.com/share/1DB3GnhrFS/" target="_blank" rel="noopener" style="color:#8FA8CC;text-decoration:none;margin:0 6px;font-size:1rem;" onmouseenter="this.style.color='#00AEEF'" onmouseleave="this.style.color='#8FA8CC'" title="Facebook"><i class="ti ti-brand-facebook"></i></a><a href="https://x.com/tchotchopay" target="_blank" rel="noopener"
-       style="color:var(--gray);text-decoration:none;font-size:1.1rem;transition:.2s;"
-       onmouseenter="this.style.color='#00AEEF'" onmouseleave="this.style.color='var(--gray)'"
-       title="X / Twitter">
-      <i class="ti ti-brand-x"></i>
-    </a>
-  </div>
-  <div style="margin-top:12px;" id="ft-copy">© 2026 Tchotcho Pay LLC. All rights reserved.</div>
 </footer>
 
 <script src="lang.js"></script>
 <script>
-  // ── SCROLL REVEAL ────────────────────────────────────────────────
-  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => observer.observe(el));
+// scroll reveal
+const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
 
-  // ── COUNT-UP ────────────────────────────────────────────────────
-  function animateCount(el, target, suffix, prefix, decimals) {
-    let start = 0; const duration = 1800; const step = 16;
-    const total = duration / step;
-    const inc = target / total;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += inc;
-      if (current >= target) { current = target; clearInterval(timer); }
-      el.textContent = prefix + (decimals ? current.toFixed(1) : Math.floor(current).toLocaleString()) + suffix;
-    }, step);
+// close lang drop on outside click
+document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))document.getElementById('langDrop').classList.remove('open')});
+
+// translations
+const T={
+  en:{
+    badge:'Our Story',title:'Built for Haiti.<br/><em>Powered by the diaspora.</em>',lead:"We're a team of Haitian Americans who got tired of watching families lose 8–12% of every dollar sent home. So we built something better.",
+    quote:'Financial freedom should have no borders — especially not for Haiti.',
+    s1n:'$3.7B',s1l:'Remittances sent to Haiti yearly',s2n:'8–12%',s2l:'Lost to fees with traditional services',s3n:'<1%',s3l:'Our transaction fee — up to 10× cheaper',s4n:'~2 min',s4l:'Average settlement time on Base',
+    ssl1:'People in Haiti',ssl2:'Haitian diaspora',ssl3:'of Haiti GDP is remittances',ssl4:'unbanked population',
+    sb:'Our Story',st:'Why we <em>built this</em>',
+    sp1:'<strong>Every month, millions of Haitians abroad send money home.</strong> They wait in line at Western Union. They pay $7 on a $100 transfer. They watch exchange rates that disappear into someone else\'s margin.',
+    sp2:'We grew up watching our families do this. We\'ve done it ourselves. The diaspora sends over <strong>$3.7 billion to Haiti every year</strong> — and somewhere between 8% and 12% of every dollar evaporates before it reaches a family member.',
+    sp3:'Tchotcho Pay was born from a simple belief: <strong>the people who need money the most should lose the least of it in transit.</strong> With our payment rails, we can move dollars in minutes for fractions of a cent.',
+    sp4:'We\'re not just a remittance app. We\'re building <strong>Haiti\'s financial infrastructure</strong> — a wallet, a marketplace, a savings account, and a payment network, all in one.',
+    vb:'Our Values',vt:'What <em>drives us</em>',
+    v1t:'Community First',v1d:"Every decision we make starts with one question: does this help Haitian families? We exist to serve the community, not extract from it.",
+    v2t:'Radical Transparency',v2d:"No hidden fees. No surprise spreads. You see exactly what you pay and exactly what arrives before you send. Always.",
+    v3t:'Speed Matters',v3d:"When someone sends money in an emergency, 3 business days is not acceptable. We move money in minutes because urgency is real.",
+    v4t:'Security & Trust',v4d:"We hold ourselves to the highest compliance standards. Every user is KYC verified. Every transaction is monitored. Your money is safe.",
+    v5t:'Accessible to All',v5d:"Whether you're a tech savvy developer or picking up a smartphone for the first time, our product is designed to be simple and usable by everyone.",
+    v6t:'Long Term Vision',v6d:"We're not building for an exit. We're building the financial rails Haiti deserves — a platform that grows with the country for the next 50 years.",
+    tlb:'Roadmap',tlt:'How we got here & <em>where we\'re going</em>',
+    t1d:'Q1 2025',t1t:'Company Founded',t1ds:'Tchotcho Pay LLC incorporated. Core team assembled. Initial research into Haiti remittance corridors and USD infrastructure.',
+    t2d:'Q2 2025',t2t:'Product Architecture',t2ds:'USD on Base selected as core settlement layer. Compliance framework established with legal counsel.',
+    t3d:'Q3 2025',t3t:'Beta Development',t3ds:'App prototype built. 50 beta users onboarded from the Haitian diaspora in New York, Miami, and Boston. First real transfer tested.',
+    t4d:'Q4 2025 — Q1 2026',t4t:'Waitlist & Community Launch',t4ds:'Public waitlist opened. 2,000+ signups in first 30 days. Marketplace merchant pilot in Port-au-Prince. Mobile top up launched.',
+    t5d:'Q3 2026 — Target Launch',t5t:'Full Public Launch',t5ds:'App available on iOS & Android. Full marketplace live. Agent network across Haiti. Bill pay (EDH, school fees). USD savings accounts.',
+    t6d:'2027',t6t:'Expand to Caribbean & Africa',t6ds:'Replicate the model in Jamaica, Dominican Republic, and French speaking West Africa.',
+    teamb:'The Team',teamt:'The people <em>building it</em>',teams:"We're Haitian, we're diaspora, and we've lived this problem ourselves.",
+    tm1n:'Fedner François',tm1r:'Founder & CEO',tm1b:'Haitian American entrepreneur with a vision to transform how the diaspora sends money home. Led the product strategy and business development from day one.',
+    tm2n:'Jean-Pierre Dumas',tm2r:'CTO & Co-Founder',tm2b:'Full stack engineer and payment systems architect. Expert in real-time transfers, USD wallets, and secure settlement.',
+    tm3n:'Marie-Claire Pierre',tm3r:'COO & Co-Founder',tm3b:'Operations and compliance specialist. 10 years in financial services. Leads regulatory strategy, KYC/AML framework, and Haiti agent network expansion.',
+    tm4n:'David Estimé',tm4r:'Head of Design',tm4b:'Product designer focused on accessibility. Designed the Tchotcho Pay app to be usable by first-time smartphone users in Haiti.',
+    tm5n:'Nadège Joseph',tm5r:'Head of Growth',tm5b:'Growth strategist with deep roots in the Haitian diaspora community. Built referral campaigns that onboarded 10,000+ users for a previous fintech startup.',
+    tm6n:'Réginald Belizaire',tm6r:'General Counsel',tm6b:'Fintech attorney specializing in money transmission licensing, AML compliance, and blockchain regulation. Licensed in NY, FL, and MA.',
+    at:'Advisors',as:'Industry veterans guiding our growth.',
+    a1n:'Robert Chamblain',a1r:'Ex-VP, Citibank Caribbean',a2n:'Dr. Lisa Chen',a2r:'Blockchain Economist, MIT',a3n:'Marcus Williams',a3r:'Founder, African fintech startup',a4n:'Carole Étienne',a4r:'Haiti Economic Policy Expert',
+    jt:'Ready to <em>join the mission?</em>',js:"Whether you want to send money home, become a merchant, or partner with us — we're building this together with the community.",jb1:'Join the Waitlist',jb2:'Contact Us',
+    login:'Log In',signup:'Get Started',copy:'© 2026 Tchotcho Pay LLC. All rights reserved.'
+  },
+  ht:{
+    badge:'Istwa Nou',title:'Bati pou Ayiti.<br/><em>Alimante pa dyaspora a.</em>',lead:"Nou se yon ekip Ayisyen-Ameriken ki bouke wè fanmi yo pèdi 8–12% nan chak dola yo voye lakay. Se poutèt sa nou bati yon bagay pi bon.",
+    quote:'Libète finansyè pa ta dwe gen fwontyè — espesyalman pa pou Ayiti.',
+    s1n:'$3.7B',s1l:'Remitans ki voye ann Ayiti chak ane',s2n:'8–12%',s2l:'Pèdi nan frè sèvis tradisyonèl',s3n:'<1%',s3l:'Frè transfè nou — jiska 10× mwens chè',s4n:'~2 min',s4l:'Tan règleman mwayen sou Base',
+    ssl1:'Moun ann Ayiti',ssl2:'Dyaspora Ayisyen',ssl3:'nan PIB Ayiti se remitans',ssl4:'popilasyon san kont bank',
+    sb:'Istwa Nou',st:'Poukisa nou <em>bati sa a</em>',
+    sp1:'<strong>Chak mwa, dè milyon Ayisyen aletranje voye lajan lakay.</strong> Yo tann nan ranje nan Western Union. Yo peye $7 sou $100. Yo gade to echanj ki disparèt nan majan lòt moun.',
+    sp2:'Nou te grandi wè fanmi nou fè sa. Nou fè li tèt nou. Dyaspora a voye plis pase <strong>$3.7 milya ann Ayiti chak ane</strong> — epi kèk kote ant 8% ak 12% nan chak dola evapore anvan li rive nan fanmi.',
+    sp3:'Tchotcho Pay te fèt sou yon kwayans senp: <strong>moun ki bezwen lajan plis ta dwe pèdi mwens nan tranzit.</strong> Ak sistèm peman nou an, nou kapab deplase dola nan kèk minit pou fraksyon santim.',
+    sp4:'Nou pa jis yon aplikasyon remitans. Nou ap bati <strong>enfrastrikti finansyè Ayiti</strong> — yon pòtfèy, yon maché, yon kont epay, ak yon rezo pèman, tout nan youn.',
+    vb:'Valè Nou',vt:'Sa ki <em>drive nou</em>',
+    v1t:'Kominote Dabò',v1d:"Chak desizyon nou pran kòmanse ak yon kesyon: èske sa a ede fanmi Ayisyen? Nou egziste pou sèvi kominote a, pa pou tire sou li.",
+    v2t:'Transparans Total',v2d:"Pa gen frè kache. Pa gen espreya sipriz. Ou wè egzakteman sa ou peye ak sa ki rive anvan ou voye. Toujou.",
+    v3t:'Vitès Enpòtan',v3d:"Lè yon moun voye lajan nan ijans, 3 jou ouvrabl pa akseptab. Nou deplase lajan nan kèk minit paske ijans reyèl.",
+    v4t:'Sekirite & Konfyans',v4d:"Nou kenbe tèt nou nan pi wo estanda konfòmite. Chak itilizatè verifye KYC. Chak tranzaksyon surveye. Lajan ou an sekirite.",
+    v5t:'Aksesib pou Tout Moun',v5d:"Kit ou se yon devlopè ekspè oswa ou pran yon smartphone pou premye fwa, pwodwi nou an fèt pou senp ak itilizab pou tout moun.",
+    v6t:'Vizyon Alontèm',v6d:"Nou pa ap bati pou yon sòti. Nou ap bati ray finansyè Ayiti merite — yon platfòm ki grandi ak peyi a pou 50 pwochen ane yo.",
+    tlb:'Fèy Wout',tlt:'Kijan nou rive la a & <em>kote nou prale</em>',
+    t1d:'T1 2025',t1t:'Konpayi Fonde',t1ds:'Tchotcho Pay LLC enskri. Ekip prensipal rasanble. Rechèch inisyal sou koulwa remitans Ayiti.',
+    t2d:'T2 2025',t2t:'Achitekti Pwodui',t2ds:'USD sou Base chwazi kòm kouch règleman. Kadre konfòmite etabli.',
+    t3d:'T3 2025',t3t:'Devlopman Beta',t3ds:'Pwototip aplikasyon bati. 50 itilizatè beta onbòde. Premye transfè reyèl teste.',
+    t4d:'T4 2025 — T1 2026',t4t:'Lancement Lis Datant & Kominote',t4ds:'Lis datant piblik ouvè. 2,000+ enskrisyon. Pilòt machann nan Pòtoprens. Top up mobil lanse.',
+    t5d:'T3 2026 — Lancement Sib',t5t:'Lancement Piblik Total',t5ds:'Aplikasyon disponib sou iOS & Android. Maché total vivan. Rezo ajan atravè Ayiti.',
+    t6d:'2027',t6t:'Ekspansyon Karayib & Afrik',t6ds:'Replike modèl la nan Jamayik, Repiblik Dominikèn, ak Afrik Frankofòn.',
+    teamb:'Ekip La',teamt:'Moun ki <em>ap bati li</em>',teams:"Nou se Ayisyen, nou se dyaspora, epi nou menm nou te viv pwoblèm sa a.",
+    tm1n:'Fedner François',tm1r:'Fondatè & Direktè Jeneral',tm1b:'Antreprenè Ayisyen-Ameriken ak yon vizyon pou transfòme fason dyaspora a voye lajan lakay.',
+    tm2n:'Jean-Pierre Dumas',tm2r:'DT & Ko-Fondatè',tm2b:'Enjenyè ak achitèk sistèm peman. Espè nan transfert lajan, pòfèy nimerik, ak regilasman fintech.',
+    tm3n:'Marie-Claire Pierre',tm3r:'DO & Ko-Fondatè',tm3b:'Espesyalis operasyon ak konfòmite. 10 ane nan sèvis finansyè. Dirije estrateji regilatif ak rezo ajan.',
+    tm4n:'David Estimé',tm4r:'Chèf Dizay',tm4b:'Dizayè pwodui ak aksan sou aksesibilite. Fèt aplikasyon an pou itilizatè smartphone premye fwa ann Ayiti.',
+    tm5n:'Nadège Joseph',tm5r:'Chèf Kwasans',tm5b:'Estratejis kwasans ak rasin pwofon nan kominote dyaspora Ayisyen an.',
+    tm6n:'Réginald Belizaire',tm6r:'Konsèy Jeneral',tm6b:'Avoka fintech espesyalize nan lisans transmisyon lajan, AML, ak regilasman blockchain.',
+    at:'Konseyè',as:'Vetèran endistri ki gide kwasans nou an.',
+    a1n:'Robert Chamblain',a1r:'Ansyen VP, Citibank Karayib',a2n:'Dr. Lisa Chen',a2r:'Ekonomis Blockchain, MIT',a3n:'Marcus Williams',a3r:'Fondatè, startup fintech Afrik',a4n:'Carole Étienne',a4r:'Ekspè Politik Ekonomik Ayiti',
+    jt:'Pare pou <em>rantre nan misyon an?</em>',js:"Kit ou vle voye lajan lakay, vin yon machann, oswa patène ak nou — nou ap bati sa a ansanm ak kominote a.",jb1:'Rantre nan Lis Datant',jb2:'Kontakte Nou',
+    login:'Konekte',signup:'Kòmanse',copy:'© 2026 Tchotcho Pay LLC. Tout dwa rezève.'
+  },
+  fr:{
+    badge:'Notre Histoire',title:'Conçu pour Haïti.<br/><em>Porté par la diaspora.</em>',lead:"Nous sommes une équipe d'Haïtiens-Américains qui en ont eu assez de voir les familles perdre 8 à 12 % de chaque dollar envoyé au pays.",
+    quote:"La liberté financière ne devrait pas avoir de frontières — surtout pas pour Haïti.",
+    s1n:'3,7 Mrd$',s1l:"Envois de fonds vers Haïti par an",s2n:'8–12%',s2l:'Perdus en frais avec les services traditionnels',s3n:'<1%',s3l:"Notre frais — jusqu'à 10× moins cher",s4n:'~2 min',s4l:'Délai de règlement moyen sur Base',
+    ssl1:"Personnes en Haïti",ssl2:"Diaspora haïtienne",ssl3:"du PIB d'Haïti = transferts",ssl4:"population non bancarisée",
+    sb:"Notre Histoire",st:"Pourquoi nous <em>avons construit cela</em>",
+    sp1:"<strong>Chaque mois, des millions d'Haïtiens à l'étranger envoient de l'argent chez eux.</strong> Ils font la queue à Western Union. Ils paient 7 $ sur un transfert de 100 $.",
+    sp2:"Nous avons grandi en regardant nos familles faire ça. La diaspora envoie plus de <strong>3,7 milliards de dollars en Haïti chaque année</strong> — et entre 8 % et 12 % de chaque dollar disparaît avant d'atteindre un proche.",
+    sp3:"Tchotcho Pay est né d'une conviction simple : <strong>les personnes qui ont le plus besoin d'argent devraient en perdre le moins en transit.</strong>",
+    sp4:"Nous ne sommes pas qu'une application de transfert. Nous construisons <strong>l'infrastructure financière d'Haïti</strong> — un portefeuille, un marché, un compte d'épargne et un réseau de paiement.",
+    vb:'Nos Valeurs',vt:'Ce qui nous <em>motive</em>',
+    v1t:"La Communauté d'Abord",v1d:"Chaque décision que nous prenons commence par une question : est-ce que cela aide les familles haïtiennes ?",
+    v2t:"Transparence Totale",v2d:"Pas de frais cachés. Pas de spreads surprises. Vous voyez exactement ce que vous payez avant d'envoyer. Toujours.",
+    v3t:"La Vitesse Compte",v3d:"Quand quelqu'un envoie de l'argent en urgence, 3 jours ouvrables ne sont pas acceptables.",
+    v4t:"Sécurité & Confiance",v4d:"Chaque utilisateur est vérifié KYC. Chaque transaction est surveillée. Votre argent est en sécurité.",
+    v5t:"Accessible à Tous",v5d:"Que vous soyez un développeur expert ou que vous preniez un smartphone pour la première fois, notre produit est conçu pour tous.",
+    v6t:"Vision à Long Terme",v6d:"Nous construisons les rails financiers qu'Haïti mérite — une plateforme qui grandit avec le pays pour les 50 prochaines années.",
+    tlb:'Feuille de Route',tlt:'Comment nous en sommes arrivés là & <em>où nous allons</em>',
+    t1d:'T1 2025',t1t:'Fondation de la Société',t1ds:'Tchotcho Pay LLC créée. Équipe principale constituée.',
+    t2d:'T2 2025',t2t:'Architecture Produit',t2ds:'USD sur Base sélectionné comme couche de règlement. Cadre de conformité établi.',
+    t3d:'T3 2025',t3t:'Développement Bêta',t3ds:"Prototype d'application construit. 50 utilisateurs bêta. Premier transfert réel testé.",
+    t4d:'T4 2025 — T1 2026',t4t:'Lancement Liste & Communauté',t4ds:"Liste d'attente ouverte. 2 000+ inscriptions. Pilote marchand à Port-au-Prince.",
+    t5d:'T3 2026 — Lancement Cible',t5t:'Lancement Public Complet',t5ds:"Application disponible sur iOS & Android. Marché complet en ligne. Réseau d'agents en Haïti.",
+    t6d:'2027',t6t:'Expansion Caraïbes & Afrique',t6ds:'Répliquer le modèle en Jamaïque, en République dominicaine et en Afrique francophone.',
+    teamb:"L'Équipe",teamt:'Les personnes qui le <em>construisent</em>',teams:"Nous sommes Haïtiens, nous sommes de la diaspora, et nous avons vécu ce problème nous-mêmes.",
+    tm1n:'Fedner François',tm1r:'Fondateur & PDG',tm1b:"Entrepreneur haïtiano-américain avec la vision de transformer la façon dont la diaspora envoie de l'argent au pays.",
+    tm2n:'Jean-Pierre Dumas',tm2r:'CTO & Co-Fondateur',tm2b:'Ingénieur et architecte de systèmes de paiement.',
+    tm3n:'Marie-Claire Pierre',tm3r:'COO & Co-Fondatrice',tm3b:'Spécialiste des opérations et de la conformité. 10 ans dans les services financiers.',
+    tm4n:'David Estimé',tm4r:'Responsable Design',tm4b:"Designer produit axé sur l'accessibilité pour les nouveaux utilisateurs de smartphone en Haïti.",
+    tm5n:'Nadège Joseph',tm5r:'Responsable Croissance',tm5b:"Stratège de croissance avec des racines profondes dans la communauté de la diaspora haïtienne.",
+    tm6n:'Réginald Belizaire',tm6r:'Conseil Juridique',tm6b:'Avocat fintech spécialisé en licences de transfert, LBC et réglementation blockchain.',
+    at:'Conseillers',as:"Des vétérans de l'industrie guidant notre croissance.",
+    a1n:'Robert Chamblain',a1r:'Ex-VP, Citibank Caraïbes',a2n:'Dr. Lisa Chen',a2r:'Économiste Blockchain, MIT',a3n:'Marcus Williams',a3r:'Fondateur, startup fintech africaine',a4n:'Carole Étienne',a4r:'Experte Politique Économique Haïti',
+    jt:'Prêt à <em>rejoindre la mission ?</em>',js:"Que vous souhaitiez envoyer de l'argent, devenir marchand ou nous rejoindre en tant que partenaire.",jb1:"Rejoindre la Liste",jb2:'Nous Contacter',
+    login:'Connexion',signup:'Commencer',copy:'© 2026 Tchotcho Pay LLC. Tous droits réservés.'
+  },
+  es:{
+    badge:'Nuestra Historia',title:'Construido para Haití.<br/><em>Impulsado por la diáspora.</em>',lead:"Somos un equipo de haitianoamericanos que se cansaron de ver a las familias perder entre el 8 y el 12% de cada dólar enviado a casa.",
+    quote:"La libertad financiera no debería tener fronteras — especialmente no para Haití.",
+    s1n:'$3.7B',s1l:'Remesas enviadas a Haití por año',s2n:'8–12%',s2l:'Perdido en tarifas con servicios tradicionales',s3n:'<1%',s3l:'Nuestra comisión — hasta 10× más barato',s4n:'~2 min',s4l:'Tiempo de liquidación promedio en Base',
+    ssl1:"Personas en Haití",ssl2:"Diáspora haitiana",ssl3:"del PIB de Haití son remesas",ssl4:"población no bancarizada",
+    sb:"Nuestra Historia",st:"Por qué <em>construimos esto</em>",
+    sp1:"<strong>Cada mes, millones de haitianos en el extranjero envían dinero a casa.</strong> Hacen cola en Western Union. Pagan $7 por una transferencia de $100.",
+    sp2:"Crecimos viendo a nuestras familias hacer esto. La diáspora envía más de <strong>$3.7 mil millones a Haití cada año</strong> — y entre el 8% y el 12% de cada dólar desaparece antes de llegar a un familiar.",
+    sp3:"Tchotcho Pay nació de una creencia simple: <strong>las personas que más necesitan dinero deberían perder lo menos posible en tránsito.</strong>",
+    sp4:"No somos solo una app de remesas. Estamos construyendo <strong>la infraestructura financiera de Haïti</strong> — una billetera, un mercado, una cuenta de ahorros y una red de pagos.",
+    vb:'Nuestros Valores',vt:'Lo que nos <em>impulsa</em>',
+    v1t:"La Comunidad Primero",v1d:"Cada decisión que tomamos comienza con una pregunta: ¿ayuda esto a las familias haitianas?",
+    v2t:"Transparencia Radical",v2d:"Sin tarifas ocultas. Sin spreads sorpresa. Ves exactamente lo que pagas y lo que llega antes de enviar. Siempre.",
+    v3t:"La Velocidad Importa",v3d:"Cuando alguien envía dinero en una emergencia, 3 días hábiles no es aceptable.",
+    v4t:"Seguridad y Confianza",v4d:"Cada usuario está verificado KYC. Cada transacción es monitoreada. Tu dinero está seguro.",
+    v5t:"Accesible para Todos",v5d:"Ya seas un desarrollador experto o estés usando un smartphone por primera vez, nuestro producto está diseñado para todos.",
+    v6t:"Visión a Largo Plazo",v6d:"Estamos construyendo los rieles financieros que Haití merece — una plataforma que crece con el país durante los próximos 50 años.",
+    tlb:'Hoja de Ruta',tlt:'Cómo llegamos aquí & <em>hacia dónde vamos</em>',
+    t1d:'T1 2025',t1t:'Fundación de la Empresa',t1ds:'Tchotcho Pay LLC constituida. Equipo central formado.',
+    t2d:'T2 2025',t2t:'Arquitectura del Producto',t2ds:'USD en Base seleccionado como capa de liquidación. Marco de cumplimiento establecido.',
+    t3d:'T3 2025',t3t:'Desarrollo Beta',t3ds:'Prototipo de app construido. 50 usuarios beta. Primera transferencia real probada.',
+    t4d:'T4 2025 — T1 2026',t4t:'Lanzamiento Lista y Comunidad',t4ds:'Lista de espera abierta. 2,000+ registros. Piloto de comerciantes en Puerto Príncipe.',
+    t5d:'T3 2026 — Lanzamiento Objetivo',t5t:'Lanzamiento Público Completo',t5ds:'App disponible en iOS y Android. Mercado completo en vivo. Red de agentes en Haití.',
+    t6d:'2027',t6t:'Expansión al Caribe y África',t6ds:'Replicar el modelo en Jamaica, República Dominicana y África francófona.',
+    teamb:'El Equipo',teamt:'Las personas que lo <em>construyen</em>',teams:"Somos haitianos, somos diáspora, y hemos vivido este problema nosotros mismos.",
+    tm1n:'Fedner François',tm1r:'Fundador y CEO',tm1b:'Empresario haitianoamericano con visión de transformar cómo la diáspora envía dinero a casa.',
+    tm2n:'Jean-Pierre Dumas',tm2r:'CTO y Co-Fundador',tm2b:'Ingeniero y arquitecto de sistemas de pago.',
+    tm3n:'Marie-Claire Pierre',tm3r:'COO y Co-Fundadora',tm3b:'Especialista en operaciones y cumplimiento. 10 años en servicios financieros.',
+    tm4n:'David Estimé',tm4r:'Jefe de Diseño',tm4b:'Diseñador de producto enfocado en accesibilidad para usuarios de smartphone en Haití.',
+    tm5n:'Nadège Joseph',tm5r:'Jefa de Crecimiento',tm5b:'Estratega de crecimiento con raíces profundas en la comunidad de la diáspora haitiana.',
+    tm6n:'Réginald Belizaire',tm6r:'Asesor Jurídico',tm6b:'Abogado fintech especializado en licencias de transmisión de dinero, AML y regulación blockchain.',
+    at:'Asesores',as:'Veteranos de la industria guiando nuestro crecimiento.',
+    a1n:'Robert Chamblain',a1r:'Ex-VP, Citibank Caribe',a2n:'Dra. Lisa Chen',a2r:'Economista Blockchain, MIT',a3n:'Marcus Williams',a3r:'Fundador, startup fintech africana',a4n:'Carole Étienne',a4r:'Experta Política Económica Haití',
+    jt:'¿Listo para <em>unirte a la misión?</em>',js:"Ya sea que quieras enviar dinero a casa, convertirte en comerciante o asociarte con nosotros.",jb1:'Unirse a la Lista',jb2:'Contáctanos',
+    login:'Iniciar sesión',signup:'Comenzar',copy:'© 2026 Tchotcho Pay LLC. Todos los derechos reservados.'
   }
+};
 
-  // Count-up on stats visible
-  const statsObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        statsObs.disconnect();
-        // Already showing formatted text — just animate opacity
-      }
-    });
-  }, { threshold: 0.3 });
-  const statsSection = document.querySelector('.stats-section');
-  if (statsSection) statsObs.observe(statsSection);
+let AL=localStorage.getItem('tchotcho_lang')||'en';
 
-  // ── LANG TRANSLATIONS ────────────────────────────────────────────
-  const LANG = {
-    en: {
-      page_title: 'About Us — Tchotcho Pay',
-      back_label: 'Back to Home',
-      badge: 'Our Story',
-      hero_title: 'Built for Haiti.<br/><em>Powered by the diaspora.</em>',
-      hero_sub: "We're a team of Haitian Americans who got tired of watching families lose 8–12% of every dollar sent home. So we built something better.",
-      hero_mission: 'Financial freedom should have no borders — especially not for Haiti.',
-      stat1_num: '$3.7B', stat1_label: 'Remittances sent to Haiti yearly',
-      stat2_num: '8–12%', stat2_label: 'Lost to fees with traditional services',
-      stat3_num: '<1%', stat3_label: 'Our transaction fee — up to 10× cheaper',
-      stat4_num: '~2 min', stat4_label: 'Average settlement time on Base',
-      ssl1:'People in Haiti', ssl2:'Haitian diaspora', ssl3:'of Haiti GDP is remittances', ssl4:'unbanked population',
-      story_badge: 'Our Story', story_title: 'Why we <em>built this</em>',
-      story_p1: '<strong>Every month, millions of Haitians abroad send money home.</strong> They wait in line at Western Union. They pay $7 on a $100 transfer. They watch exchange rates that disappear into someone else\'s margin.',
-      story_p2: 'We grew up watching our families do this. We\'ve done it ourselves. The diaspora sends over <strong>$3.7 billion to Haiti every year</strong> — and somewhere between 8% and 12% of every dollar evaporates before it reaches a family member.',
-      story_p3: 'Tchotcho Pay was born from a simple belief: <strong>the people who need money the most should lose the least of it in transit.</strong> With our secure payment rails, we can move dollars in minutes for fractions of a cent.',
-      story_p4: 'We\'re not just a remittance app. We\'re building <strong>Haiti\'s financial infrastructure</strong> — a wallet, a marketplace, a savings account, and a payment network, all in one.',
-      values_badge: 'Our Values', values_title: 'What <em>drives us</em>',
-      v1_title:'Community First', v1_desc:"Every decision we make starts with one question: does this help Haitian families? We exist to serve the community, not extract from it.",
-      v2_title:'Radical Transparency', v2_desc:"No hidden fees. No surprise spreads. You see exactly what you pay and exactly what arrives before you send. Always.",
-      v3_title:'Speed Matters', v3_desc:"When someone sends money in an emergency, 3 business days is not acceptable. We move money in minutes because urgency is real.",
-      v4_title:'Security & Trust', v4_desc:"We hold ourselves to the highest compliance standards. Every user is KYC verified. Every transaction is monitored. Your money is safe.",
-      v5_title:'Accessible to All', v5_desc:"Whether you're a tech savvy developer or picking up a smartphone for the first time, our product is designed to be simple and usable by everyone.",
-      v6_title:'Long Term Vision', v6_desc:"We're not building for an exit. We're building the financial rails Haiti deserves — a platform that grows with the country for the next 50 years.",
-      timeline_badge:'Roadmap', timeline_title:'How we got here & <em>where we\'re going</em>',
-      tl1_date:'Q1 2025', tl1_title:'Company Founded', tl1_desc:'Tchotcho Pay LLC incorporated. Core team assembled. Initial research into Haiti remittance corridors and USD infrastructure.',
-      tl2_date:'Q2 2025', tl2_title:'Product Architecture', tl2_desc:'USD on Base selected as core settlement layer. Smart contract architecture designed. Compliance framework established.',
-      tl3_date:'Q3 2025', tl3_title:'Beta Development', tl3_desc:'App prototype built. 50 beta users onboarded from the Haitian diaspora in New York, Miami, and Boston. First real transfer tested.',
-      tl4_date:'Q4 2025 — Q1 2026', tl4_title:'Waitlist & Community Launch', tl4_desc:'Public waitlist opened. 2,000+ signups in first 30 days. Marketplace merchant pilot in Port-au-Prince. Mobile top up launched.',
-      tl5_date:'Q3 2026 — Target Launch', tl5_title:'Full Public Launch', tl5_desc:'App available on iOS & Android. Full marketplace live. Agent network across Haiti. Bill pay, USD savings accounts.',
-      tl6_date:'2027', tl6_title:'Expand to Caribbean & Africa', tl6_desc:'Replicate the model in Jamaica, Dominican Republic, and French speaking West Africa.',
-      team_badge:'The Team', team_title:'The people <em>building it</em>', team_sub:"We're Haitian, we're diaspora, and we've lived this problem ourselves.",
-      tm1_name:'Fedner François', tm1_role:'Founder & CEO', tm1_bio:'Haitian American entrepreneur with a vision to transform how the diaspora sends money home. Led product strategy and business development from day one.',
-      tm2_name:'Jean-Pierre Dumas', tm2_role:'CTO & Co Founder', tm2_bio:'Full stack engineer and payment systems architect. Previously built payment infrastructure at a top fintech. Expert in real-time transfers, USD wallets, and secure settlement.',
-      tm3_name:'Marie-Claire Pierre', tm3_role:'COO & Co Founder', tm3_bio:'Operations and compliance specialist. 10 years in financial services. Leads regulatory strategy, KYC/AML framework, and Haiti agent network expansion.',
-      tm4_name:'David Estimé', tm4_role:'Head of Design', tm4_bio:'Product designer focused on accessibility. Designed the Tchotcho Pay app to be usable by first time smartphone users in Haiti.',
-      tm5_name:'Nadège Joseph', tm5_role:'Head of Growth', tm5_bio:'Growth strategist with deep roots in the Haitian diaspora community. Built referral campaigns that onboarded 10,000+ users for a previous fintech startup.',
-      tm6_name:'Réginald Belizaire', tm6_role:'General Counsel', tm6_bio:'Fintech attorney specializing in money transmission licensing, AML compliance, and blockchain regulation. Licensed in NY, FL, and MA.',
-      advisors_title:'Advisors', advisors_sub:'Industry veterans guiding our growth.',
-      adv1_name:'Robert Chamblain', adv1_role:'Ex-VP, Citibank Caribbean',
-      adv2_name:'Dr. Lisa Chen', adv2_role:'Blockchain Economist, MIT',
-      adv3_name:'Marcus Williams', adv3_role:'Founder, African fintech startup',
-      adv4_name:'Carole Étienne', adv4_role:'Haiti Economic Policy Expert',
-      press_label:'As featured in',
-      join_title:'Ready to <em>join the mission?</em>',
-      join_sub:'Whether you want to send money home, become a merchant, or partner with us — we\'re building this together with the community.',
-      join_btn1:'Join the Waitlist', join_btn2:'Contact Us',
-      ft_copy:'© 2026 Tchotcho Pay LLC. All rights reserved.',
-    },
-    ht: {
-      page_title: 'Sou Nou — Tchotcho Pay',
-      back_label: 'Retounen Lakay',
-      badge: 'Istwa Nou',
-      hero_title: 'Bati pou Ayiti.<br/><em>Alimante pa dyaspora a.</em>',
-      hero_sub: "Nou se yon ekip Ayisyen-Ameriken ki bouke wè fanmi yo pèdi 8–12% nan chak dola yo voye lakay. Se poutèt sa nou te bati yon bagay pi bon.",
-      hero_mission: 'Libète finansyè pa ta dwe gen fwontyè — espesyalman pa pou Ayiti.',
-      stat1_num:'$3.7B', stat1_label:'Remitans ki voye ann Ayiti chak ane',
-      stat2_num:'8–12%', stat2_label:'Pèdi nan frè sèvis tradisyonèl',
-      stat3_num:'<1%', stat3_label:'Frè transfè nou — jiska 10× mwens chè',
-      stat4_num:'~2 min', stat4_label:'Tan règleman mwayen sou Base',
-      ssl1:'Moun ann Ayiti', ssl2:'Dyaspora Ayisyen', ssl3:'nan PIB Ayiti se remitans', ssl4:'popilasyon san kont bank',
-      story_badge:'Istwa Nou', story_title:'Poukisa nou <em>bati sa a</em>',
-      story_p1:'<strong>Chak mwa, dè milyon Ayisyen aletranje voye lajan lakay.</strong> Yo tann nan ranje nan Western Union. Yo peye $7 sou $100. Yo gade to echanj ki disparèt nan majan lòt moun.',
-      story_p2:'Nou te grandi wè fanmi nou fè sa. Nou fè li tèt nou. Dyaspora a voye plis pase <strong>$3.7 milya ann Ayiti chak ane</strong> — epi kèk kote ant 8% ak 12% nan chak dola evapore anvan li rive nan fanmi.',
-      story_p3:'Tchotcho Pay te fèt sou yon kwayans senp: <strong>moun ki bezwen lajan plis ta dwe pèdi mwens nan tranzit.</strong> Ak sistèm peman nou an, nou kapab deplase dola nan kèk minit pou fraksyon santim.',
-      story_p4:'Nou pa jis yon aplikasyon remitans. Nou ap bati <strong>enfrastrikti finansyè Ayiti</strong> — yon pòtfèy, yon maché, yon kont epay, ak yon rezo pèman, tout nan youn.',
-      values_badge:'Valè Nou', values_title:'Sa ki <em>drive nou</em>',
-      v1_title:'Kominote Dabò', v1_desc:"Chak desizyon nou pran kòmanse ak yon kesyon: èske sa a ede fanmi Ayisyen? Nou egziste pou sèvi kominote a, pa pou tire sou li.",
-      v2_title:'Transparans Total', v2_desc:"Pa gen frè kache. Pa gen espreya sipriz. Ou wè egzakteman sa ou peye ak sa ki rive anvan ou voye. Toujou.",
-      v3_title:'Vitès Enpòtan', v3_desc:"Lè yon moun voye lajan nan ijans, 3 jou ouvrabl pa akseptab. Nou deplase lajan nan kèk minit paske ijans reyèl.",
-      v4_title:'Sekirite & Konfyans', v4_desc:"Nou kenbe tèt nou nan pi wo estanda konfòmite. Chak itilizatè verifye KYC. Chak tranzaksyon surveye. Lajan ou an sekirite.",
-      v5_title:'Aksesib pou Tout Moun', v5_desc:"Kit ou se yon devlopè ekspè oswa ou pran yon smartphone pou premye fwa, pwodwi nou an fèt pou senp ak itilizab pou tout moun.",
-      v6_title:'Vizyon Alontèm', v6_desc:"Nou pa ap bati pou yon sòti. Nou ap bati ray finansyè Ayiti merite — yon platfòm ki grandi ak peyi a pou 50 pwochen ane yo.",
-      timeline_badge:'Fèy Wout', timeline_title:'Kijan nou rive la a & <em>kote nou prale</em>',
-      tl1_date:'T1 2025', tl1_title:'Konpayi Fonde', tl1_desc:'Tchotcho Pay LLC enskri. Ekip prensipal rasanble. Rechèch inisyal sou koulwa remitans Ayiti.',
-      tl2_date:'T2 2025', tl2_title:'Achitekti Pwodui', tl2_desc:'USD sou Base chwazi kòm kouch règleman. Kadre konfòmite etabli.',
-      tl3_date:'T3 2025', tl3_title:'Devlopman Beta', tl3_desc:'Pwototip aplikasyon bati. 50 itilizatè beta onbòde. Premye transfè reyèl teste.',
-      tl4_date:'T4 2025 — T1 2026', tl4_title:'Lancement Lis Datant & Kominote', tl4_desc:'Lis datant piblik ouvè. 2,000+ enskrisyon. Pilòt machann nan Pòtoprens. Top up mobil lanse.',
-      tl5_date:'T3 2026 — Lancement Sib', tl5_title:'Lancement Piblik Total', tl5_desc:'Aplikasyon disponib sou iOS & Android. Maché total vivan. Rezo ajan atravè Ayiti.',
-      tl6_date:'2027', tl6_title:'Ekspansyon Karayib & Afrik', tl6_desc:'Replike modèl la nan Jamayik, Repiblik Dominikèn, ak Afrik Frankosfòn.',
-      team_badge:'Ekip La', team_title:'Moun ki <em>ap bati li</em>', team_sub:"Nou se Ayisyen, nou se dyaspora, epi nou menm nou te viv pwoblèm sa a.",
-      tm1_name:'Fedner François', tm1_role:'Fondatè & Direktè Jeneral', tm1_bio:'Antreprenè Ayisyen-Ameriken ak yon vizyon pou transfòme fason dyaspora a voye lajan lakay.',
-      tm2_name:'Jean-Pierre Dumas', tm2_role:'DT & Ko-Fondatè', tm2_bio:'Enjenyè ak achitèk sistèm peman. Espè nan transfert lajan, pòfèy nimerik, ak regilasman fintech.',
-      tm3_name:'Marie-Claire Pierre', tm3_role:'DO & Ko-Fondatè', tm3_bio:'Espesyalis operasyon ak konfòmite. 10 ane nan sèvis finansyè. Dirije estrateji regilatif ak rezo ajan.',
-      tm4_name:'David Estimé', tm4_role:'Chèf Dizay', tm4_bio:'Dizayè pwodui ak aksan sou aksesibilite. Fèt aplikasyon an pou itilizatè smartphone premye fwa ann Ayiti.',
-      tm5_name:'Nadège Joseph', tm5_role:'Chèf Kwasans', tm5_bio:'Estratejis kwasans ak rasin pwofon nan kominote dyaspora Ayisyen an.',
-      tm6_name:'Réginald Belizaire', tm6_role:'Konsèy Jeneral', tm6_bio:'Avoka fintech espesyalize nan lisans transmisyon lajan, AML, ak regilasman blockchain.',
-      advisors_title:'Konseyè', advisors_sub:'Vetèran endistri ki gide kwasans nou an.',
-      adv1_name:'Robert Chamblain', adv1_role:'Ansyen VP, Citibank Karayib',
-      adv2_name:'Dr. Lisa Chen', adv2_role:'Ekonomis Blockchain, MIT',
-      adv3_name:'Marcus Williams', adv3_role:'Fondatè, startup fintech Afrik',
-      adv4_name:'Carole Étienne', adv4_role:'Ekspè Politik Ekonomik Ayiti',
-      press_label:'Prezante nan',
-      join_title:'Pare pou <em>rantre nan misyon an?</em>',
-      join_sub:"Kit ou vle voye lajan lakay, vin yon machann, oswa patène ak nou — nou ap bati sa a ansanm ak kominote a.",
-      join_btn1:'Rantre nan Lis Datant', join_btn2:'Kontakte Nou',
-      ft_copy:'© 2026 Tchotcho Pay LLC. Tout dwa rezève.',
-    },
-    fr: {
-      page_title: 'À propos — Tchotcho Pay',
-      back_label: "Retour à l'Accueil",
-      badge: 'Notre Histoire',
-      hero_title: 'Conçu pour Haïti.<br/><em>Porté par la diaspora.</em>',
-      hero_sub: "Nous sommes une équipe d'Haïtiens-Américains qui en ont eu assez de voir les familles perdre 8 à 12 % de chaque dollar envoyé au pays. Alors nous avons construit quelque chose de mieux.",
-      hero_mission: "La liberté financière ne devrait pas avoir de frontières — surtout pas pour Haïti.",
-      stat1_num:'3,7 Mrd$', stat1_label:"Envois de fonds vers Haïti par an",
-      stat2_num:'8–12%', stat2_label:'Perdus en frais avec les services traditionnels',
-      stat3_num:'<1%', stat3_label:'Notre frais — jusqu\'à 10× moins cher',
-      stat4_num:'~2 min', stat4_label:'Délai de règlement moyen sur Base',
-      ssl1:"Personnes en Haïti", ssl2:"Diaspora haïtienne", ssl3:"du PIB d'Haïti = transferts", ssl4:"population non bancarisée",
-      story_badge:"Notre Histoire", story_title:"Pourquoi nous <em>avons construit cela</em>",
-      story_p1:"<strong>Chaque mois, des millions d'Haïtiens à l'étranger envoient de l'argent chez eux.</strong> Ils font la queue à Western Union. Ils paient 7 $ sur un transfert de 100 $. Ils regardent les taux de change disparaître dans la marge de quelqu'un d'autre.",
-      story_p2:"Nous avons grandi en regardant nos familles faire ça. Nous l'avons fait nous-mêmes. La diaspora envoie plus de <strong>3,7 milliards de dollars en Haïti chaque année</strong> — et entre 8 % et 12 % de chaque dollar disparaît avant d'atteindre un proche.",
-      story_p3:"Tchotcho Pay est né d'une conviction simple : <strong>les personnes qui ont le plus besoin d'argent devraient en perdre le moins en transit.</strong> Avec l'USD sur Base, nous pouvons transférer des dollars en quelques minutes pour des fractions de centime.",
-      story_p4:"Nous ne sommes pas qu'une application de transfert. Nous construisons <strong>l'infrastructure financière d'Haïti</strong> — un portefeuille, un marché, un compte d'épargne et un réseau de paiement, le tout en un.",
-      values_badge:'Nos Valeurs', values_title:'Ce qui nous <em>motive</em>',
-      v1_title:"La Communauté d'Abord", v1_desc:"Chaque décision que nous prenons commence par une question : est-ce que cela aide les familles haïtiennes ? Nous existons pour servir la communauté, pas pour en extraire.",
-      v2_title:"Transparence Totale", v2_desc:"Pas de frais cachés. Pas de spreads surprises. Vous voyez exactement ce que vous payez et ce qui arrive avant d'envoyer. Toujours.",
-      v3_title:"La Vitesse Compte", v3_desc:"Quand quelqu'un envoie de l'argent en urgence, 3 jours ouvrables ne sont pas acceptables. Nous déplaçons l'argent en quelques minutes car l'urgence est réelle.",
-      v4_title:"Sécurité & Confiance", v4_desc:"Nous nous soumettons aux normes de conformité les plus élevées. Chaque utilisateur est vérifié KYC. Chaque transaction est surveillée. Votre argent est en sécurité.",
-      v5_title:"Accessible à Tous", v5_desc:"Que vous soyez un développeur expert ou que vous preniez un smartphone pour la première fois, notre produit est conçu pour être simple et utilisable par tous.",
-      v6_title:"Vision à Long Terme", v6_desc:"Nous ne construisons pas pour une sortie. Nous construisons les rails financiers qu'Haïti mérite — une plateforme qui grandit avec le pays pour les 50 prochaines années.",
-      timeline_badge:'Feuille de Route', timeline_title:'Comment nous en sommes arrivés là & <em>où nous allons</em>',
-      tl1_date:'T1 2025', tl1_title:'Fondation de la Société', tl1_desc:'Tchotcho Pay LLC créée. Équipe principale constituée. Recherche initiale sur les corridors de transfert en Haïti.',
-      tl2_date:'T2 2025', tl2_title:'Architecture Produit', tl2_desc:'USD sur Base sélectionné comme couche de règlement. Cadre de conformité établi.',
-      tl3_date:'T3 2025', tl3_title:'Développement Bêta', tl3_desc:"Prototype d'application construit. 50 utilisateurs bêta. Premier transfert réel testé.",
-      tl4_date:'T4 2025 — T1 2026', tl4_title:'Lancement Liste & Communauté', tl4_desc:'Liste d\'attente ouverte. 2 000+ inscriptions. Pilote marchand à Port-au-Prince. Top up mobile lancé.',
-      tl5_date:'T3 2026 — Lancement Cible', tl5_title:'Lancement Public Complet', tl5_desc:'Application disponible sur iOS & Android. Marché complet en ligne. Réseau d\'agents en Haïti.',
-      tl6_date:'2027', tl6_title:'Expansion Caraïbes & Afrique', tl6_desc:'Répliquer le modèle en Jamaïque, en République dominicaine et en Afrique francophone.',
-      team_badge:"L'Équipe", team_title:'Les personnes qui le <em>construisent</em>', team_sub:"Nous sommes Haïtiens, nous sommes de la diaspora, et nous avons vécu ce problème nous-mêmes.",
-      tm1_name:'Fedner François', tm1_role:'Fondateur & PDG', tm1_bio:"Entrepreneur haïtiano-américain avec la vision de transformer la façon dont la diaspora envoie de l'argent au pays.",
-      tm2_name:'Jean-Pierre Dumas', tm2_role:'CTO & Co-Fondateur', tm2_bio:'Ingénieur et architecte de systèmes de paiement. Expert en transferts de fonds, portefeuilles numériques et fintech.',
-      tm3_name:'Marie-Claire Pierre', tm3_role:'COO & Co-Fondatrice', tm3_bio:'Spécialiste des opérations et de la conformité. 10 ans dans les services financiers.',
-      tm4_name:'David Estimé', tm4_role:'Responsable Design', tm4_bio:"Designer produit axé sur l'accessibilité. A conçu l'app Tchotcho Pay pour les nouveaux utilisateurs de smartphone en Haïti.",
-      tm5_name:'Nadège Joseph', tm5_role:'Responsable Croissance', tm5_bio:"Stratège de croissance avec des racines profondes dans la communauté de la diaspora haïtienne.",
-      tm6_name:'Réginald Belizaire', tm6_role:'Conseil Juridique', tm6_bio:'Avocat fintech spécialisé en licences de transfert, LBC et réglementation blockchain.',
-      advisors_title:'Conseillers', advisors_sub:'Des vétérans de l\'industrie guidant notre croissance.',
-      adv1_name:'Robert Chamblain', adv1_role:'Ex-VP, Citibank Caraïbes',
-      adv2_name:'Dr. Lisa Chen', adv2_role:'Économiste Blockchain, MIT',
-      adv3_name:'Marcus Williams', adv3_role:'Fondateur, startup fintech africaine',
-      adv4_name:'Carole Étienne', adv4_role:'Experte Politique Économique Haïti',
-      press_label:'Présenté dans',
-      join_title:'Prêt à <em>rejoindre la mission ?</em>',
-      join_sub:"Que vous souhaitiez envoyer de l'argent, devenir marchand ou nous rejoindre en tant que partenaire — nous construisons cela ensemble avec la communauté.",
-      join_btn1:"Rejoindre la Liste", join_btn2:'Nous Contacter',
-      ft_copy:'© 2026 Tchotcho Pay LLC. Tous droits réservés.',
-    },
-    es: {
-      page_title: 'Sobre Nosotros — Tchotcho Pay',
-      back_label: 'Volver al Inicio',
-      badge: 'Nuestra Historia',
-      hero_title: 'Construido para Haití.<br/><em>Impulsado por la diáspora.</em>',
-      hero_sub: "Somos un equipo de haitianoamericanos que se cansaron de ver a las familias perder entre el 8 y el 12% de cada dólar enviado a casa. Así que construimos algo mejor.",
-      hero_mission: "La libertad financiera no debería tener fronteras — especialmente no para Haití.",
-      stat1_num:'$3.7B', stat1_label:'Remesas enviadas a Haití por año',
-      stat2_num:'8–12%', stat2_label:'Perdido en tarifas con servicios tradicionales',
-      stat3_num:'<1%', stat3_label:'Nuestra comisión — hasta 10× más barato',
-      stat4_num:'~2 min', stat4_label:'Tiempo de liquidación promedio en Base',
-      ssl1:"Personas en Haití", ssl2:"Diáspora haitiana", ssl3:"del PIB de Haití son remesas", ssl4:"población no bancarizada",
-      story_badge:"Nuestra Historia", story_title:"Por qué <em>construimos esto</em>",
-      story_p1:"<strong>Cada mes, millones de haitianos en el extranjero envían dinero a casa.</strong> Hacen cola en Western Union. Pagan $7 por una transferencia de $100. Ven cómo los tipos de cambio desaparecen en el margen de otros.",
-      story_p2:"Crecimos viendo a nuestras familias hacer esto. Lo hemos hecho nosotros mismos. La diáspora envía más de <strong>$3.7 mil millones a Haití cada año</strong> — y entre el 8% y el 12% de cada dólar desaparece antes de llegar a un familiar.",
-      story_p3:"Tchotcho Pay nació de una creencia simple: <strong>las personas que más necesitan dinero deberían perder lo menos posible en tránsito.</strong> Con USD en Base, podemos mover dólares en minutos por fracciones de centavo.",
-      story_p4:"No somos solo una app de remesas. Estamos construyendo <strong>la infraestructura financiera de Haití</strong> — una billetera, un mercado, una cuenta de ahorros y una red de pagos, todo en uno.",
-      values_badge:'Nuestros Valores', values_title:'Lo que nos <em>impulsa</em>',
-      v1_title:"La Comunidad Primero", v1_desc:"Cada decisión que tomamos comienza con una pregunta: ¿ayuda esto a las familias haitianas? Existimos para servir a la comunidad, no para extraer de ella.",
-      v2_title:"Transparencia Radical", v2_desc:"Sin tarifas ocultas. Sin spreads sorpresa. Ves exactamente lo que pagas y lo que llega antes de enviar. Siempre.",
-      v3_title:"La Velocidad Importa", v3_desc:"Cuando alguien envía dinero en una emergencia, 3 días hábiles no es aceptable. Movemos dinero en minutos porque la urgencia es real.",
-      v4_title:"Seguridad y Confianza", v4_desc:"Nos mantenemos en los más altos estándares de cumplimiento. Cada usuario está verificado KYC. Cada transacción es monitoreada. Tu dinero está seguro.",
-      v5_title:"Accesible para Todos", v5_desc:"Ya seas un desarrollador experto o estés usando un smartphone por primera vez, nuestro producto está diseñado para ser simple y usable por todos.",
-      v6_title:"Visión a Largo Plazo", v6_desc:"No estamos construyendo para una salida. Estamos construyendo los rieles financieros que Haití merece — una plataforma que crece con el país durante los próximos 50 años.",
-      timeline_badge:'Hoja de Ruta', timeline_title:'Cómo llegamos aquí & <em>hacia dónde vamos</em>',
-      tl1_date:'T1 2025', tl1_title:'Fundación de la Empresa', tl1_desc:'Tchotcho Pay LLC constituida. Equipo central formado. Investigación inicial sobre corredores de remesas.',
-      tl2_date:'T2 2025', tl2_title:'Arquitectura del Producto', tl2_desc:'USD en Base seleccionado como capa de liquidación. Marco de cumplimiento establecido.',
-      tl3_date:'T3 2025', tl3_title:'Desarrollo Beta', tl3_desc:'Prototipo de app construido. 50 usuarios beta. Primera transferencia real probada.',
-      tl4_date:'T4 2025 — T1 2026', tl4_title:'Lanzamiento Lista y Comunidad', tl4_desc:'Lista de espera abierta. 2,000+ registros. Piloto de comerciantes en Puerto Príncipe. Top up móvil lanzado.',
-      tl5_date:'T3 2026 — Lanzamiento Objetivo', tl5_title:'Lanzamiento Público Completo', tl5_desc:'App disponible en iOS y Android. Mercado completo en vivo. Red de agentes en Haití.',
-      tl6_date:'2027', tl6_title:'Expansión al Caribe y África', tl6_desc:'Replicar el modelo en Jamaica, República Dominicana y África francófona.',
-      team_badge:'El Equipo', team_title:'Las personas que lo <em>construyen</em>', team_sub:"Somos haitianos, somos diáspora, y hemos vivido este problema nosotros mismos.",
-      tm1_name:'Fedner François', tm1_role:'Fundador y CEO', tm1_bio:'Empresario haitianoamericano con visión de transformar cómo la diáspora envía dinero a casa.',
-      tm2_name:'Jean-Pierre Dumas', tm2_role:'CTO y Co-Fundador', tm2_bio:'Ingeniero y arquitecto de sistemas de pago. Experto en transferencias de dinero, billeteras digitales y fintech.',
-      tm3_name:'Marie-Claire Pierre', tm3_role:'COO y Co-Fundadora', tm3_bio:'Especialista en operaciones y cumplimiento. 10 años en servicios financieros.',
-      tm4_name:'David Estimé', tm4_role:'Jefe de Diseño', tm4_bio:'Diseñador de producto enfocado en accesibilidad para usuarios de smartphone en Haití.',
-      tm5_name:'Nadège Joseph', tm5_role:'Jefa de Crecimiento', tm5_bio:'Estratega de crecimiento con raíces profundas en la comunidad de la diáspora haitiana.',
-      tm6_name:'Réginald Belizaire', tm6_role:'Asesor Jurídico', tm6_bio:'Abogado fintech especializado en licencias de transmisión de dinero, AML y regulación blockchain.',
-      advisors_title:'Asesores', advisors_sub:'Veteranos de la industria guiando nuestro crecimiento.',
-      adv1_name:'Robert Chamblain', adv1_role:'Ex-VP, Citibank Caribe',
-      adv2_name:'Dra. Lisa Chen', adv2_role:'Economista Blockchain, MIT',
-      adv3_name:'Marcus Williams', adv3_role:'Fundador, startup fintech africana',
-      adv4_name:'Carole Étienne', adv4_role:'Experta Política Económica Haití',
-      press_label:'Destacado en',
-      join_title:'¿Listo para <em>unirte a la misión?</em>',
-      join_sub:"Ya sea que quieras enviar dinero a casa, convertirte en comerciante o asociarte con nosotros — estamos construyendo esto juntos con la comunidad.",
-      join_btn1:'Unirse a la Lista', join_btn2:'Contáctanos',
-      ft_copy:'© 2026 Tchotcho Pay LLC. Todos los derechos reservados.',
-    },
-  };
-
-  let activeLang = localStorage.getItem('tchotcho_lang') || 'en';
-
-  function applyLang(lang) {
-    activeLang = lang;
-    localStorage.setItem('tchotcho_lang', lang);
-    const t = LANG[lang] || LANG.en;
-    const set = (id, val, html) => { const el = document.getElementById(id); if(el) { if(html) el.innerHTML=val; else el.textContent=val; } };
-    document.title = t.page_title;
-    set('back-label', t.back_label);
-    set('badge-text', t.badge);
-    set('hero-title', t.hero_title, true);
-    set('hero-sub', t.hero_sub);
-    set('hero-mission', t.hero_mission);
-    set('stat1-num',t.stat1_num); set('stat1-label',t.stat1_label);
-    set('stat2-num',t.stat2_num); set('stat2-label',t.stat2_label);
-    set('stat3-num',t.stat3_num); set('stat3-label',t.stat3_label);
-    set('stat4-num',t.stat4_num); set('stat4-label',t.stat4_label);
-    set('ssl1',t.ssl1); set('ssl2',t.ssl2); set('ssl3',t.ssl3); set('ssl4',t.ssl4);
-    set('story-badge',t.story_badge); set('story-title',t.story_title,true);
-    set('story-p1',t.story_p1,true); set('story-p2',t.story_p2,true);
-    set('story-p3',t.story_p3,true); set('story-p4',t.story_p4,true);
-    set('values-badge',t.values_badge); set('values-title',t.values_title,true);
-    set('v1-title',t.v1_title); set('v1-desc',t.v1_desc);
-    set('v2-title',t.v2_title); set('v2-desc',t.v2_desc);
-    set('v3-title',t.v3_title); set('v3-desc',t.v3_desc);
-    set('v4-title',t.v4_title); set('v4-desc',t.v4_desc);
-    set('v5-title',t.v5_title); set('v5-desc',t.v5_desc);
-    set('v6-title',t.v6_title); set('v6-desc',t.v6_desc);
-    set('timeline-badge',t.timeline_badge); set('timeline-title',t.timeline_title,true);
-    set('tl1-date',t.tl1_date); set('tl1-title',t.tl1_title); set('tl1-desc',t.tl1_desc);
-    set('tl2-date',t.tl2_date); set('tl2-title',t.tl2_title); set('tl2-desc',t.tl2_desc);
-    set('tl3-date',t.tl3_date); set('tl3-title',t.tl3_title); set('tl3-desc',t.tl3_desc);
-    set('tl4-date',t.tl4_date); set('tl4-title',t.tl4_title); set('tl4-desc',t.tl4_desc);
-    set('tl5-date',t.tl5_date); set('tl5-title',t.tl5_title); set('tl5-desc',t.tl5_desc);
-    set('tl6-date',t.tl6_date); set('tl6-title',t.tl6_title); set('tl6-desc',t.tl6_desc);
-    set('team-badge',t.team_badge); set('team-title',t.team_title,true); set('team-sub',t.team_sub);
-    set('tm1-name',t.tm1_name); set('tm1-role',t.tm1_role); set('tm1-bio',t.tm1_bio);
-    set('tm2-name',t.tm2_name); set('tm2-role',t.tm2_role); set('tm2-bio',t.tm2_bio);
-    set('tm3-name',t.tm3_name); set('tm3-role',t.tm3_role); set('tm3-bio',t.tm3_bio);
-    set('tm4-name',t.tm4_name); set('tm4-role',t.tm4_role); set('tm4-bio',t.tm4_bio);
-    set('tm5-name',t.tm5_name); set('tm5-role',t.tm5_role); set('tm5-bio',t.tm5_bio);
-    set('tm6-name',t.tm6_name); set('tm6-role',t.tm6_role); set('tm6-bio',t.tm6_bio);
-    set('advisors-title',t.advisors_title); set('advisors-sub',t.advisors_sub);
-    set('adv1-name',t.adv1_name); set('adv1-role',t.adv1_role);
-    set('adv2-name',t.adv2_name); set('adv2-role',t.adv2_role);
-    set('adv3-name',t.adv3_name); set('adv3-role',t.adv3_role);
-    set('adv4-name',t.adv4_name); set('adv4-role',t.adv4_role);
-    set('press-label',t.press_label);
-    set('join-title',t.join_title,true); set('join-sub',t.join_sub);
-    set('join-btn1',t.join_btn1); set('join-btn2',t.join_btn2);
-    set('ft-copy',t.ft_copy);
-    // Update lang switcher buttons
-    document.querySelectorAll('.tc-lang-btn').forEach(btn => {
-      const active = btn.dataset.lang === lang;
-      btn.style.background = active ? 'linear-gradient(135deg,#1055CC,#00AEEF)' : 'none';
-      btn.style.color = active ? '#fff' : '#8FA8CC';
-    });
-    document.documentElement.lang = lang;
-  }
-
-  // Inject lang switcher into nav
-  window.addEventListener('DOMContentLoaded', () => {
-    const nav = document.querySelector('nav');
-    const sw = document.createElement('div');
-    sw.style.cssText = 'display:flex;gap:3px;align-items:center;background:#0A1F6E;border:1.5px solid rgba(0,174,239,0.5);border-radius:50px;padding:3px;margin-left:8px;flex-shrink:0;';
-    ['EN','HT','FR','ES'].forEach(code => {
-      const btn = document.createElement('button');
-      btn.className = 'tc-lang-btn';
-      btn.dataset.lang = code.toLowerCase();
-      btn.textContent = code;
-      btn.onclick = () => applyLang(code.toLowerCase());
-      btn.style.cssText = 'padding:5px 10px;border-radius:50px;border:none;background:none;color:#8FA8CC;font-size:.76rem;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;';
-      sw.appendChild(btn);
-    });
-    const backLink = nav.querySelector('.nav-back');
-    nav.insertBefore(sw, backLink);
-    applyLang(activeLang);
-  });
+function applyLang(l){
+  AL=l;localStorage.setItem('tchotcho_lang',l);
+  const t=T[l]||T.en;
+  const s=(id,v,html)=>{const el=document.getElementById(id);if(el){if(html)el.innerHTML=v;else el.textContent=v;}};
+  document.documentElement.lang=l;
+  document.getElementById('lang-cur').textContent=l.toUpperCase();
+  document.querySelectorAll('.lang-opt').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});
+  document.getElementById('langDrop').classList.remove('open');
+  s('hero-badge',t.badge);s('hero-title',t.title,true);s('hero-lead',t.lead);s('hero-quote',t.quote);
+  s('s1n',t.s1n);s('s1l',t.s1l);s('s2n',t.s2n);s('s2l',t.s2l);s('s3n',t.s3n);s('s3l',t.s3l);s('s4n',t.s4n);s('s4l',t.s4l);
+  s('ssl1',t.ssl1);s('ssl2',t.ssl2);s('ssl3',t.ssl3);s('ssl4',t.ssl4);
+  s('story-badge',t.sb);s('story-title',t.st,true);s('sp1',t.sp1,true);s('sp2',t.sp2,true);s('sp3',t.sp3,true);s('sp4',t.sp4,true);
+  s('val-badge',t.vb);s('val-title',t.vt,true);
+  s('v1t',t.v1t);s('v1d',t.v1d);s('v2t',t.v2t);s('v2d',t.v2d);s('v3t',t.v3t);s('v3d',t.v3d);
+  s('v4t',t.v4t);s('v4d',t.v4d);s('v5t',t.v5t);s('v5d',t.v5d);s('v6t',t.v6t);s('v6d',t.v6d);
+  s('tl-badge',t.tlb);s('tl-title',t.tlt,true);
+  s('t1d',t.t1d);s('t1t',t.t1t);s('t1ds',t.t1ds);s('t2d',t.t2d);s('t2t',t.t2t);s('t2ds',t.t2ds);
+  s('t3d',t.t3d);s('t3t',t.t3t);s('t3ds',t.t3ds);s('t4d',t.t4d);s('t4t',t.t4t);s('t4ds',t.t4ds);
+  s('t5d',t.t5d);s('t5t',t.t5t);s('t5ds',t.t5ds);s('t6d',t.t6d);s('t6t',t.t6t);s('t6ds',t.t6ds);
+  s('team-badge',t.teamb);s('team-title',t.teamt,true);s('team-sub',t.teams);
+  s('tm1n',t.tm1n);s('tm1r',t.tm1r);s('tm1b',t.tm1b);s('tm2n',t.tm2n);s('tm2r',t.tm2r);s('tm2b',t.tm2b);
+  s('tm3n',t.tm3n);s('tm3r',t.tm3r);s('tm3b',t.tm3b);s('tm4n',t.tm4n);s('tm4r',t.tm4r);s('tm4b',t.tm4b);
+  s('tm5n',t.tm5n);s('tm5r',t.tm5r);s('tm5b',t.tm5b);s('tm6n',t.tm6n);s('tm6r',t.tm6r);s('tm6b',t.tm6b);
+  s('adv-title',t.at);s('adv-sub',t.as);
+  s('a1n',t.a1n);s('a1r',t.a1r);s('a2n',t.a2n);s('a2r',t.a2r);s('a3n',t.a3n);s('a3r',t.a3r);s('a4n',t.a4n);s('a4r',t.a4r);
+  s('join-title',t.jt,true);s('join-sub',t.js);s('join-b1',t.jb1);s('join-b2',t.jb2);
+  s('hdr-login',t.login);s('hdr-signup',t.signup);s('ft-copy',t.copy);
+}
+applyLang(AL);
 </script>
 <script src="chat-widget.js" defer></script>
 <script src="cookie-consent.js" defer></script>
