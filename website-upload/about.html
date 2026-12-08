@@ -128,7 +128,8 @@ section{padding:80px 0}
 .value-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .2s,box-shadow .2s;position:relative}
 .value-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(1,18,64,.08)}
 .value-card::before{content:'';position:absolute;left:20%;right:20%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:0 0 2px 2px}
-.value-icon{font-size:1.8rem;margin-bottom:12px}
+.value-icon{width:44px;height:44px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.value-icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .value-ttl{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:7px}
 .value-desc{color:var(--muted);font-size:14px;line-height:1.6}
 @media(max-width:640px){.values-grid{grid-template-columns:1fr}}
@@ -360,32 +361,32 @@ footer{background:var(--navy);color:rgba(232,238,248,.6);font-size:13px;padding:
     </div>
     <div class="values-grid">
       <div class="value-card reveal">
-        <div class="value-icon">🤝</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div class="value-ttl" id="v1t">Community First</div>
         <div class="value-desc" id="v1d">Every decision we make starts with one question: does this help Haitian families? We exist to serve the community, not extract from it.</div>
       </div>
       <div class="value-card reveal">
-        <div class="value-icon">🔍</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="value-ttl" id="v2t">Radical Transparency</div>
         <div class="value-desc" id="v2d">No hidden fees. No surprise spreads. You see exactly what you pay and exactly what arrives before you send. Always.</div>
       </div>
       <div class="value-card reveal">
-        <div class="value-icon">⚡</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
         <div class="value-ttl" id="v3t">Speed Matters</div>
         <div class="value-desc" id="v3d">When someone sends money in an emergency, 3 business days is not acceptable. We move money in minutes because urgency is real.</div>
       </div>
       <div class="value-card reveal">
-        <div class="value-icon">🔒</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <div class="value-ttl" id="v4t">Security & Trust</div>
         <div class="value-desc" id="v4d">We hold ourselves to the highest compliance standards. Every user is KYC verified. Every transaction is monitored. Your money is safe.</div>
       </div>
       <div class="value-card reveal">
-        <div class="value-icon">📱</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         <div class="value-ttl" id="v5t">Accessible to All</div>
         <div class="value-desc" id="v5d">Whether you're a tech savvy developer or picking up a smartphone for the first time, our product is designed to be simple and usable by everyone.</div>
       </div>
       <div class="value-card reveal">
-        <div class="value-icon">🌱</div>
+        <div class="value-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
         <div class="value-ttl" id="v6t">Long Term Vision</div>
         <div class="value-desc" id="v6d">We're not building for an exit. We're building the financial rails Haiti deserves — a platform that grows with the country for the next 50 years.</div>
       </div>
