@@ -129,6 +129,8 @@ nav a.active{color:var(--navy);font-weight:700}
 .wallet-opt.selected .w-dot{background:var(--gold)}
 .wallet-opt .badge{font-size:11px;font-weight:600;opacity:.6}
 .wallet-opt.selected .badge{opacity:.8;color:#9aabc8}
+.wallet-opt.soon{opacity:.5;cursor:not-allowed;pointer-events:none}
+.wallet-opt.soon .badge{color:var(--gold);opacity:1;font-weight:700}
 
 /* Phone field */
 .f-label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:7px}
@@ -423,17 +425,17 @@ footer a:hover{color:#fff}
 
       <div class="wallet-label">Select destination wallet</div>
       <div class="wallet-opts">
-        <button class="wallet-opt selected" onclick="selectWallet(this,'MonCash')">
+        <button class="wallet-opt soon" disabled>
           <div class="w-name"><div class="w-dot"></div>MonCash</div>
-          <span class="badge">Most popular</span>
+          <span class="badge">Coming Soon</span>
         </button>
-        <button class="wallet-opt" onclick="selectWallet(this,'NatCash')">
+        <button class="wallet-opt soon" disabled>
           <div class="w-name"><div class="w-dot"></div>NatCash</div>
-          <span class="badge">Widely used</span>
+          <span class="badge">Coming Soon</span>
         </button>
-        <button class="wallet-opt" onclick="selectWallet(this,'TchotchoPay Wallet')">
+        <button class="wallet-opt selected" onclick="selectWallet(this,'TchotchoPay Wallet')">
           <div class="w-name"><div class="w-dot"></div>TchotchoPay Wallet</div>
-          <span class="badge">Free &amp; instant</span>
+          <span class="badge">Available Now</span>
         </button>
       </div>
 
@@ -458,7 +460,7 @@ footer a:hover{color:#fff}
       <div class="summary">
         <div class="sum-row">
           <span>Destination wallet</span>
-          <b id="s-wallet">MonCash</b>
+          <b id="s-wallet">TchotchoPay Wallet</b>
         </div>
         <div class="sum-row">
           <span>Transfer amount</span>
