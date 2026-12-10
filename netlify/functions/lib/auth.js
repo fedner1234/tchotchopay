@@ -25,9 +25,10 @@ function verifySessionToken(token) {
     const payload = token.slice(0, dot);
     const sig     = token.slice(dot + 1);
 
-    let secret = process.env.SESSION_SECRET || process.env.SUPABASE_SERVICE_KEY;
+    // Fail closed: SESSION_SECRET only. Never fall back to SUPABASE_SERVICE_KEY.
+    const secret = process.env.SESSION_SECRET;
     if (!secret) {
-      console.error('[auth] Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set — all session tokens will fail');
+      console.error('[auth] SESSION_SECRET is not set — rejecting all session tokens');
       return null;
     }
 
@@ -58,16 +59,11 @@ function verifySessionToken(token) {
 
 /**
  * Generate a new HMAC-SHA256 session token.
- * Uses SESSION_SECRET if set; falls back to SUPABASE_SERVICE_KEY with a loud warning.
- * Set SESSION_SECRET in Netlify env vars to suppress the warning and use a dedicated secret.
+ * Requires SESSION_SECRET. Throws if it is not set (no fallback to SUPABASE_SERVICE_KEY).
  */
 function generateSessionToken(userId) {
-  let secret = process.env.SESSION_SECRET;
-  if (!secret) {
-    secret = process.env.SUPABASE_SERVICE_KEY;
-    if (!secret) throw new Error('Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set');
-    console.warn('[auth] WARNING: SESSION_SECRET not set — falling back to SUPABASE_SERVICE_KEY. Set SESSION_SECRET in Netlify env vars ASAP.');
-  }
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
 
   const payload = Buffer.from(JSON.stringify({
     userId,
