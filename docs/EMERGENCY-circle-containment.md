@@ -41,3 +41,7 @@ Also open **Functions → circle-wallet** and note the deploy/created time. Tell
 
 ## What I recommend you do first (my judgement, not an action)
 1. Step 1 today. 2. Step 3A today (low cost). 3. If the stale version is live or anything looks off: Step 3B immediately. 4. Then approve the patch deployment (Step 4) so the app regains balance display with the new key.
+
+---
+## Update: stale copy neutralised in the repo (not deployed)
+`website-upload/netlify/functions/circle-wallet.js` is now a fail-closed stub (always 503; no Circle code, secrets or network), verified by `tests/circle/stale-copy.test.js`. This changes the repository only. **Production is unchanged until you deploy.** Deploy only with `deploy.command` (functions = `netlify/functions`) after review, then re-run the Step 1 check to confirm the published deploy is the new one. If the stub were ever the function that gets deployed, the app's balance display would fail (503) but no funds could move.
