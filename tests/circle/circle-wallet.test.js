@@ -1,14 +1,16 @@
 /**
  * Security tests for netlify/functions/circle-wallet.js
  *
+ * SELF-CONTAINED: needs only Node and the files in this PR (no PGlite, no migrations, no tests/ledger).
  * The REAL handler runs against:
- *   - the REAL ledger SQL (PGlite) behind a Supabase REST emulator (users table, ledger tables)
+ *   - a tiny in-memory Supabase REST fake (users table; records EVERY request; any non-GET is a failure)
  *   - a MOCK Circle API that records EVERY outgoing request (no network, no credentials, no funds)
+ * Ledger-integrity assertions are expressed as "zero database writes/RPC calls and balances unchanged"
+ * (the handler has no ledger access at all). The real-ledger-SQL variant lives on the ledger feature branch.
  * Test secrets below are fake strings. Nothing here can reach Circle, Supabase, Stripe or any real service.
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const h = require('../ledger/harness');
-const { install, SUPABASE_URL } = require('../ledger/emulator');
+const SUPABASE_URL = 'https://fake-project.supabase.test';
 
 const FN = path.join(__dirname, '../../netlify/functions');
 const SRC = fs.readFileSync(path.join(FN, 'circle-wallet.js'), 'utf8');
@@ -41,12 +43,21 @@ const token = (userId, secret = SECRETS.SESSION_SECRET, exp) => {
 // ── environment: DB + emulator + recording Circle mock + captured logs ──────────
 let ipCounter = 0;
 async function env() {
-  const db = await h.newDb('strict');
-  const emu = install(db);
+  const realFetch = global.fetch;
+  // in-memory "database": users rows + balances. The handler under test must never change either.
+  const db = { users: new Map(), balances: new Map(), writes: [] };
+  const mkUser = () => { const id = uuid(); db.users.set(id, { circle_wallet_id: null }); db.balances.set(id, 0); return id; };
+  const emuFetch = async (url, opts = {}) => {
+    const u = new URL(String(url)), method = (opts.method || 'GET').toUpperCase();
+    const reply = (status, body) => ({ ok: status < 300, status, json: async () => body, text: async () => JSON.stringify(body) });
+    if (method !== 'GET' || u.pathname !== '/rest/v1/users') { db.writes.push(method + ' ' + u.pathname); return reply(403, { message: 'blocked by test fake' }); }
+    const id = (u.searchParams.get('id') || '').replace(/^eq\./, '');
+    const row = db.users.get(id);
+    return reply(200, row ? [{ circle_wallet_id: row.circle_wallet_id }] : []);
+  };
   Object.assign(process.env, SECRETS, { SUPABASE_URL, CIRCLE_TREASURY_WALLET_ID: TREASURY });
   const circleCalls = [], supaCalls = [], logs = [];
   const flags = { failUsers: false };
-  const emuFetch = global.fetch;
   global.fetch = async (url, opts = {}) => {
     const u = String(url), method = (opts.method || 'GET').toUpperCase();
     if (u.startsWith('https://api.circle.com')) {
@@ -78,11 +89,11 @@ async function env() {
   const loud = () => { console.warn = orig.warn; console.error = orig.error; };
   for (const k of Object.keys(require.cache)) if (k.startsWith(FN)) delete require.cache[k];
   const handler = require(path.join(FN, 'circle-wallet.js')).handler;
-  const u1 = await h.mkUser(db), u2 = await h.mkUser(db), u3 = await h.mkUser(db), uT = await h.mkUser(db);
-  await db.query('UPDATE public.users SET circle_wallet_id=$2 WHERE id=$1', [u1, W1]);
-  await db.query('UPDATE public.users SET circle_wallet_id=$2 WHERE id=$1', [u2, W2]);
-  await db.query('UPDATE public.users SET circle_wallet_id=$2 WHERE id=$1', [uT, TREASURY]);   // misconfigured row pointing at treasury
-  await h.fund(db, u1, 50);
+  const u1 = mkUser(), u2 = mkUser(), u3 = mkUser(), uT = mkUser();   // u3 has no wallet
+  db.users.get(u1).circle_wallet_id = W1;
+  db.users.get(u2).circle_wallet_id = W2;
+  db.users.get(uT).circle_wallet_id = TREASURY;   // misconfigured row pointing at treasury
+  db.balances.set(u1, 50);
   const call = async (body, { tok, ip, method = 'POST', rawBody, headers = {} } = {}) => {
     quiet();
     try {
@@ -92,13 +103,9 @@ async function env() {
     } finally { loud(); }
   };
   const reset = () => { circleCalls.length = 0; supaCalls.length = 0; };
-  return { db, emu, call, circleCalls, supaCalls, logs, flags, reset, u1, u2, u3, uT, end: () => emu.restore() };
+  return { db, call, circleCalls, supaCalls, logs, flags, reset, u1, u2, u3, uT, end: () => { global.fetch = realFetch; } };
 }
-const stateOf = async (db, u) => ({
-  bal: await h.balance(db, u),
-  tx: await h.count(db, 'SELECT count(*) n FROM public.transactions'),
-  ev: await h.count(db, 'SELECT count(*) n FROM public.transaction_events'),
-});
+const stateOf = async (db, u) => ({ bal: db.balances.get(u), writes: db.writes.length, rows: db.users.size });
 
 (async () => {
   console.log('\n=== circle-wallet security tests (mock Circle; no network, no real credentials) ===');
@@ -107,7 +114,7 @@ const stateOf = async (db, u) => ({
   const allResponses = [];
   const track = async (...a) => { const r = await call(...a); allResponses.push(r.raw || ''); return r; };
   const before = await stateOf(db, E.u1);
-  eq(before.bal, 50, 'fixture funded through the real ledger');
+  eq(before.bal, 50, 'fixture balance');
   const t1 = token(E.u1), t2 = token(E.u2), t3 = token(E.u3), tT = token(E.uT);
 
   await test('unauthenticated: every action is refused and NOTHING reaches Circle or the database', async () => {
@@ -200,12 +207,10 @@ const stateOf = async (db, u) => ({
     eq(circleCalls.length, 0, 'Circle calls'); eq(supaCalls.length, 0, 'database calls');
   });
 
-  await test('fund-transfer attempts change NO balance and write NO ledger rows (ledger untouched, reconciliation clean)', async () => {
+  await test('fund-transfer attempts change NO balance and make NO database write or RPC (ledger untouched)', async () => {
     const after = await stateOf(db, E.u1);
-    eq(after.bal, before.bal, 'u1 balance'); eq(after.tx, before.tx, 'transaction rows'); eq(after.ev, before.ev, 'event rows');
-    eq(await h.balance(db, E.u2), 0, 'u2 balance');
-    const rec = (await h.reconcile(db)).filter(r => !['onchain_unrecorded', 'stuck_processing'].includes(r.kind));
-    eq(rec.length, 0, 'reconcile discrepancies');
+    eq(after.bal, before.bal, 'u1 balance'); eq(after.writes, 0, 'database writes/RPC calls (non-GET or non-users)'); eq(after.rows, before.rows, 'user rows');
+    eq(db.balances.get(E.u2), 0, 'u2 balance'); eq(db.balances.get(E.u3), 0, 'u3 balance');
   });
 
   await test('administrator (valid ADMIN_SECRET): listWallets works, treasury excluded, minimal fields (no addresses), GET only', async () => {
