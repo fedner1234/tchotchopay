@@ -84,14 +84,10 @@ function verifyPassword(password, storedHash) {
 }
 
 // Generate a session token.
-// Uses SESSION_SECRET if set; falls back to SUPABASE_SERVICE_KEY until SESSION_SECRET is configured.
+// Requires SESSION_SECRET. Throws if unset (no fallback to SUPABASE_SERVICE_KEY).
 function generateSessionToken(userId) {
-  let secret = process.env.SESSION_SECRET;
-  if (!secret) {
-    secret = process.env.SUPABASE_SERVICE_KEY;
-    if (!secret) throw new Error('Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set');
-    console.warn('[login] WARNING: SESSION_SECRET not set — using SUPABASE_SERVICE_KEY fallback. Set SESSION_SECRET in Netlify ASAP.');
-  }
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
   const payload = Buffer.from(JSON.stringify({
     userId,
     iat: Date.now(),
