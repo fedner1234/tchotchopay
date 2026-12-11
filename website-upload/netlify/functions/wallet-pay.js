@@ -84,9 +84,17 @@ function supabasePatch(path, payload) {
   });
 }
 
+// ── DISABLED until launch ──────────────────────────────────────────────────
+// The platform is not open yet. No balance deductions are allowed.
+// TO RE-ENABLE: set WALLET_PAY_DISABLED to false (after launch approval).
+const WALLET_PAY_DISABLED = true;
+
 // ── Handler ────────────────────────────────────────────────────────────────
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return respond(200, {});
+  if (WALLET_PAY_DISABLED) {
+    return respond(503, { error: 'Wallet payments are not available yet. Your balance was not changed.' });
+  }
   if (event.httpMethod !== 'POST')    return respond(405, { error: 'Method not allowed' });
 
   let body;
