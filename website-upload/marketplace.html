@@ -135,14 +135,25 @@ footer a:hover{color:#fff}
 .soon-note{font-size:14px}
 .topbar{font-size:13px}
 @media(max-width:600px){h1{font-size:34px}h2{font-size:27px}.hero-desc{font-size:16px}.wrap{width:calc(100% - 36px)}.cta-band .btn{width:100%}}
+
+/* language switcher */
+.tb-langs button{background:none;border:0;color:#c9d4ea;font:inherit;cursor:pointer;padding:0 2px}
+.tb-langs button.on,.tb-langs button:hover{color:#F2C230;font-weight:700}
+.lang-wrap{position:relative;margin-left:auto}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer}
+.lang-drop{display:none;position:absolute;right:0;top:46px;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 30px rgba(1,18,64,.16);padding:6px;z-index:60}
+.lang-drop.open{display:block}
+.lang-opt{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:6px;font-size:14px;color:var(--navy);cursor:pointer}
+.lang-opt:hover{background:var(--cream)}
+.lang-opt.on{background:var(--cream);font-weight:700}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <div>EN · HT · FR · ES</div>
-    <div>hello@tchotchopay.com &nbsp;·&nbsp; 24/7 support</div>
+    <div class="tb-langs" id="tbLangs"><button data-lang="en">EN</button> · <button data-lang="ht">HT</button> · <button data-lang="fr">FR</button> · <button data-lang="es">ES</button></div>
+    <div>hello@tchotchopay.com &nbsp;·&nbsp; <span data-i18n="tb_support">24/7 support</span></div>
   </div>
 </div>
 
@@ -150,21 +161,34 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <a class="logo" href="index.html">
       <img src="assets/logo.png" alt="TchotchoPay">
-      <div>TchotchoPay<small>Money for the Caribbean</small></div>
+      <div>TchotchoPay<small data-i18n="tag">Money for the Caribbean</small></div>
     </a>
     <nav>
-      <a href="send.html">Send</a>
-      <a href="topup.html">Top Up</a>
-      <a href="billpay.html">Bill Pay</a>
-      <a href="marketplace.html" class="active">Marketplace</a>
-      <a href="card.html">Card</a>
-      <a href="compare.html">Compare</a>
-      <a href="app.html">App</a>
-      <a href="recipient.html">Haiti</a>
+      <a href="send.html" data-i18n="n_send">Send</a>
+      <a href="topup.html" data-i18n="n_topup">Top Up</a>
+      <a href="billpay.html" data-i18n="n_bill">Bill Pay</a>
+      <a href="marketplace.html" class="active" data-i18n="n_market">Marketplace</a>
+      <a href="card.html" data-i18n="n_card">Card</a>
+      <a href="compare.html" data-i18n="n_compare">Compare</a>
+      <a href="app.html" data-i18n="n_app">App</a>
+      <a href="recipient.html" data-i18n="n_haiti">Haiti</a>
     </nav>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn" aria-label="Language" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+        <span id="langLabel">EN</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="lang-drop" id="langDrop">
+        <button class="lang-opt" data-lang="en">🇺🇸 English</button>
+        <button class="lang-opt" data-lang="ht">🇭🇹 Kreyòl</button>
+        <button class="lang-opt" data-lang="fr">🇫🇷 Français</button>
+        <button class="lang-opt" data-lang="es">🇪🇸 Español</button>
+      </div>
+    </div>
     <div class="actions">
-      <a class="btn btn-ghost" href="login.html">Log In</a>
-      <a class="btn btn-blue" href="signup.html">Get started</a>
+      <a class="btn btn-ghost" href="login.html" data-i18n="login">Log In</a>
+      <a class="btn btn-blue" href="signup.html" data-i18n="started">Get started</a>
     </div>
     <button class="mob-btn" id="mobBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -175,89 +199,89 @@ footer a:hover{color:#fff}
     <div class="mob-nav-head">
       <a class="logo" href="index.html">
         <img src="assets/logo.png" alt="" style="width:34px;height:34px">
-        <div>TchotchoPay<small>Money for the Caribbean</small></div>
+        <div>TchotchoPay<small data-i18n="tag">Money for the Caribbean</small></div>
       </a>
       <button class="mob-close" id="mobClose" aria-label="Close menu">
         <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <nav class="mob-nav-links">
-      <a href="send.html">Send Money</a>
-      <a href="topup.html">Top Up</a>
-      <a href="billpay.html">Bill Pay</a>
-      <a href="marketplace.html">Marketplace</a>
-      <a href="app.html">App</a>
-      <a href="card.html">Virtual Card</a>
-      <a href="compare.html">Compare</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
-      <a href="recipient.html">Receive in Haiti</a>
+      <a href="send.html" data-i18n="m_send">Send Money</a>
+      <a href="topup.html" data-i18n="n_topup">Top Up</a>
+      <a href="billpay.html" data-i18n="n_bill">Bill Pay</a>
+      <a href="marketplace.html" data-i18n="n_market">Marketplace</a>
+      <a href="app.html" data-i18n="n_app">App</a>
+      <a href="card.html" data-i18n="m_vcard">Virtual Card</a>
+      <a href="compare.html" data-i18n="n_compare">Compare</a>
+      <a href="pricing.html" data-i18n="m_pricing">Pricing</a>
+      <a href="contact.html" data-i18n="m_contact">Contact</a>
+      <a href="recipient.html" data-i18n="m_recv">Receive in Haiti</a>
     </nav>
     <div class="mob-nav-actions">
-      <a class="btn btn-ghost" href="login.html">Log In</a>
-      <a class="btn btn-blue" href="signup.html">Get started</a>
+      <a class="btn btn-ghost" href="login.html" data-i18n="login">Log In</a>
+      <a class="btn btn-blue" href="signup.html" data-i18n="started">Get started</a>
     </div>
   </div>
 </div>
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Haitian Marketplace</div>
-    <h1>Pay for everyday life<br><em>in Haiti</em></h1>
-    <p class="hero-desc">Food, electricity, phone top-ups, school fees, transport and more. Pay from your TchotchoPay wallet, no cash needed.</p>
-    <div class="soon-note"><i></i> Launching soon. Payments are not open yet, so browse what's coming.</div>
+    <div class="eyebrow" data-i18n="eyebrow">Haitian Marketplace</div>
+    <h1 data-i18n="h1">Pay for everyday life<br><em>in Haiti</em></h1>
+    <p class="hero-desc" data-i18n="hero">Food, electricity, phone top-ups, school fees, transport and more. Pay from your TchotchoPay wallet, no cash needed.</p>
+    <div class="soon-note"><i></i> <span data-i18n="soon">Launching soon. Payments are not open yet, so browse what's coming.</span></div>
   </div>
 </section>
 
 <section class="section section-dark" style="padding-top:24px">
   <div class="wrap">
     <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="Search services (food, electricity, school...)" aria-label="Search services">
+      <input class="search" id="search" type="search" data-i18n-ph="search" placeholder="Search services (food, electricity, school...)" aria-label="Search services">
       <div class="chips" id="chips">
-        <button class="chip on" data-cat="All">All</button>
-        <button class="chip" data-cat="Food">Food</button>
-        <button class="chip" data-cat="Utilities">Utilities</button>
-        <button class="chip" data-cat="Phone">Phone</button>
-        <button class="chip" data-cat="School">School</button>
-        <button class="chip" data-cat="Transport">Transport</button>
-        <button class="chip" data-cat="Health">Health</button>
+        <button class="chip on" data-cat="All" data-i18n="c_All">All</button>
+        <button class="chip" data-cat="Food" data-i18n="c_Food">Food</button>
+        <button class="chip" data-cat="Utilities" data-i18n="c_Utilities">Utilities</button>
+        <button class="chip" data-cat="Phone" data-i18n="c_Phone">Phone</button>
+        <button class="chip" data-cat="School" data-i18n="c_School">School</button>
+        <button class="chip" data-cat="Transport" data-i18n="c_Transport">Transport</button>
+        <button class="chip" data-cat="Health" data-i18n="c_Health">Health</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">No services match your search.</div>
+    <div class="empty" id="empty" data-i18n="empty">No services match your search.</div>
   </div>
 </section>
 
 <section class="section section-white">
   <div class="wrap">
-    <div class="sec-label">Coming next</div>
-    <h2>Digital <em>gift cards</em></h2>
-    <p style="color:var(--muted);max-width:620px;font-size:15px">We're working on popular digital cards like Netflix and Free Fire, paid from your wallet. Nothing is on sale yet, and availability and prices will be confirmed before launch. Netflix and Free Fire are trademarks of their owners and are not affiliated with TchotchoPay.</p>
+    <div class="sec-label" data-i18n="g_label">Coming next</div>
+    <h2 data-i18n="g_h2">Digital <em>gift cards</em></h2>
+    <p style="color:var(--muted);max-width:620px;font-size:15px" data-i18n="g_p">We're working on popular digital cards like Netflix and Free Fire, paid from your wallet. Nothing is on sale yet, and availability and prices will be confirmed before launch. Netflix and Free Fire are trademarks of their owners and are not affiliated with TchotchoPay.</p>
     <div class="gift-grid">
-      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Netflix</h3><p>US gift card in USD, for Netflix accounts billed in USD</p><div class="amts"><span class="amt">$20</span><span class="amt">$30</span><span class="amt">$50</span><span class="amt">$60</span><span class="amt">$100</span></div><button class="btn" disabled>Coming soon</button></div>
-      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/></svg></div><h3>Free Fire</h3><p>Diamonds and game top-ups</p><button class="btn" disabled>Coming soon</button></div>
-      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 12H5.2L4 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 017 0V8"/></svg></div><h3>Shopping</h3><p>Online store cards</p><button class="btn" disabled>Coming soon</button></div>
-      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div><h3>Apps &amp; music</h3><p>App store and music credits</p><button class="btn" disabled>Coming soon</button></div>
+      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Netflix</h3><p data-i18n="g0d">US gift card in USD, for Netflix accounts billed in USD</p><div class="amts"><span class="amt">$20</span><span class="amt">$30</span><span class="amt">$50</span><span class="amt">$60</span><span class="amt">$100</span></div><button class="btn" disabled data-i18n="cs">Coming soon</button></div>
+      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/></svg></div><h3>Free Fire</h3><p data-i18n="g1d">Diamonds and game top-ups</p><button class="btn" disabled data-i18n="cs">Coming soon</button></div>
+      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 12H5.2L4 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 017 0V8"/></svg></div><h3 data-i18n="g2n">Shopping</h3><p data-i18n="g2d">Online store cards</p><button class="btn" disabled data-i18n="cs">Coming soon</button></div>
+      <div class="gift"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div><h3 data-i18n="g3n">Apps &amp; music</h3><p data-i18n="g3d">App store and music credits</p><button class="btn" disabled data-i18n="cs">Coming soon</button></div>
     </div>
-    <p class="fine">Gift cards are final sale and may only work in specific countries or regions. Check each card's terms before you buy.</p>
+    <p class="fine" data-i18n="fine">Gift cards are final sale and may only work in specific countries or regions. Check each card's terms before you buy.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="sec-label">How it works</div>
-    <h2>Three simple <em>steps</em></h2>
+    <div class="sec-label" data-i18n="h_label">How it works</div>
+    <h2 data-i18n="h_h2">Three simple <em>steps</em></h2>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Add money</h3><p>Fund your TchotchoPay wallet from the US, Canada or France.</p></div>
-      <div class="step"><b>2</b><h3>Pick a service</h3><p>Choose food, a bill, a top-up or school fees and enter the amount.</p></div>
-      <div class="step"><b>3</b><h3>Pay instantly</h3><p>Pay from your wallet. You get a confirmation right away.</p></div>
+      <div class="step"><b>1</b><h3 data-i18n="st1t">Add money</h3><p data-i18n="st1p">Fund your TchotchoPay wallet from the US, Canada or France.</p></div>
+      <div class="step"><b>2</b><h3 data-i18n="st2t">Pick a service</h3><p data-i18n="st2p">Choose food, a bill, a top-up or school fees and enter the amount.</p></div>
+      <div class="step"><b>3</b><h3 data-i18n="st3t">Pay instantly</h3><p data-i18n="st3p">Pay from your wallet. You get a confirmation right away.</p></div>
     </div>
     <div class="cta-band" style="margin-top:48px">
       <div>
-        <h2>Be first when we open</h2>
-        <p>Create your account now and we'll let you know when the marketplace goes live.</p>
+        <h2 data-i18n="cta_h">Be first when we open</h2>
+        <p data-i18n="cta_p">Create your account now and we'll let you know when the marketplace goes live.</p>
       </div>
-      <a class="btn btn-blue" href="signup.html">Get started</a>
+      <a class="btn btn-blue" href="signup.html" data-i18n="started">Get started</a>
     </div>
   </div>
 </section>
@@ -267,42 +291,178 @@ footer a:hover{color:#fff}
     <div class="fg">
       <div>
         <a class="logo" href="index.html" style="color:#fff"><img src="assets/logo.png" alt="" style="width:32px;height:32px">TchotchoPay</a>
-        <p style="font-size:13px;margin-top:10px;max-width:280px">Money for the Caribbean.</p>
+        <p style="font-size:13px;margin-top:10px;max-width:280px" data-i18n="f_tag">Money for the Caribbean.</p>
       </div>
-      <div><h4>Product</h4><a href="send.html">Send Money</a><a href="topup.html">Top Up</a><a href="billpay.html">Bill Pay</a><a href="marketplace.html">Marketplace</a><a href="card.html">Card</a></div>
-      <div><h4>Company</h4><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="security.html">Security</a><a href="contact.html">Contact</a></div>
-      <div><h4>Legal</h4><a href="terms.html">Terms &amp; Privacy</a><a href="faq.html">Help Center</a></div>
+      <div><h4 data-i18n="f_prod">Product</h4><a href="send.html" data-i18n="m_send">Send Money</a><a href="topup.html" data-i18n="n_topup">Top Up</a><a href="billpay.html" data-i18n="n_bill">Bill Pay</a><a href="marketplace.html" data-i18n="n_market">Marketplace</a><a href="card.html" data-i18n="n_card">Card</a></div>
+      <div><h4 data-i18n="f_comp">Company</h4><a href="about.html" data-i18n="f_about">About</a><a href="pricing.html" data-i18n="m_pricing">Pricing</a><a href="security.html" data-i18n="f_security">Security</a><a href="contact.html" data-i18n="m_contact">Contact</a></div>
+      <div><h4 data-i18n="f_legal">Legal</h4><a href="terms.html" data-i18n="f_terms">Terms &amp; Privacy</a><a href="faq.html" data-i18n="f_help">Help Center</a></div>
     </div>
-    <div class="copy">© 2026 TchotchoPay. All rights reserved.</div>
+    <div class="copy" data-i18n="copy">© 2026 TchotchoPay. All rights reserved.</div>
   </div>
 </footer>
 
 <script>
 function I(p){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#011240" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var SERVICES=[
-  {e:I('<path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7 0 1.5 1 2.5 3 2.5V21"/>'),n:'Food & Grocery',s:'Local markets & delivery',c:'Food',a:[10,20,50,100]},
-  {e:I('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'),n:'Electricity',s:'EDH bill payment',c:'Utilities',a:[25,50,100,200]},
-  {e:I('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'),n:'Phone Top-Up',s:'Digicel & Natcom',c:'Phone',a:[5,10,20,25],link:'topup.html'},
-  {e:I('<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>'),n:'School Fees',s:'Pay tuition directly',c:'School',a:[50,100,200,500]},
-  {e:I('<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>'),n:'Transportation',s:'Tap-tap & moto',c:'Transport',a:[2,5,10,20]},
-  {e:I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),n:'Pharmacy',s:'Medicine & health',c:'Health',a:[10,25,50,100]},
-  {e:I('<path d="M12 2.5s6 6.2 6 10.8a6 6 0 01-12 0C6 8.7 12 2.5 12 2.5z"/>'),n:'Water (CAMEP)',s:'Water bill payment',c:'Utilities',a:[15,30,50,100]},
-  {e:I('<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>'),n:'Supermarket',s:'Pay at checkout with QR',c:'Food',a:[20,50,100,200]}
+  {e:I('<path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7 0 1.5 1 2.5 3 2.5V21"/>'),k:0,c:'Food',a:[10,20,50,100]},
+  {e:I('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'),k:1,c:'Utilities',a:[25,50,100,200]},
+  {e:I('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'),k:2,c:'Phone',a:[5,10,20,25],link:'topup.html'},
+  {e:I('<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>'),k:3,c:'School',a:[50,100,200,500]},
+  {e:I('<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>'),k:4,c:'Transport',a:[2,5,10,20]},
+  {e:I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),k:5,c:'Health',a:[10,25,50,100]},
+  {e:I('<path d="M12 2.5s6 6.2 6 10.8a6 6 0 01-12 0C6 8.7 12 2.5 12 2.5z"/>'),k:6,c:'Utilities',a:[15,30,50,100]},
+  {e:I('<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>'),k:7,c:'Food',a:[20,50,100,200]}
 ];
+
+var DICT={
+en:{
+ tb_support:"24/7 support",tag:"Money for the Caribbean",
+ n_send:"Send",n_topup:"Top Up",n_bill:"Bill Pay",n_market:"Marketplace",n_card:"Card",n_compare:"Compare",n_app:"App",n_haiti:"Haiti",
+ m_send:"Send Money",m_vcard:"Virtual Card",m_pricing:"Pricing",m_contact:"Contact",m_recv:"Receive in Haiti",
+ login:"Log In",started:"Get started",
+ eyebrow:"Haitian Marketplace",
+ h1:"Pay for everyday life<br><em>in Haiti</em>",
+ hero:"Food, electricity, phone top-ups, school fees, transport and more. Pay from your TchotchoPay wallet, no cash needed.",
+ soon:"Launching soon. Payments are not open yet, so browse what's coming.",
+ search:"Search services (food, electricity, school...)",
+ c_All:"All",c_Food:"Food",c_Utilities:"Utilities",c_Phone:"Phone",c_School:"School",c_Transport:"Transport",c_Health:"Health",
+ empty:"No services match your search.",see:"See top-ups",cs:"Coming soon",
+ sn:["Food & Grocery","Electricity","Phone Top-Up","School Fees","Transportation","Pharmacy","Water (CAMEP)","Supermarket"],
+ ss:["Local markets & delivery","EDH bill payment","Digicel & Natcom","Pay tuition directly","Tap-tap & moto","Medicine & health","Water bill payment","Pay at checkout with QR"],
+ g_label:"Coming next",g_h2:"Digital <em>gift cards</em>",
+ g_p:"We're working on popular digital cards like Netflix and Free Fire, paid from your wallet. Nothing is on sale yet, and availability and prices will be confirmed before launch. Netflix and Free Fire are trademarks of their owners and are not affiliated with TchotchoPay.",
+ g0d:"US gift card in USD, for Netflix accounts billed in USD",g1d:"Diamonds and game top-ups",g2n:"Shopping",g2d:"Online store cards",g3n:"Apps &amp; music",g3d:"App store and music credits",
+ fine:"Gift cards are final sale and may only work in specific countries or regions. Check each card's terms before you buy.",
+ h_label:"How it works",h_h2:"Three simple <em>steps</em>",
+ st1t:"Add money",st1p:"Fund your TchotchoPay wallet from the US, Canada or France.",
+ st2t:"Pick a service",st2p:"Choose food, a bill, a top-up or school fees and enter the amount.",
+ st3t:"Pay instantly",st3p:"Pay from your wallet. You get a confirmation right away.",
+ cta_h:"Be first when we open",cta_p:"Create your account now and we'll let you know when the marketplace goes live.",
+ f_tag:"Money for the Caribbean.",f_prod:"Product",f_comp:"Company",f_legal:"Legal",f_about:"About",f_security:"Security",f_terms:"Terms &amp; Privacy",f_help:"Help Center",
+ copy:"© 2026 TchotchoPay. All rights reserved.",
+ title:"Haitian Marketplace — Food, Bills, Top-Ups & More | TchotchoPay"
+},
+ht:{
+ tb_support:"Sipò 24/7",tag:"Lajan pou Karayib la",
+ n_send:"Voye",n_topup:"Rechaj",n_bill:"Peye Fakti",n_market:"Mache",n_card:"Kat",n_compare:"Konpare",n_app:"App",n_haiti:"Ayiti",
+ m_send:"Voye Lajan",m_vcard:"Kat Vityèl",m_pricing:"Pri",m_contact:"Kontakte",m_recv:"Resevwa an Ayiti",
+ login:"Konekte",started:"Kòmanse",
+ eyebrow:"Mache Ayisyen",
+ h1:"Peye pou lavi chak jou<br><em>an Ayiti</em>",
+ hero:"Manje, kouran, rechaj telefòn, frè lekòl, transpò ak plis ankò. Peye ak bous TchotchoPay ou a, pa bezwen lajan kach.",
+ soon:"Ap vini talè. Peman yo poko louvri, kidonk gade sa k ap vini.",
+ search:"Chèche sèvis (manje, kouran, lekòl...)",
+ c_All:"Tout",c_Food:"Manje",c_Utilities:"Sèvis piblik",c_Phone:"Telefòn",c_School:"Lekòl",c_Transport:"Transpò",c_Health:"Sante",
+ empty:"Pa gen sèvis ki koresponn ak rechèch ou.",see:"Gade rechaj yo",cs:"Byento",
+ sn:["Manje ak Makèt","Kouran","Rechaj Telefòn","Frè Lekòl","Transpò","Famasi","Dlo (CAMEP)","Supèmache"],
+ ss:["Mache lokal ak livrezon","Peye bòdwo EDH","Digicel ak Natcom","Peye lekòl la dirèkteman","Tap-tap ak moto","Medikaman ak sante","Peye bòdwo dlo","Peye nan kès ak QR"],
+ g_label:"Byento",g_h2:"Kat <em>kado</em> dijital",
+ g_p:"N ap travay sou kat dijital popilè tankou Netflix ak Free Fire, ou peye ak bous ou a. Anyen pa an vant ankò, epi n ap konfime disponiblite ak pri yo avan lansman an. Netflix ak Free Fire se mak pwopriyetè yo e yo pa afilye ak TchotchoPay.",
+ g0d:"Kat kado Etazini an USD, pou kont Netflix ki fakture an USD",g1d:"Dyaman ak rechaj jwèt",g2n:"Achte",g2d:"Kat magazen anliy",g3n:"Aplikasyon &amp; mizik",g3d:"Kredi pou magazen aplikasyon ak mizik",
+ fine:"Kat kado yo pa ranbousab e yo ka mache sèlman nan kèk peyi oswa rejyon. Verifye kondisyon chak kat avan ou achte.",
+ h_label:"Kijan li mache",h_h2:"Twa etap <em>senp</em>",
+ st1t:"Mete lajan",st1p:"Ranpli bous TchotchoPay ou a depi Etazini, Kanada oswa Frans.",
+ st2t:"Chwazi yon sèvis",st2p:"Chwazi manje, yon bòdwo, yon rechaj oswa frè lekòl epi antre montan an.",
+ st3t:"Peye sou plas",st3p:"Peye ak bous ou a. Ou resevwa konfimasyon an menm lè a.",
+ cta_h:"Se ou ki premye lè n louvri",cta_p:"Kreye kont ou kounye a epi n ap fè w konnen lè mache a louvri.",
+ f_tag:"Lajan pou Karayib la.",f_prod:"Pwodwi",f_comp:"Konpayi",f_legal:"Legal",f_about:"Sou Nou",f_security:"Sekirite",f_terms:"Kondisyon &amp; Konfidansyalite",f_help:"Sant Èd",
+ copy:"© 2026 TchotchoPay. Tout dwa rezève.",
+ title:"Mache Ayisyen — Manje, Fakti, Rechaj ak Plis Ankò | TchotchoPay"
+},
+fr:{
+ tb_support:"Assistance 24h/24 et 7j/7",tag:"L'argent pour les Caraïbes",
+ n_send:"Envoyer",n_topup:"Recharge",n_bill:"Factures",n_market:"Marché",n_card:"Carte",n_compare:"Comparer",n_app:"App",n_haiti:"Haïti",
+ m_send:"Envoyer de l'argent",m_vcard:"Carte virtuelle",m_pricing:"Tarifs",m_contact:"Contact",m_recv:"Recevoir en Haïti",
+ login:"Connexion",started:"Commencer",
+ eyebrow:"Marché haïtien",
+ h1:"Payez la vie de tous les jours<br><em>en Haïti</em>",
+ hero:"Alimentation, électricité, recharges téléphoniques, frais de scolarité, transport et plus encore. Payez depuis votre portefeuille TchotchoPay, sans espèces.",
+ soon:"Bientôt disponible. Les paiements ne sont pas encore ouverts, découvrez ce qui arrive.",
+ search:"Rechercher un service (alimentation, électricité, école...)",
+ c_All:"Tout",c_Food:"Alimentation",c_Utilities:"Services publics",c_Phone:"Téléphone",c_School:"École",c_Transport:"Transport",c_Health:"Santé",
+ empty:"Aucun service ne correspond à votre recherche.",see:"Voir les recharges",cs:"Bientôt disponible",
+ sn:["Alimentation et épicerie","Électricité","Recharge téléphonique","Frais de scolarité","Transport","Pharmacie","Eau (CAMEP)","Supermarché"],
+ ss:["Marchés locaux et livraison","Paiement des factures EDH","Digicel et Natcom","Payez directement l'école","Tap-tap et moto","Médicaments et santé","Paiement des factures d'eau","Payez en caisse avec un QR"],
+ g_label:"Prochainement",g_h2:"<em>Cartes cadeaux</em> numériques",
+ g_p:"Nous travaillons sur des cartes numériques populaires comme Netflix et Free Fire, payées depuis votre portefeuille. Rien n'est encore en vente, et la disponibilité et les prix seront confirmés avant le lancement. Netflix et Free Fire sont des marques de leurs propriétaires et ne sont pas affiliées à TchotchoPay.",
+ g0d:"Carte cadeau américaine en USD, pour les comptes Netflix facturés en USD",g1d:"Diamants et recharges de jeu",g2n:"Shopping",g2d:"Cartes de boutiques en ligne",g3n:"Applis &amp; musique",g3d:"Crédits pour boutiques d'applis et de musique",
+ fine:"Les cartes cadeaux ne sont ni reprises ni remboursées et peuvent ne fonctionner que dans certains pays ou régions. Consultez les conditions de chaque carte avant d'acheter.",
+ h_label:"Comment ça marche",h_h2:"Trois <em>étapes</em> simples",
+ st1t:"Ajoutez de l'argent",st1p:"Alimentez votre portefeuille TchotchoPay depuis les États-Unis, le Canada ou la France.",
+ st2t:"Choisissez un service",st2p:"Choisissez l'alimentation, une facture, une recharge ou des frais de scolarité et saisissez le montant.",
+ st3t:"Payez instantanément",st3p:"Payez depuis votre portefeuille. Vous recevez une confirmation immédiatement.",
+ cta_h:"Soyez les premiers à l'ouverture",cta_p:"Créez votre compte dès maintenant et nous vous préviendrons de l'ouverture du marché.",
+ f_tag:"L'argent pour les Caraïbes.",f_prod:"Produit",f_comp:"Entreprise",f_legal:"Mentions légales",f_about:"À propos",f_security:"Sécurité",f_terms:"Conditions &amp; Confidentialité",f_help:"Centre d'aide",
+ copy:"© 2026 TchotchoPay. Tous droits réservés.",
+ title:"Marché haïtien — Alimentation, factures, recharges et plus | TchotchoPay"
+},
+es:{
+ tb_support:"Soporte 24/7",tag:"Dinero para el Caribe",
+ n_send:"Enviar",n_topup:"Recarga",n_bill:"Pago de facturas",n_market:"Mercado",n_card:"Tarjeta",n_compare:"Comparar",n_app:"App",n_haiti:"Haití",
+ m_send:"Enviar dinero",m_vcard:"Tarjeta virtual",m_pricing:"Precios",m_contact:"Contacto",m_recv:"Recibir en Haití",
+ login:"Iniciar sesión",started:"Comenzar",
+ eyebrow:"Mercado haitiano",
+ h1:"Paga la vida diaria<br><em>en Haití</em>",
+ hero:"Comida, electricidad, recargas telefónicas, matrícula escolar, transporte y más. Paga desde tu billetera TchotchoPay, sin efectivo.",
+ soon:"Próximamente. Los pagos aún no están abiertos, mira lo que viene.",
+ search:"Buscar servicios (comida, electricidad, escuela...)",
+ c_All:"Todo",c_Food:"Comida",c_Utilities:"Servicios",c_Phone:"Teléfono",c_School:"Escuela",c_Transport:"Transporte",c_Health:"Salud",
+ empty:"Ningún servicio coincide con tu búsqueda.",see:"Ver recargas",cs:"Próximamente",
+ sn:["Comida y abarrotes","Electricidad","Recarga telefónica","Matrícula escolar","Transporte","Farmacia","Agua (CAMEP)","Supermercado"],
+ ss:["Mercados locales y entrega","Pago de facturas de EDH","Digicel y Natcom","Paga la escuela directamente","Tap-tap y moto","Medicinas y salud","Pago de facturas de agua","Paga en caja con QR"],
+ g_label:"Próximamente",g_h2:"<em>Tarjetas de regalo</em> digitales",
+ g_p:"Estamos trabajando en tarjetas digitales populares como Netflix y Free Fire, pagadas desde tu billetera. Todavía no hay nada a la venta, y la disponibilidad y los precios se confirmarán antes del lanzamiento. Netflix y Free Fire son marcas de sus propietarios y no están afiliadas a TchotchoPay.",
+ g0d:"Tarjeta de regalo de EE. UU. en USD, para cuentas de Netflix facturadas en USD",g1d:"Diamantes y recargas de juegos",g2n:"Compras",g2d:"Tarjetas de tiendas en línea",g3n:"Apps &amp; música",g3d:"Créditos para tiendas de apps y música",
+ fine:"Las tarjetas de regalo no son reembolsables y pueden funcionar solo en ciertos países o regiones. Revisa los términos de cada tarjeta antes de comprar.",
+ h_label:"Cómo funciona",h_h2:"Tres <em>pasos</em> sencillos",
+ st1t:"Agrega dinero",st1p:"Recarga tu billetera TchotchoPay desde EE. UU., Canadá o Francia.",
+ st2t:"Elige un servicio",st2p:"Elige comida, una factura, una recarga o la matrícula escolar e ingresa el monto.",
+ st3t:"Paga al instante",st3p:"Paga desde tu billetera. Recibes una confirmación de inmediato.",
+ cta_h:"Sé el primero cuando abramos",cta_p:"Crea tu cuenta ahora y te avisaremos cuando el mercado esté en línea.",
+ f_tag:"Dinero para el Caribe.",f_prod:"Producto",f_comp:"Empresa",f_legal:"Legal",f_about:"Nosotros",f_security:"Seguridad",f_terms:"Términos &amp; Privacidad",f_help:"Centro de ayuda",
+ copy:"© 2026 TchotchoPay. Todos los derechos reservados.",
+ title:"Mercado haitiano — Comida, facturas, recargas y más | TchotchoPay"
+}
+};
+var LANGS=['en','ht','fr','es'];
+var lang='en';
+try{var sv=localStorage.getItem('tchotcho_lang');if(LANGS.indexOf(sv)>-1)lang=sv}catch(e){}
+function T(){return DICT[lang]||DICT.en}
+
 var cat='All',grid=document.getElementById('grid'),empty=document.getElementById('empty'),search=document.getElementById('search');
-function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function render(){
-  var q=search.value.trim().toLowerCase();
+  var t=T(),q=search.value.trim().toLowerCase();
   var list=SERVICES.filter(function(x){
-    return (cat==='All'||x.c===cat)&&(!q||x.n.toLowerCase().indexOf(q)>-1||x.s.toLowerCase().indexOf(q)>-1||x.c.toLowerCase().indexOf(q)>-1);
+    var n=t.sn[x.k].toLowerCase(),s=t.ss[x.k].toLowerCase(),c=t['c_'+x.c].toLowerCase();
+    return (cat==='All'||x.c===cat)&&(!q||n.indexOf(q)>-1||s.indexOf(q)>-1||c.indexOf(q)>-1);
   });
   grid.innerHTML=list.map(function(x){
     var amts=x.a.map(function(v){return '<span class="amt">$'+v+'</span>'}).join('');
-    var btn=x.link?'<a class="btn btn-ghost" href="'+x.link+'">See top-ups</a>':'<button class="btn" disabled>Coming soon</button>';
-    return '<div class="card"><div class="ic">'+x.e+'</div><h3>'+esc(x.n)+'</h3><p>'+esc(x.s)+'</p><div class="amts">'+amts+'</div>'+btn+'</div>';
+    var btn=x.link?'<a class="btn btn-ghost" href="'+x.link+'">'+t.see+'</a>':'<button class="btn" disabled>'+t.cs+'</button>';
+    return '<div class="card"><div class="ic">'+x.e+'</div><h3>'+t.sn[x.k]+'</h3><p>'+t.ss[x.k]+'</p><div class="amts">'+amts+'</div>'+btn+'</div>';
   }).join('');
   empty.style.display=list.length?'none':'block';
 }
+function applyLang(){
+  var t=T();
+  [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){var v=t[el.getAttribute('data-i18n')];if(v!=null)el.innerHTML=v});
+  [].forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(el){var v=t[el.getAttribute('data-i18n-ph')];if(v)el.placeholder=v;el.setAttribute('aria-label',v)});
+  document.documentElement.lang=lang;
+  document.title=t.title;
+  document.getElementById('langLabel').textContent=lang.toUpperCase();
+  [].forEach.call(document.querySelectorAll('.lang-opt,.tb-langs button'),function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang)});
+  render();
+}
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem('tchotcho_lang',l)}catch(e){}
+  applyLang();
+}
+var drop=document.getElementById('langDrop');
+document.getElementById('langBtn').addEventListener('click',function(e){e.stopPropagation();drop.classList.toggle('open')});
+document.addEventListener('click',function(){drop.classList.remove('open')});
+[].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));drop.classList.remove('open')})});
+
 document.getElementById('chips').addEventListener('click',function(e){
   var b=e.target.closest('.chip');if(!b)return;
   cat=b.getAttribute('data-cat');
@@ -310,11 +470,12 @@ document.getElementById('chips').addEventListener('click',function(e){
   render();
 });
 search.addEventListener('input',render);
-render();
+applyLang();
 var mob=document.getElementById('mobNav');
 document.getElementById('mobBtn').addEventListener('click',function(){mob.classList.add('open')});
 document.getElementById('mobClose').addEventListener('click',function(){mob.classList.remove('open')});
 </script>
 <script src="chat-widget.js" defer></script>
+
 </body>
 </html>
