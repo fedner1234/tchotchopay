@@ -6,8 +6,9 @@
 //   2. Ownership: an inquiry may only be created/checked for the session user. The inquiry id is read from the
 //      user's own row (users.kyc_inquiry_id), and Persona's reference-id (+ template id) must equal that user.
 //   3. Webhook: signature uses Persona's real format (t=<ts>,v1=<hmac of "<ts>.<raw body>">, any v1 may match,
-//      5-minute tolerance). The event is accepted only if the inquiry id equals the one WE stored for that user,
-//      the reference-id is a UUID of an existing user, and the template id matches.
+//      5-minute tolerance). The verified event only identifies the inquiry; its status is IGNORED. The inquiry is
+//      re-fetched from Persona and must equal the id WE stored for that user, carry that user's reference-id and
+//      OUR template id; the CURRENT Persona status is what gets applied. Persona errors/timeouts => 500, no change.
 //   4. Rate limiting uses lib/rate-limit (Upstash Redis when configured) by IP and by user. No in-memory store here.
 //   5. Wallet creation (ensureWalletForUser) is reachable only after an approval that passed 1–3.
 //   6. Generic error messages (no upstream/internal text sent to the browser). Never downgrades an approved user.
@@ -70,15 +71,21 @@ async function getUser(userId) {
 const updateUser = (userId, fields) => sb('PATCH', `users?id=eq.${encodeURIComponent(userId)}`, fields);
 
 // ── Persona (only called with ids we stored, never with attacker-chosen ids) ─────────────────
+const PERSONA_TIMEOUT_MS = 6000;   // Netlify functions have a ~10s budget; a slow Persona must fail closed, not hang
 async function persona(method, path, body) {
-  const res = await fetch(`${PERSONA_BASE}${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${env('PERSONA_API_KEY')}`, 'Persona-Version': '2023-01-05', 'Content-Type': 'application/json', Accept: 'application/json' },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
-  let data = {}; try { data = await res.json(); } catch { /* non-JSON */ }
-  if (!res.ok) throw new Error(`persona ${res.status}`);
-  return data;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), PERSONA_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${PERSONA_BASE}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${env('PERSONA_API_KEY')}`, 'Persona-Version': '2023-01-05', 'Content-Type': 'application/json', Accept: 'application/json' },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      signal: ctrl.signal,
+    });
+    let data = {}; try { data = await res.json(); } catch { /* non-JSON */ }
+    if (!res.ok) throw new Error(`persona ${res.status}`);
+    return data;
+  } finally { clearTimeout(timer); }
 }
 // An inquiry belongs to a user only if Persona's reference-id and template id both match what we issued.
 function inquiryBelongsTo(inq, userId) {
@@ -136,23 +143,37 @@ exports.handler = async (event) => {
     const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
     if (!verifyWebhookSignature(raw, sigHeader, Date.now())) return { statusCode: 401, body: 'Invalid signature' };
     let payload; try { payload = JSON.parse(raw); } catch { return { statusCode: 400, body: 'Bad request' }; }
+    // The signed event is only a *hint* about which inquiry/user changed. Nothing in it decides approval:
+    // its status (which may be stale or replayed) is ignored; we re-fetch the inquiry from Persona and apply THAT.
     const name = payload?.data?.attributes?.name;
-    const inq = payload?.data?.attributes?.payload?.data;
-    const inquiryId = inq?.id;
-    const referenceId = inq?.attributes?.['reference-id'];
+    const evInq = payload?.data?.attributes?.payload?.data;
+    const inquiryId = evInq?.id;
+    const referenceId = evInq?.attributes?.['reference-id'];
     if (!['inquiry.completed', 'inquiry.approved', 'inquiry.failed', 'inquiry.declined'].includes(name)
         || typeof inquiryId !== 'string' || !INQ_RE.test(inquiryId) || typeof referenceId !== 'string' || !UUID_RE.test(referenceId)) {
       return { statusCode: 200, body: 'ignored' };
     }
+    if (!env('PERSONA_API_KEY') || !env('PERSONA_TEMPLATE_ID')) { console.error('[persona-kyc] webhook: Persona not configured'); return { statusCode: 503, body: 'unavailable' }; }
     try {
       const user = await getUser(referenceId);
-      // inquiry-reference validation: the inquiry must be the one we issued to THIS user, from OUR template
-      if (!user || user.kyc_inquiry_id !== inquiryId || !inquiryBelongsTo(inq, referenceId)) {
+      // must be the inquiry WE issued to THIS user
+      if (!user || user.kyc_inquiry_id !== inquiryId) {
         console.warn('[persona-kyc] webhook ignored: inquiry/user mismatch');
         return { statusCode: 200, body: 'ignored' };
       }
-      await applyStatus(user, inquiryId, inq.attributes?.status);
-    } catch (e) { console.error('[persona-kyc] webhook processing error'); return { statusCode: 500, body: 'error' }; }
+      // authoritative state straight from Persona (server-side credential, our stored id only)
+      const authoritative = (await persona('GET', `/inquiries/${user.kyc_inquiry_id}`)).data;
+      if (!authoritative || typeof authoritative !== 'object') throw new Error('no inquiry data from Persona');   // unusable response => 500 => retry, no change
+      if (authoritative.id !== user.kyc_inquiry_id || !inquiryBelongsTo(authoritative, user.id)) {
+        console.warn('[persona-kyc] webhook ignored: Persona inquiry does not match user/template');
+        return { statusCode: 200, body: 'ignored' };
+      }
+      await applyStatus(user, user.kyc_inquiry_id, authoritative.attributes?.status);   // CURRENT status, never the event's
+    } catch (e) {
+      // Persona unreachable / timeout / DB error: change nothing and return 5xx so Persona retries later (fail closed)
+      console.error('[persona-kyc] webhook processing error');
+      return { statusCode: 500, body: 'error' };
+    }
     return { statusCode: 200, body: 'ok' };
   }
 
@@ -212,7 +233,8 @@ exports.handler = async (event) => {
       if (!user.kyc_inquiry_id || !INQ_RE.test(user.kyc_inquiry_id)) return respond(headers, 404, { error: 'No verification in progress' });
       if (body.inquiryId !== undefined && body.inquiryId !== user.kyc_inquiry_id) return respond(headers, 403, { error: 'Access denied' });
       const inq = (await persona('GET', `/inquiries/${user.kyc_inquiry_id}`)).data;
-      if (!inquiryBelongsTo(inq, userId)) { console.warn('[persona-kyc] checkInquiry: reference mismatch'); return respond(headers, 403, { error: 'Access denied' }); }
+      if (!inq || typeof inq !== 'object') throw new Error('no inquiry data from Persona');
+      if (inq.id !== user.kyc_inquiry_id || !inquiryBelongsTo(inq, userId)) { console.warn('[persona-kyc] checkInquiry: reference mismatch'); return respond(headers, 403, { error: 'Access denied' }); }
       const result = await applyStatus(user, user.kyc_inquiry_id, inq?.attributes?.status);
       return respond(headers, 200, { inquiryId: user.kyc_inquiry_id, status: result, createdAt: inq?.attributes?.['created-at'] || null });
     }
