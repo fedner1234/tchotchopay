@@ -1161,7 +1161,7 @@
           body:    JSON.stringify({ action: 'checkInquiry', inquiryId: _kycInquiryId }),
         });
         const data = await res.json();
-        if (data.status === 'completed' || data.status === 'approved') {
+        if (kycPollIsTerminal(data.status)) {
           // Supabase now updated — reload profile to reflect
           await loadProfile();
           return;
@@ -1177,6 +1177,9 @@
   }
 
   // ── KYC polling — runs after returning from KYC flow ────────────────────
+  // Final decisions only. The server maps Persona's declined/failed to 'failed'. Everything else
+  // (completed = awaiting decision, pending, needs_review, unknown/missing) is NOT final.
+  function kycPollIsTerminal(status) { return status === 'approved' || status === 'failed'; }
   let _kycPollTimer = null;
   function startKYCPolling(attempt) {
     attempt = attempt || 1;
@@ -1189,9 +1192,13 @@
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${sessionToken}` },
           body:    JSON.stringify({ action: 'checkInquiry', inquiryId: _kycInquiryId }),
         });
+        // 401/403: session expired or inquiry not ours — retrying cannot help, stop polling
+        if (res.status === 401 || res.status === 403) return;
         const data = await res.json();
-        if (data.status === 'completed' || data.status === 'approved') {
-          // Supabase updated — reload profile to show Verified badge
+        // Stop ONLY on a final decision (approved/failed). 'completed' (awaiting decision), 'pending',
+        // 'needs_review', or anything unexpected keeps polling until the attempt cap above.
+        if (kycPollIsTerminal(data.status)) {
+          // Supabase updated — reload profile to show the final state
           await loadProfile();
           return;
         }
