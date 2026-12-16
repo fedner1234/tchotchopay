@@ -1,5 +1,5 @@
 // netlify/functions/register.js
-// TchotchoPay user registration: creates Circle wallet + saves user to Supabase
+// TchotchoPay user registration: validates and saves the user to Supabase (wallet is created after KYC)
 // All secrets are server-side only (Netlify env vars)
 
 const crypto = require('crypto');
@@ -98,92 +98,30 @@ function hashPassword(password) {
   return `${salt}:${hash}`;
 }
 
-// Validate email format
+// Validate email format (needs a real local part and a dotted domain)
 function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
-// Encrypt entity secret with Circle's RSA public key (required for developer-controlled wallets)
-const { webcrypto } = require('node:crypto');
-const subtle = webcrypto.subtle;
-
-const CIRCLE_API_BASE = 'https://api.circle.com/v1/w3s';
-// The wallet set created 2026-08-28 under this Circle account.
-// Update when migrating to a new Circle environment.
-const CIRCLE_WALLET_SET_FALLBACK = 'd86762dc-fa22-585a-9dda-c2825f19ef99'; // Arc mainnet wallet set
-
-async function getEntitySecretCiphertext(circleApiKey) {
-  const res = await fetch(`${CIRCLE_API_BASE}/config/entity/publicKey`, {
-    headers: { Authorization: `Bearer ${circleApiKey}` },
-  });
-  const data = await res.json();
-  const publicKeyPem = data.data.publicKey;
-
-  const pemBody = publicKeyPem
-    .replace(/-----BEGIN PUBLIC KEY-----/, '')
-    .replace(/-----END PUBLIC KEY-----/, '')
-    .replace(/\n/g, '')
-    .trim();
-  const der = Buffer.from(pemBody, 'base64');
-
-  const cryptoKey = await subtle.importKey(
-    'spki',
-    der,
-    { name: 'RSA-OAEP', hash: 'SHA-256' },
-    false,
-    ['encrypt']
-  );
-
-  const secretBytes = Buffer.from(process.env.CIRCLE_ENTITY_SECRET, 'hex');
-  const encrypted = await subtle.encrypt({ name: 'RSA-OAEP' }, cryptoKey, secretBytes);
-  return Buffer.from(encrypted).toString('base64');
+// Throwaway-email domains seen in signups. Extend as needed.
+const BLOCKED_EMAIL_DOMAINS = new Set([
+  'tosagree.com', 'emlhub.com', 'mailpwr.com', 'example.com', 'mailinator.com',
+  'guerrillamail.com', '10minutemail.com', 'tempmail.com', 'yopmail.com', 'trashmail.com',
+]);
+function isBlockedEmailDomain(email) {
+  const domain = String(email).toLowerCase().split('@').pop();
+  return BLOCKED_EMAIL_DOMAINS.has(domain);
 }
 
-// Create a Circle developer-controlled wallet for the user
-async function createCircleWallet(userId) {
-  const circleApiKey = process.env.CIRCLE_API_KEY;
-  // Always use the verified wallet set — env var may be stale from a prior Circle account
-  const walletSetId = CIRCLE_WALLET_SET_FALLBACK;
-  const entitySecret = process.env.CIRCLE_ENTITY_SECRET;
-
-  if (!circleApiKey || !entitySecret) {
-    throw new Error('Circle configuration missing');
-  }
-
-  const entitySecretCiphertext = await getEntitySecretCiphertext(circleApiKey);
-
-  const response = await fetch(`${CIRCLE_API_BASE}/developer/wallets`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${circleApiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      idempotencyKey: webcrypto.randomUUID(),
-      entitySecretCiphertext,
-      accountType: 'EOA',
-      blockchains: ['ARC'], // Arc mainnet — Circle's L1 with sub-cent USDC fees
-      count: 1,
-      walletSetId,
-      metadata: [{ name: `TchotchoPay-${userId}`, refId: userId }],
-    }),
-  });
-
-  if (!response.ok) {
-    const err = await response.text();
-    throw new Error(`Circle wallet creation failed: ${err}`);
-  }
-
-  const data = await response.json();
-  const wallet = data.data?.wallets?.[0];
-  if (!wallet) throw new Error('No wallet returned from Circle');
-
-  return {
-    walletId: wallet.id,
-    walletSetId: wallet.walletSetId,
-    address: wallet.address,
-    blockchain: wallet.blockchain,
-  };
+// Real name: 2–80 chars, at least two words, each 2+ letters (accents/hyphens/apostrophes allowed),
+// and no long runs of the same character (blocks "AAAA…").
+function isValidFullName(name) {
+  if (name.length < 5 || name.length > 80) return false;
+  if (!/^[\p{L}][\p{L}\p{M}'’.\- ]*$/u.test(name)) return false;
+  if (/(.)\1{4,}/u.test(name)) return false;
+  const words = name.split(' ').filter(Boolean);
+  if (words.length < 2) return false;
+  return words.every(w => w.replace(/[^\p{L}]/gu, '').length >= 2);
 }
 
 // Save user to Supabase
@@ -259,8 +197,16 @@ exports.handler = async (event) => {
     };
   }
 
-  if (!isValidEmail(email)) {
+  if (!isValidEmail(email) || email.length > 254) {
     return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Invalid email address' }) };
+  }
+  if (isBlockedEmailDomain(email)) {
+    return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Please use a permanent email address (temporary email services are not allowed).' }) };
+  }
+
+  const cleanName = typeof full_name === 'string' ? full_name.trim().replace(/\s+/g, ' ') : '';
+  if (!isValidFullName(cleanName)) {
+    return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Please enter your real first and last name.' }) };
   }
 
   if (password.length < 12) {
@@ -274,26 +220,17 @@ exports.handler = async (event) => {
     const userId = crypto.randomUUID();
     const passwordHash = hashPassword(password);
 
-    // Step 1: Create Circle wallet
-    let wallet;
-    try {
-      wallet = await createCircleWallet(userId);
-    } catch (walletErr) {
-      console.error('Circle wallet error:', walletErr.message);
-      // If Circle fails, still create the user — wallet can be created later
-      wallet = { walletId: null, walletSetId: null, address: null, blockchain: 'ARC' };
-    }
-
-    // Step 2: Save user to Supabase
+    // No wallet at signup: a Circle wallet is created only after KYC is approved
+    // (see persona-kyc.js → ensureWalletForUser). This stops fake/bot signups from getting wallets.
     const userData = {
       id: userId,
       email: email.toLowerCase().trim(),
-      full_name: full_name.trim(),
+      full_name: cleanName,
       phone: phone?.trim() || null,
       password_hash: passwordHash,
-      circle_wallet_id: wallet.walletId,
-      circle_wallet_set_id: wallet.walletSetId,
-      wallet_address: wallet.address,
+      circle_wallet_id: null,
+      circle_wallet_set_id: null,
+      wallet_address: null,
       kyc_status: 'pending',
     };
 
@@ -315,7 +252,7 @@ exports.handler = async (event) => {
           kyc_status: savedUser.kyc_status,
           created_at: savedUser.created_at,
         },
-        message: 'Account created successfully! Your TchotchoPay wallet is ready.',
+        message: 'Account created! Verify your identity to activate your TchotchoPay wallet.',
       }),
     };
   } catch (err) {
