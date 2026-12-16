@@ -697,7 +697,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Min. 8 characters" required/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Min. 12 characters" required/></div>
         <div class="cf-turnstile"
              data-sitekey="0x4AAAAAAEqmWYFfGWg_CHD3"
              data-callback="onTurnstileSolved"
@@ -763,8 +763,8 @@ document.getElementById('signupForm').addEventListener('submit', async function(
   const country  = document.getElementById('signupCountry').value;
   const password = document.getElementById('signupPassword').value;
 
-  if (password.length < 8) {
-    errEl.textContent = 'Password must be at least 8 characters.';
+  if (password.length < 12) {
+    errEl.textContent = 'Password must be at least 12 characters and include a number or symbol.';
     errEl.style.display = 'block';
     return;
   }
@@ -788,7 +788,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
     const res = await fetch('/.netlify/functions/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ first_name: first, last_name: last, email, phone, country, password, turnstileToken }),
+      body: JSON.stringify({ full_name: (first + ' ' + last).trim(), first_name: first, last_name: last, email, phone, country, password, turnstileToken }),
     });
     const data = await res.json();
 
