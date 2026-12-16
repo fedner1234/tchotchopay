@@ -16,6 +16,7 @@ const SUPABASE_URL          = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_KEY  = process.env.SUPABASE_SERVICE_KEY;
 
 const PERSONA_BASE = 'https://withpersona.com/api/v1';
+const { ensureWalletForUser } = require('./lib/circle-wallet-create');
 
 // ── Allowed origins ──────────────────────────────────────────────
 const ALLOWED_ORIGINS = [
@@ -145,6 +146,9 @@ exports.handler = async (event) => {
             kyc_inquiry_id: inquiryId,
             kyc_completed_at: new Date().toISOString(),
           });
+          // Wallets are created only after KYC approval (idempotent)
+          try { await ensureWalletForUser(userId); }
+          catch (we) { console.error('Wallet creation after KYC failed:', we.message); }
         } catch (e) {
           console.error('Supabase KYC update failed:', e.message);
         }
@@ -270,6 +274,9 @@ exports.handler = async (event) => {
               kyc_inquiry_id: inquiryId,
               kyc_completed_at: new Date().toISOString(),
             });
+            // Wallets are created only after KYC approval (idempotent)
+            try { await ensureWalletForUser(userId); }
+            catch (we) { console.error('Wallet creation after KYC failed:', we.message); }
           } else if (status === 'needs_review') {
             // Under review — save inquiry ID so we can poll later
             await supabaseUpdate(userId, { kyc_inquiry_id: inquiryId });
