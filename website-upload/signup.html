@@ -698,6 +698,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
           </select>
         </div>
         <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Min. 8 characters" required/></div>
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAAEqmWYFfGWg_CHD3"
+             data-callback="onTurnstileSolved"
+             data-expired-callback="onTurnstileExpired"
+             style="margin:12px 0 4px;"></div>
         <button type="submit" id="signupBtn" class="btn btn-navy" style="width:100%;justify-content:center;margin-top:8px">Create Free Account</button>
         <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">By signing up you agree to our <a href="terms.html" style="color:var(--blue)">Terms</a> and <a href="terms.html" style="color:var(--blue)">Privacy Policy</a>.</p>
       </form>
@@ -736,6 +741,15 @@ var mb = document.getElementById('mobBtn'), mc = document.getElementById('mobClo
 if(mb) mb.addEventListener('click', function(){ mn.classList.add('open'); });
 if(mc) mc.addEventListener('click', function(){ mn.classList.remove('open'); });
 
+// ── Cloudflare Turnstile (bot check) ──────────────────────────────────────
+var _turnstileToken = '';
+function onTurnstileSolved(token) { _turnstileToken = token; }
+function onTurnstileExpired() { _turnstileToken = ''; }
+function resetTurnstile() {
+  _turnstileToken = '';
+  if (window.turnstile) window.turnstile.reset();
+}
+
 // ── Signup form ───────────────────────────────────────────────────────────
 document.getElementById('signupForm').addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -755,6 +769,17 @@ document.getElementById('signupForm').addEventListener('submit', async function(
     return;
   }
 
+  // Bot check token: official callback first, then the Turnstile API, then the hidden field
+  const turnstileToken = _turnstileToken
+    || (window.turnstile && window.turnstile.getResponse ? window.turnstile.getResponse() : '')
+    || (document.querySelector('[name="cf-turnstile-response"]') || {}).value
+    || '';
+  if (!turnstileToken) {
+    errEl.textContent = 'Please complete the security check above, then try again.';
+    errEl.style.display = 'block';
+    return;
+  }
+
   errEl.style.display = 'none';
   btn.disabled = true;
   btn.textContent = 'Creating account…';
@@ -763,7 +788,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
     const res = await fetch('/.netlify/functions/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ first_name: first, last_name: last, email, phone, country, password }),
+      body: JSON.stringify({ first_name: first, last_name: last, email, phone, country, password, turnstileToken }),
     });
     const data = await res.json();
 
@@ -772,6 +797,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
       errEl.style.display = 'block';
       btn.disabled = false;
       btn.textContent = 'Create Free Account';
+      resetTurnstile();
       return;
     }
 
@@ -787,6 +813,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
     errEl.style.display = 'block';
     btn.disabled = false;
     btn.textContent = 'Create Free Account';
+    resetTurnstile();
   }
 });
 
@@ -797,6 +824,7 @@ if (sessionStorage.getItem('tp_session_token')) {
 </script>
 <script>var lb=document.getElementById("langBtn"),ld=document.getElementById("langDrop");
 if(lb&&ld){lb.addEventListener("click",function(e){e.stopPropagation();ld.classList.toggle("open")});document.addEventListener("click",function(){ld.classList.remove("open")});document.querySelectorAll(".lang-opt").forEach(function(o){o.addEventListener("click",function(){document.querySelectorAll(".lang-opt").forEach(function(x){x.classList.remove("active")});o.classList.add("active");document.getElementById("langLabel").textContent=o.dataset.lang.toUpperCase();ld.classList.remove("open")})});}</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="chat-widget.js" defer></script>
 </body>
 </html>
