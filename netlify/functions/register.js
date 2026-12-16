@@ -27,7 +27,7 @@ async function verifyTurnstile(token) {
     const data = await res.json();
     return data.success === true;
   } catch {
-    return true; // Fail open if Cloudflare is unreachable
+    return false; // Fail closed: if the bot check cannot be verified, do not create the account
   }
 }
 
@@ -105,12 +105,40 @@ function isValidEmail(email) {
 
 // Throwaway-email domains seen in signups. Extend as needed.
 const BLOCKED_EMAIL_DOMAINS = new Set([
-  'tosagree.com', 'emlhub.com', 'mailpwr.com', 'example.com', 'mailinator.com',
-  'guerrillamail.com', '10minutemail.com', 'tempmail.com', 'yopmail.com', 'trashmail.com',
+  'tosagree.com', 'emlhub.com', 'mailpwr.com', 'example.com', 'example.org', 'example.net',
+  'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'sharklasers.com',
+  '10minutemail.com', '10minutemail.net', 'tempmail.com', 'temp-mail.org', 'tempmail.net',
+  'yopmail.com', 'yopmail.net', 'trashmail.com', 'trashmail.net', 'throwawaymail.com',
+  'getnada.com', 'nada.email', 'maildrop.cc', 'dispostable.com', 'fakeinbox.com',
+  'mailnesia.com', 'mintemail.com', 'spamgourmet.com', 'tempinbox.com', 'mohmal.com',
+  'emailondeck.com', 'burnermail.io', 'mail.tm', 'moakt.com', 'tmailor.com', 'mailtemp.net',
+  'e.com', 'test.com', 'gabecast.com',
 ]);
 function isBlockedEmailDomain(email) {
   const domain = String(email).toLowerCase().split('@').pop();
   return BLOCKED_EMAIL_DOMAINS.has(domain);
+}
+
+// Reject domains that cannot receive mail (no MX or A record). Fails open on DNS timeouts/errors
+// other than "domain does not exist", so a DNS hiccup never blocks a real customer.
+const dns = require('dns').promises;
+async function emailDomainCanReceiveMail(email) {
+  const domain = String(email).toLowerCase().split('@').pop();
+  const withTimeout = (p) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('timeout'), { code: 'ETIMEOUT' })), 3000))]);
+  try {
+    const mx = await withTimeout(dns.resolveMx(domain));
+    return Array.isArray(mx) && mx.length > 0;
+  } catch (e) {
+    if (e.code === 'ENOTFOUND' || e.code === 'ENODATA') {
+      try {
+        const a = await withTimeout(dns.resolve4(domain));
+        return a.length > 0;
+      } catch (e2) {
+        return !(e2.code === 'ENOTFOUND' || e2.code === 'ENODATA');
+      }
+    }
+    return true;
+  }
 }
 
 // Real name: 2–80 chars, at least two words, each 2+ letters (accents/hyphens/apostrophes allowed),
@@ -202,6 +230,10 @@ exports.handler = async (event) => {
   }
   if (isBlockedEmailDomain(email)) {
     return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Please use a permanent email address (temporary email services are not allowed).' }) };
+  }
+
+  if (!(await emailDomainCanReceiveMail(email))) {
+    return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'That email domain cannot receive mail. Please check your email address.' }) };
   }
 
   const cleanName = typeof full_name === 'string' ? full_name.trim().replace(/\s+/g, ' ') : '';
