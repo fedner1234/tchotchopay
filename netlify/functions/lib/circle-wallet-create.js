@@ -3,7 +3,7 @@
 // Wallets are created AFTER KYC approval (see persona-kyc.js), not at signup.
 // Secrets stay server-side (Netlify env vars). Nothing here is logged.
 
-const { webcrypto } = require('node:crypto');
+const { webcrypto, createHash } = require('node:crypto');
 const subtle = webcrypto.subtle;
 
 const CIRCLE_API_BASE = 'https://api.circle.com/v1/w3s';
@@ -37,6 +37,13 @@ async function getEntitySecretCiphertext(circleApiKey) {
   return Buffer.from(encrypted).toString('base64');
 }
 
+// Deterministic idempotency key per user: repeated/concurrent creates for the same user present the same key,
+// so Circle can return the same wallet instead of minting a second one. (UUID-shaped, derived from a hash.)
+function walletIdempotencyKey(userId) {
+  const h = createHash('sha256').update('tchotchopay-wallet:' + String(userId)).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
 async function createCircleWallet(userId) {
   const circleApiKey = process.env.CIRCLE_API_KEY;
   const entitySecret = process.env.CIRCLE_ENTITY_SECRET;
@@ -51,7 +58,7 @@ async function createCircleWallet(userId) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      idempotencyKey: webcrypto.randomUUID(),
+      idempotencyKey: walletIdempotencyKey(userId),
       entitySecretCiphertext,
       accountType: 'EOA',
       blockchains: ['ARC'],
@@ -99,10 +106,11 @@ async function ensureWalletForUser(userId) {
 
   const wallet = await createCircleWallet(userId);
 
-  // Only write if still no wallet (guards against the webhook and the poll racing)
+  // Only write if still no wallet (guards against the webhook and the poll racing).
+  // return=representation lets us see how many rows were actually updated: PostgREST answers 2xx even for 0 rows.
   const r = await fetch(`${url}/rest/v1/users?id=eq.${id}&circle_wallet_id=is.null`, {
     method: 'PATCH',
-    headers: { ...h, Prefer: 'return=minimal' },
+    headers: { ...h, Prefer: 'return=representation' },
     body: JSON.stringify({
       circle_wallet_id: wallet.walletId,
       circle_wallet_set_id: wallet.walletSetId,
@@ -110,7 +118,16 @@ async function ensureWalletForUser(userId) {
     }),
   });
   if (!r.ok) throw new Error('Supabase wallet update failed');
-  return { created: true };
+  let updated = [];
+  try { updated = await r.json(); } catch (_) { updated = []; }
+  if (Array.isArray(updated) && updated.length > 0) return { created: true };
+
+  // Lost the race: another request stored a wallet first. Never report "created" for a wallet we did not store.
+  const current = await getUser();
+  if (current && current.circle_wallet_id === wallet.walletId) return { created: false, reason: 'already_has_wallet' };
+  // Circle returned a different wallet than the one stored -> an orphaned wallet exists; flag it, do not hide it.
+  console.error('[circle-wallet-create] ORPHAN_WALLET: duplicate Circle wallet created for a user that already has one; reconcile in Circle');
+  return { created: false, reason: 'lost_race_orphan' };
 }
 
-module.exports = { createCircleWallet, ensureWalletForUser };
+module.exports = { createCircleWallet, ensureWalletForUser, walletIdempotencyKey };
