@@ -26,12 +26,6 @@ const COUNTRY_DATA = {
       { id: 'viva-do',    name: 'Viva',    emoji: '🟡', color: '#fdcb6e' },
     ],
   },
-  CU: {
-    name: 'Cuba', flag: '🇨🇺',
-    operators: [
-      { id: 'cubacel', name: 'Cubacel', emoji: '📡', color: '#00b894' },
-    ],
-  },
   JM: {
     name: 'Jamaica', flag: '🇯🇲',
     operators: [
