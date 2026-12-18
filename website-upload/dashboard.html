@@ -1872,16 +1872,17 @@
 <script>
   // Keep Send / Top Up / P2P / Bills / Referral / Security / Help inside the account
   (function(){
-    var PAGES={'send.html':'Send Money','topup.html':'Top Up','p2p.html':'P2P Trading','billpay.html':'Pay Bills','referral.html':'Referral','security.html':'Security','faq.html':'Help'};
+    var PAGES={'send':'Send Money','topup':'Top Up','p2p':'P2P Trading','billpay':'Pay Bills','referral':'Referral','security':'Security','faq':'Help'};
+    function norm(h){return (h||'').split('#')[0].split('?')[0].replace(/^(\.\/|\/)+/,'').replace(/\.html$/,'').replace(/\/$/,'');}
     var main=document.querySelector('.main'), frame=document.getElementById('embed-frame'), titleEl=document.getElementById('embed-title');
     var HIDE='header,footer,nav,.mob-nav,.mob-nav-links,#mobNav,.mobile-menu,.announce,.announcement,.coming-soon-banner,#tcp-chat-root,#tcp-cookie-banner{display:none!important}body{padding-top:0!important;margin-top:0!important}main{padding-top:12px!important}';
     function setActive(href){
       document.querySelectorAll('.sidebar .nav-item').forEach(function(a){
-        a.classList.toggle('active', a.getAttribute('href')===href);
+        a.classList.toggle('active', norm(a.getAttribute('href'))===href);
       });
     }
     window.openEmbed=function(href){
-      var base=href.split('#')[0].split('?')[0];
+      var base=norm(href);
       titleEl.textContent=PAGES[base]||'';
       main.classList.add('embed-mode');
       frame.src=href;
@@ -1891,7 +1892,7 @@
     window.closeEmbed=function(){
       main.classList.remove('embed-mode');
       frame.src='about:blank';
-      setActive('dashboard.html');
+      setActive('dashboard');
       window.scrollTo(0,0);
     };
     frame.addEventListener('load',function(){
@@ -1901,8 +1902,8 @@
         d.addEventListener('click',function(e){
           var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
           var h=a.getAttribute('href')||'';
-          if(/^dashboard\.html/.test(h)){e.preventDefault();closeEmbed();return;}
-          var b=h.split('#')[0].split('?')[0];
+          if(norm(h)==='dashboard'){e.preventDefault();closeEmbed();return;}
+          var b=norm(h);
           if(PAGES[b]){e.preventDefault();openEmbed(h);}
         },true);
       }catch(err){}
@@ -1911,7 +1912,7 @@
       var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
       var h=a.getAttribute('href')||'';
       if(a.dataset.home){e.preventDefault();closeEmbed();return;}
-      var b=h.split('#')[0].split('?')[0];
+      var b=norm(h);
       if(PAGES[b] && !a.closest('#embed-view')){e.preventDefault();openEmbed(h);}
     });
   })();
