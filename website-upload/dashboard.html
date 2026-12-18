@@ -17,6 +17,8 @@
   <meta property="og:image" content="https://tchotchopay.com/og-image.png"/>
   <meta property="og:url" content="https://tchotchopay.com/dashboard.html"/>
   <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" type="image/png" href="assets/logo.png"/>
+  <meta name="theme-color" content="#FFF7ED"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css"/>
   <style>
     html { overflow-x: hidden; }
@@ -31,6 +33,9 @@
       --white:#0E1630;     /* body text (ink) */
       --green:#1FA971; --red:#C0392B;
       --gold:#C4A035;
+      --gold-text:#8A6D12;   /* gold for text on light bg (AA contrast) */
+      --gold-icon:#A8841F;   /* gold for icons on light bg */
+      --green-text:#13754D;  /* green for text on light bg (AA contrast) */
       --card:#FFFFFF; --border:#E6D9C4;
       --display:"Cook Conthic",Impact,"Arial Narrow",sans-serif;
     }
@@ -58,11 +63,10 @@
       position:sticky;top:0;z-index:100;
     }
     .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--white);}
-    .brand-logo{width:34px;height:34px;border-radius:8px;overflow:hidden;}
-    .brand-logo img{width:100%;height:100%;object-fit:cover;}
-    .brand span{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.01em;color:var(--blue);}
-    .brand em{color:var(--cyan);font-style:normal;}
-    .topbar-mid{flex:1;}
+    .brand-mark{width:38px;height:38px;object-fit:contain;flex-shrink:0;}
+    .brand-text{font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--blue);line-height:1.15;}
+    .brand-text small{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--gray);margin-top:1px;}
+            .topbar-mid{flex:1;}
     .topbar-right{display:flex;align-items:center;gap:12px;}
     .user-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:50px;padding:5px 14px 5px 5px;}
     .user-avatar{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;}
@@ -88,7 +92,7 @@
     .nav-item i{font-size:1.1rem;}
     .nav-item:hover{background:#FFF7ED;color:var(--white);}
     .nav-item.active{background:var(--blue);color:#fff;}
-    .nav-section{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(92,103,128,0.7);padding:14px 14px 4px;margin-top:4px;}
+    .nav-section{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5C6780;padding:14px 14px 4px;margin-top:4px;}
 
     /* ── Main content ── */
     .main{flex:1;padding:28px 28px;overflow-y:auto;max-width:900px;}
@@ -99,7 +103,7 @@
       border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;
       margin-bottom:24px;
     }
-    .kyc-banner i{font-size:1.3rem;color:var(--gold);}
+    .kyc-banner i{font-size:1.3rem;color:var(--gold-text);}
     .kyc-banner-text{flex:1;font-size:.87rem;color:#6B5518;}
     .kyc-banner-text strong{display:block;font-size:.95rem;margin-bottom:2px;}
     .kyc-btn{background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;font-family:inherit;}
@@ -163,7 +167,7 @@
       background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(1,18,64,.04);
     }
     .info-card-title{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
-    .info-card-title i{font-size:1rem;color:var(--gold);}
+    .info-card-title i{font-size:1rem;color:var(--gold-icon);}
     .info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(21,87,214,0.08);}
     .info-row:last-child{border-bottom:none;}
     .info-row-label{font-size:.83rem;color:var(--gray);}
@@ -187,7 +191,7 @@
     .bank-info{flex:1;}
     .bank-name{font-size:.88rem;font-weight:600;color:var(--white);}
     .bank-mask{font-size:.78rem;color:var(--gray);}
-    .bank-status{font-size:.72rem;color:var(--green);font-weight:700;}
+    .bank-status{font-size:.72rem;color:var(--green-text);font-weight:700;}
 
     /* ── Balance sub-row ── */
     .balance-sub-row{display:flex;gap:24px;margin-top:8px;}
@@ -201,10 +205,10 @@
       padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:200;
     }
     .bn-items{display:flex;justify-content:space-around;}
-    .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 20px;cursor:pointer;color:var(--gray);font-size:.65rem;font-weight:700;border:none;background:none;font-family:inherit;transition:color .15s;}
+    .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 20px;cursor:pointer;color:var(--gray);font-size:.72rem;font-weight:700;border:none;background:none;font-family:inherit;transition:color .15s;}
     .bn-item i{font-size:1.3rem;}
     .bn-item.active{color:var(--blue);}
-    .bn-item.active i{color:var(--gold);}
+    .bn-item.active i{color:var(--gold-icon);}
 
     /* ── Quick links ── */
     .quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
@@ -302,12 +306,12 @@
       border:1px solid rgba(196,160,53,0.45);border-radius:16px;padding:20px;margin-bottom:24px;
     }
     .savings-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
-    .savings-header i{font-size:1.3rem;color:var(--gold);}
+    .savings-header i{font-size:1.3rem;color:var(--gold-icon);}
     .savings-header-text{flex:1;}
     .savings-header-text h3{font-size:.95rem;font-weight:800;color:var(--white);}
     .savings-header-text p{font-size:.75rem;color:var(--gray);margin-top:2px;}
     .savings-balance{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--blue);margin-bottom:4px;}
-    .savings-balance span{font-size:.9rem;color:var(--gold);}
+    .savings-balance span{font-size:.9rem;color:var(--gold-text);}
     .savings-sub{font-size:.75rem;color:var(--gray);margin-bottom:16px;}
     .savings-actions{display:flex;gap:10px;flex-wrap:wrap;}
     .savings-btn{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-size:.83rem;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;}
@@ -315,7 +319,7 @@
     .savings-btn.add:hover{background:var(--mid);}
     .savings-btn.withdraw{background:#fff;border:1px solid var(--border);color:var(--blue);}
     .savings-btn.withdraw:hover{background:rgba(31,169,113,0.2);}
-    .savings-apy{display:inline-flex;align-items:center;gap:5px;background:rgba(31,169,113,0.1);border:1px solid rgba(31,169,113,0.2);border-radius:50px;padding:3px 10px;font-size:.72rem;font-weight:700;color:var(--green);margin-left:auto;}
+    .savings-apy{display:inline-flex;align-items:center;gap:5px;background:rgba(31,169,113,0.1);border:1px solid rgba(31,169,113,0.2);border-radius:50px;padding:3px 10px;font-size:.72rem;font-weight:700;color:var(--green-text);margin-left:auto;}
 
     /* ── Edit profile btn inside card title ── */
     .edit-profile-btn{
@@ -330,6 +334,7 @@
 
 <!-- Loading screen -->
 <div id="loading-screen">
+  <img src="assets/logo.png" alt="" style="width:64px;height:64px;object-fit:contain;"/>
   <div class="loader-logo">TchotchoPay</div>
   <div class="loader-spinner"></div>
 </div>
@@ -337,8 +342,8 @@
 <!-- Topbar -->
 <header class="topbar">
   <a class="brand" href="index.html">
-    <div class="brand-logo"><img src="logo-icon.png" alt="TchotchoPay" onerror="this.style.display='none'"/></div>
-    <span>Tchotcho<em>Pay</em></span>
+    <img class="brand-mark" src="assets/logo.png" alt="TchotchoPay logo"/>
+    <div class="brand-text">TchotchoPay<small>Money for the Caribbean</small></div>
   </a>
   <div class="topbar-mid"></div>
   <div class="topbar-right">
@@ -358,7 +363,7 @@
     <a class="nav-item" href="topup.html"><i class="ti ti-device-mobile"></i> Top Up</a>
     <a class="nav-item" href="p2p.html"><i class="ti ti-arrows-exchange"></i> P2P Trading</a>
     <a class="nav-item" href="billpay.html"><i class="ti ti-file-invoice"></i> Bill Pay</a>
-    <button class="nav-item" onclick="scrollToCard()" style="text-align:left;"><i class="ti ti-credit-card"></i> My Card <span style="font-size:.65rem;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:1px 7px;margin-left:4px;">New</span></button>
+    <button class="nav-item" onclick="scrollToCard()" style="text-align:left;"><i class="ti ti-credit-card"></i> My Card <span style="font-size:.72rem;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:1px 7px;margin-left:4px;">New</span></button>
     <div class="nav-section">Account</div>
     <a class="nav-item" href="referral.html"><i class="ti ti-gift"></i> Referral</a>
     <a class="nav-item" href="security.html"><i class="ti ti-shield-check"></i> Security</a>
@@ -372,7 +377,7 @@
 
     <!-- Greeting -->
     <div style="margin-bottom:18px;">
-      <div style="font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);">Welcome back</div>
+      <div style="font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);">Welcome back</div>
       <h1 id="greeting-name" style="font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.15;color:var(--blue);margin-top:2px;">Your wallet</h1>
     </div>
 
@@ -422,7 +427,7 @@
       <div class="info-card-title"><i class="ti ti-list-details"></i> Recent activity</div>
       <div id="tx-list">
         <div style="text-align:center;padding:26px 8px;color:var(--gray);">
-          <i class="ti ti-receipt-2" style="font-size:2rem;display:block;margin-bottom:8px;color:var(--gold);"></i>
+          <i class="ti ti-receipt-2" style="font-size:2rem;display:block;margin-bottom:8px;color:var(--gold-icon);"></i>
           <div style="font-weight:700;color:var(--white);margin-bottom:4px;">No activity yet</div>
           <p style="font-size:.83rem;line-height:1.5;max-width:320px;margin:0 auto;">Deposits, transfers and top-ups will appear here once you start using your wallet.</p>
         </div>
@@ -485,7 +490,7 @@
     <!-- ── VIRTUAL CARD SECTION ── -->
     <div id="card-section" style="margin-top:24px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-        <i class="ti ti-credit-card" style="font-size:1.2rem;color:var(--gold);"></i>
+        <i class="ti ti-credit-card" style="font-size:1.2rem;color:var(--gold-icon);"></i>
         <h2 style="font-size:1.05rem;font-weight:800;color:var(--blue);">My Virtual Card</h2>
         <span style="font-size:.7rem;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 10px;">Powered by Lithic</span>
       </div>
@@ -514,16 +519,16 @@
           <div style="position:relative;z-index:1;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;">
               <div style="font-size:.75rem;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.7);">TCHOTCHOPAY</div>
-              <div id="vc-status-badge" style="font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;"></div>
+              <div id="vc-status-badge" style="font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:50px;"></div>
             </div>
             <div style="font-size:1.3rem;font-weight:700;letter-spacing:.18em;color:#fff;margin-bottom:20px;" id="vc-pan">•••• •••• •••• ••••</div>
             <div style="display:flex;justify-content:space-between;align-items:flex-end;">
               <div>
-                <div style="font-size:.6rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Card Holder</div>
+                <div style="font-size:.68rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Card Holder</div>
                 <div style="font-size:.85rem;font-weight:700;" id="vc-holder">—</div>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:.6rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Expires</div>
+                <div style="font-size:.68rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">Expires</div>
                 <div style="font-size:.85rem;font-weight:700;" id="vc-expiry">—</div>
               </div>
               <div style="font-size:1.4rem;font-weight:900;color:rgba(255,255,255,.9);font-style:italic;">VISA</div>
@@ -591,13 +596,13 @@
       <div style="color:var(--gray);font-size:.83rem;margin-bottom:18px;">Choose where to send</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
         <button onclick="selectSendDest('moncash')" id="dest-moncash" aria-disabled="true" title="Coming soon" style="opacity:.55;cursor:not-allowed;border:2px solid rgba(21,87,214,0.2);border-radius:14px;padding:18px 12px;cursor:pointer;text-align:center;background:#fff;transition:all .2s;position:relative;overflow:hidden;">
-          <span style="position:absolute;top:8px;right:8px;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;">Coming soon</span>
+          <span style="position:absolute;top:8px;right:8px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;">Coming soon</span>
           <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#00A651,#007a3d);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:#fff;">MC</div>
           <div style="font-weight:700;font-size:.9rem;color:var(--white);">MonCash</div>
           <div style="font-size:.7rem;color:var(--gray);margin-top:3px;">Digicel · Haiti</div>
         </button>
         <button onclick="selectSendDest('natcash')" id="dest-natcash" aria-disabled="true" title="Coming soon" style="opacity:.55;cursor:not-allowed;border:2px solid rgba(21,87,214,0.2);border-radius:14px;padding:18px 12px;cursor:pointer;text-align:center;background:#fff;transition:all .2s;position:relative;overflow:hidden;">
-          <span style="position:absolute;top:8px;right:8px;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;">Coming soon</span>
+          <span style="position:absolute;top:8px;right:8px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;">Coming soon</span>
           <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#003087,#0057A8);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;color:#fff;">NC</div>
           <div style="font-weight:700;font-size:.9rem;color:var(--white);">NatCash</div>
           <div style="font-size:.7rem;color:var(--gray);margin-top:3px;">Natcom · Haiti</div>
@@ -624,7 +629,7 @@
       <div id="send-phone-row" style="margin-bottom:14px;">
         <div style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:6px;">Recipient Phone</div>
         <div style="display:flex;gap:8px;">
-          <div style="background:#fff;border:1.5px solid rgba(21,87,214,0.25);border-radius:10px;color:var(--white);font-size:.95rem;font-weight:700;padding:12px 12px;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;">🇭🇹 +509</div>
+          <div style="background:#fff;border:1.5px solid rgba(21,87,214,0.25);border-radius:10px;color:var(--white);font-size:.95rem;font-weight:700;padding:12px 12px;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;">+509</div>
           <input id="send-phone" type="tel" placeholder="3700 0000" style="flex:1;background:#fff;border:1.5px solid rgba(21,87,214,0.25);border-radius:10px;color:var(--white);font-size:.95rem;font-weight:600;padding:12px 14px;font-family:inherit;outline:none;transition:border-color .2s;width:100%;" oninput="updateSendSummary()"/>
         </div>
       </div>
@@ -638,20 +643,20 @@
       <!-- Amount presets -->
       <div style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;">Amount (USD)</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;" id="send-presets">
-        <button onclick="setSendPreset(25)"  class="send-preset" data-val="25"  style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$25</div><div style="font-size:.67rem;color:var(--gray);">≈ 3,263 HTG</div></button>
-        <button onclick="setSendPreset(50)"  class="send-preset" data-val="50"  style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$50</div><div style="font-size:.67rem;color:var(--gray);">≈ 6,525 HTG</div></button>
-        <button onclick="setSendPreset(100)" class="send-preset" data-val="100" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$100</div><div style="font-size:.67rem;color:var(--gray);">≈ 13,050 HTG</div></button>
-        <button onclick="setSendPreset(200)" class="send-preset" data-val="200" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$200</div><div style="font-size:.67rem;color:var(--gray);">≈ 26,100 HTG</div></button>
-        <button onclick="setSendPreset(500)" class="send-preset" data-val="500" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$500</div><div style="font-size:.67rem;color:var(--gray);">≈ 65,250 HTG</div></button>
+        <button onclick="setSendPreset(25)"  class="send-preset" data-val="25"  style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$25</div><div style="font-size:.72rem;color:var(--gray);">≈ 3,263 HTG</div></button>
+        <button onclick="setSendPreset(50)"  class="send-preset" data-val="50"  style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$50</div><div style="font-size:.72rem;color:var(--gray);">≈ 6,525 HTG</div></button>
+        <button onclick="setSendPreset(100)" class="send-preset" data-val="100" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$100</div><div style="font-size:.72rem;color:var(--gray);">≈ 13,050 HTG</div></button>
+        <button onclick="setSendPreset(200)" class="send-preset" data-val="200" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$200</div><div style="font-size:.72rem;color:var(--gray);">≈ 26,100 HTG</div></button>
+        <button onclick="setSendPreset(500)" class="send-preset" data-val="500" style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;font-family:inherit;color:var(--white);"><div style="font-size:1.1rem;font-weight:800;">$500</div><div style="font-size:.72rem;color:var(--gray);">≈ 65,250 HTG</div></button>
         <div style="border:1.5px solid rgba(21,87,214,0.2);border-radius:12px;padding:8px;background:#fff;">
-          <div style="font-size:.65rem;color:var(--gray);margin-bottom:3px;text-align:center;">Custom</div>
+          <div style="font-size:.72rem;color:var(--gray);margin-bottom:3px;text-align:center;">Custom</div>
           <input id="send-custom" type="number" placeholder="0" min="1" max="5000" style="width:100%;background:none;border:none;color:var(--white);font-size:.95rem;font-weight:800;text-align:center;outline:none;font-family:inherit;" oninput="setSendCustom(this.value)"/>
         </div>
       </div>
 
       <!-- FX note -->
       <div id="send-fx-note" style="background:rgba(31,169,113,0.06);border:1px solid rgba(31,169,113,0.15);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.82rem;color:var(--gray);display:none;align-items:center;gap:8px;">
-        <i class="ti ti-arrows-exchange" style="color:var(--green);"></i>
+        <i class="ti ti-arrows-exchange" style="color:var(--green-text);"></i>
         <span id="send-fx-text"></span>
       </div>
 
@@ -659,7 +664,7 @@
       <div id="send-summary" style="background:#FFFBF4;border:1px solid rgba(21,87,214,0.15);border-radius:14px;padding:16px;margin-bottom:14px;display:none;">
         <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(21,87,214,0.08);font-size:.85rem;"><span style="color:var(--gray);">You send</span><span id="ss-send" style="font-weight:700;"></span></div>
         <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(21,87,214,0.08);font-size:.85rem;"><span style="color:var(--gray);">Fee (1%)</span><span id="ss-fee" style="font-weight:700;color:var(--gray);"></span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.88rem;"><span style="color:var(--gray);">Recipient gets</span><span id="ss-recv" style="font-weight:800;color:var(--green);"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.88rem;"><span style="color:var(--gray);">Recipient gets</span><span id="ss-recv" style="font-weight:800;color:var(--green-text);"></span></div>
       </div>
 
       <p id="send-step2-error" style="color:var(--red);font-size:.8rem;margin-bottom:10px;display:none;"></p>
@@ -677,7 +682,7 @@
         <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(21,87,214,0.08);font-size:.87rem;"><span style="color:var(--gray);">Recipient</span><span id="cs-recv" style="font-weight:700;"></span></div>
         <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(21,87,214,0.08);font-size:.87rem;"><span style="color:var(--gray);">Amount</span><span id="cs-amount" style="font-weight:700;color:var(--cyan);"></span></div>
         <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(21,87,214,0.08);font-size:.87rem;"><span style="color:var(--gray);">Fee</span><span id="cs-fee" style="font-weight:700;"></span></div>
-        <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:.9rem;"><span style="color:var(--white);font-weight:700;">They receive</span><span id="cs-they" style="font-weight:800;color:var(--green);font-size:.95rem;"></span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:.9rem;"><span style="color:var(--white);font-weight:700;">They receive</span><span id="cs-they" style="font-weight:800;color:var(--green-text);font-size:.95rem;"></span></div>
       </div>
       <div style="background:rgba(21,87,214,0.04);border:1px solid rgba(21,87,214,0.12);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.75rem;color:var(--gray);">
         <i class="ti ti-shield-check" style="color:var(--cyan);"></i> Payment debited from your USD wallet balance · Instant settlement
@@ -689,8 +694,8 @@
 
     <!-- Step 4: Success -->
     <div id="send-panel-4" class="send-panel" style="display:none;text-align:center;padding:12px 0;">
-      <div style="width:72px;height:72px;border-radius:50%;background:rgba(31,169,113,0.12);border:2px solid var(--green);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;">✅</div>
-      <div style="font-size:1.4rem;font-weight:800;color:var(--green);margin-bottom:6px;">Sent!</div>
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(31,169,113,0.12);border:2px solid var(--green);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--green-text);"><i class="ti ti-check"></i></div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--green-text);margin-bottom:6px;">Sent!</div>
       <div id="success-msg" style="color:var(--gray);font-size:.85rem;margin-bottom:20px;line-height:1.6;"></div>
       <button onclick="closeSendModal();loadProfile();" style="width:100%;background:linear-gradient(135deg,var(--mid),var(--cyan));color:#fff;border:none;border-radius:50px;padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;">Done</button>
     </div>
@@ -746,7 +751,7 @@
     <label>Phone Number</label>
     <input type="tel" id="ep-phone" placeholder="+1 (555) 000-0000" autocomplete="tel"/>
     <p id="ep-error" style="color:var(--red);font-size:.8rem;margin-top:10px;display:none;"></p>
-    <p id="ep-success" style="color:var(--green);font-size:.8rem;margin-top:10px;display:none;">✓ Profile updated successfully!</p>
+    <p id="ep-success" style="color:var(--green-text);font-size:.8rem;margin-top:10px;display:none;">✓ Profile updated successfully!</p>
     <div class="modal-actions">
       <button class="action-btn cancel-btn" onclick="closeEditProfileModal()">Cancel</button>
       <button class="action-btn primary" id="ep-save-btn" onclick="saveProfile()"><i class="ti ti-check"></i> Save Changes</button>
@@ -833,7 +838,7 @@
 <!-- Cash Out modal -->
 <div class="modal-overlay" id="cashout-modal">
   <div class="modal">
-    <div class="modal-title"><i class="ti ti-cash" style="color:var(--green)"></i> Cash Out</div>
+    <div class="modal-title"><i class="ti ti-cash" style="color:var(--green-text)"></i> Cash Out</div>
 
     <!-- Step 1: Choose method -->
     <div class="cashout-step active" id="cashout-step-1">
@@ -855,7 +860,7 @@
       <button class="cashout-option" onclick="selectCashOutMethod('htg')" aria-disabled="true" style="opacity:.55;cursor:not-allowed;">
         <i class="ti ti-currency-dollar"></i>
         <span class="cashout-option-text">
-          <span class="opt-title">Convert to HTG Gourdes <span style="font-size:.6rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;margin-left:6px;vertical-align:middle;">Coming soon</span></span>
+          <span class="opt-title">Convert to HTG Gourdes <span style="font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FFF3D6;color:#7A6010;border:1px solid rgba(196,160,53,.5);border-radius:50px;padding:2px 8px;margin-left:6px;vertical-align:middle;">Coming soon</span></span>
           <span class="opt-sub">Receive HTG in your MonCash or NatCash wallet · small FX spread</span>
         </span>
       </button>
@@ -890,7 +895,7 @@
 <!-- Savings Deposit modal -->
 <div class="modal-overlay" id="savings-deposit-modal">
   <div class="modal">
-    <div class="modal-title"><i class="ti ti-circle-plus" style="color:var(--green)"></i> Move to Savings</div>
+    <div class="modal-title"><i class="ti ti-circle-plus" style="color:var(--green-text)"></i> Move to Savings</div>
     <p style="font-size:.83rem;color:var(--gray);margin-bottom:14px;">Transfer USD from your main wallet to your savings wallet. Free, instant, no lock-up.</p>
     <label style="display:block;font-size:.8rem;color:var(--gray);margin-bottom:6px;">Amount (USD)</label>
     <input type="number" id="savings-deposit-amount" placeholder="0.00" min="1" step="0.01" style="width:100%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--white);font-size:.9rem;font-family:inherit;outline:none;"/>
@@ -906,7 +911,7 @@
 <!-- Savings Withdraw modal -->
 <div class="modal-overlay" id="savings-withdraw-modal">
   <div class="modal">
-    <div class="modal-title"><i class="ti ti-circle-minus" style="color:var(--green)"></i> Withdraw from Savings</div>
+    <div class="modal-title"><i class="ti ti-circle-minus" style="color:var(--green-text)"></i> Withdraw from Savings</div>
     <p style="font-size:.83rem;color:var(--gray);margin-bottom:14px;">Move USD back to your main wallet. Free, instant.</p>
     <label style="display:block;font-size:.8rem;color:var(--gray);margin-bottom:6px;">Amount (USD)</label>
     <input type="number" id="savings-withdraw-amount" placeholder="0.00" min="1" step="0.01" style="width:100%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--white);font-size:.9rem;font-family:inherit;outline:none;"/>
@@ -1032,7 +1037,7 @@
       if (el) el.style.borderColor = d === dest ? 'var(--green)' : 'rgba(21,87,214,0.2)';
     });
     // Update step 2 label
-    const labels = { moncash: '🇭🇹 MonCash', natcash: '🇭🇹 NatCash', usdc: '💰 USD Address' };
+    const labels = { moncash: '🇭🇹 MonCash', natcash: '🇭🇹 NatCash', usdc: 'USD Address' };
     document.getElementById('send-dest-label').textContent = labels[dest];
     // Show correct input
     document.getElementById('send-phone-row').style.display = dest !== 'usdc' ? 'block' : 'none';
@@ -1165,7 +1170,7 @@
 
       document.getElementById('success-msg').innerHTML =
         `<strong>$${_sendAmount.toFixed(2)}</strong> sent to <strong>${_sendDest === 'usdc' ? addr : '+509 ' + phone}</strong> via ${destLabels[_sendDest]}.<br>
-        They receive: <strong style="color:var(--green)">${_sendDest === 'usdc' ? net.toFixed(2) + ' USD' : htg + ' HTG'}</strong>`;
+        They receive: <strong style="color:var(--green-text)">${_sendDest === 'usdc' ? net.toFixed(2) + ' USD' : htg + ' HTG'}</strong>`;
 
       sendGoStep(4);
     } catch (err) {
@@ -1564,7 +1569,7 @@
         _savingsBalance = _savingsBalance + amount;
         updateBalanceDisplay();
         closeCashOutModal();
-        showToast(`✅ ${amount.toFixed(2)} USD moved to Savings!`);
+        showToast(`${amount.toFixed(2)} USD moved to Savings!`);
       } catch {
         showToast('Network error. Please try again.');
       }
@@ -1629,7 +1634,7 @@
     _savingsBalance = _savingsBalance + amount;
     updateBalanceDisplay();
     closeSavingsDepositModal();
-    showToast(`✅ ${amount.toFixed(2)} USD moved to Savings!`);
+    showToast(`${amount.toFixed(2)} USD moved to Savings!`);
   }
 
   function submitSavingsWithdraw() {
@@ -1642,7 +1647,7 @@
     _mainBalance    = _mainBalance + amount;
     updateBalanceDisplay();
     closeSavingsWithdrawModal();
-    showToast(`✅ ${amount.toFixed(2)} USD returned to main wallet!`);
+    showToast(`${amount.toFixed(2)} USD returned to main wallet!`);
   }
 
   // ── Init ──────────────────────────────────────────────────────────────────
@@ -1731,7 +1736,7 @@
 
       if (paymentIntent.status === 'succeeded') {
         closeFundModal();
-        showToast(`✅ $${amount.toFixed(2)} added to your wallet!`);
+        showToast(`$${amount.toFixed(2)} added to your wallet!`);
         setTimeout(loadProfile, 2000); // refresh balance
       }
     } catch (err) {
@@ -1773,10 +1778,10 @@
     const badge = document.getElementById('vc-status-badge');
     if (_cardState === 'OPEN') {
       badge.textContent = '● Active';
-      badge.style.cssText = 'font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;background:rgba(31,169,113,.15);color:#1FA971;border:1px solid rgba(31,169,113,.3);';
+      badge.style.cssText = 'font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:50px;background:rgba(31,169,113,.15);color:#1FA971;border:1px solid rgba(31,169,113,.3);';
     } else {
       badge.textContent = '❄ Frozen';
-      badge.style.cssText = 'font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:50px;background:rgba(21,87,214,.1);color:var(--cyan);border:1px solid rgba(21,87,214,.3);';
+      badge.style.cssText = 'font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:50px;background:rgba(21,87,214,.1);color:var(--cyan);border:1px solid rgba(21,87,214,.3);';
     }
     const freezeBtn = document.getElementById('vc-freeze-btn');
     freezeBtn.innerHTML = _cardState === 'OPEN'
