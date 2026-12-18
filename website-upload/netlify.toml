@@ -9,8 +9,9 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Prevent clickjacking — nobody can embed tchotchopay.com in an iframe
-    X-Frame-Options = "DENY"
+    # Prevent clickjacking — only tchotchopay.com itself may frame its own pages
+    # (the logged-in dashboard shows Send/Top Up/etc. inside the account).
+    X-Frame-Options = "SAMEORIGIN"
 
     # Stop browsers from guessing file types (MIME sniffing attacks)
     X-Content-Type-Options = "nosniff"
@@ -33,7 +34,8 @@
       font-src 'self' fonts.gstatic.com cdn.jsdelivr.net data:;
       img-src 'self' data: https: blob:;
       connect-src 'self' https://api.tchotchopay.com https://*.netlify.app https://*.reloadly.com https://auth.reloadly.com https://api.stripe.com https://m.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://api.cdp.coinbase.com https://api.developer.coinbase.com https://esm.sh https://sepolia.base.org https://sepolia.basescan.org https://keys.coinbase.com wss://keys.coinbase.com https://*.base.org https://withpersona.com https://*.withpersona.com https://production.plaid.com https://sandbox.plaid.com https://*.plaid.com;
-      frame-src https://js.stripe.com https://hooks.stripe.com https://keys.coinbase.com https://withpersona.com https://*.withpersona.com https://*.plaid.com https://challenges.cloudflare.com;
+      frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://keys.coinbase.com https://withpersona.com https://*.withpersona.com https://*.plaid.com https://challenges.cloudflare.com;
+      frame-ancestors 'self';
       object-src 'none';
       base-uri 'self';
       form-action 'self' https://api.netlify.com;
