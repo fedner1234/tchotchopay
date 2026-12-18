@@ -1875,7 +1875,7 @@
     var PAGES={'send':'Send Money','topup':'Top Up','p2p':'P2P Trading','billpay':'Pay Bills','referral':'Referral','security':'Security','faq':'Help'};
     function norm(h){return (h||'').split('#')[0].split('?')[0].replace(/^(\.\/|\/)+/,'').replace(/\.html$/,'').replace(/\/$/,'');}
     var main=document.querySelector('.main'), frame=document.getElementById('embed-frame'), titleEl=document.getElementById('embed-title');
-    var HIDE='header,footer,nav,.mob-nav,.mob-nav-links,#mobNav,.mobile-menu,.announce,.announcement,.coming-soon-banner,#tcp-chat-root,#tcp-cookie-banner{display:none!important}body{padding-top:0!important;margin-top:0!important}main{padding-top:12px!important}';
+    var HIDE='header,footer,nav,.mob-nav,.mob-nav-links,#mobNav,.mobile-menu,.announce,.announcement,.coming-soon-banner,#tcp-chat-root,#tcp-cookie-banner{display:none!important}body{padding-top:0!important;margin-top:0!important}main{padding-top:12px!important}.hero-grid{display:flex!important;flex-direction:column!important;gap:28px!important}.hero-grid>:last-child{order:-1;width:100%!important;max-width:none!important}.hero{padding-top:12px!important}';
     function setActive(href){
       document.querySelectorAll('.sidebar .nav-item').forEach(function(a){
         a.classList.toggle('active', norm(a.getAttribute('href'))===href);
