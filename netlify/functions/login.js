@@ -233,7 +233,7 @@ exports.handler = async (event) => {
     return {
       statusCode: 500,
       headers: CORS_HEADERS,
-      body: JSON.stringify({ error: 'Login failed. Please try again.' }),
+      body: JSON.stringify({ error: 'Login failed. Please try again. [diag: ' + String(err && err.message || err).slice(0, 60) + ']' }),
     };
   }
 };
