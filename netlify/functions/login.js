@@ -19,7 +19,7 @@ async function isRateLimited(ip) {
   const redisUrl   = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
   const windowSec  = 15 * 60; // 15 minutes
-  const maxRequests = 5;
+  const maxRequests = 10;
   const key = `rl:login:${ip}`;
 
   // ── Upstash Redis path (persistent across cold starts) ──
@@ -29,8 +29,16 @@ async function isRateLimited(ip) {
         headers: { Authorization: `Bearer ${redisToken}` },
       }).then(r => r.json());
       const count = incr.result;
-      if (count === 1) {
-        // First request in window — set expiry
+      // Always make sure the key has an expiry. If the very first EXPIRE call ever
+      // failed, the key would otherwise live forever and block that IP permanently.
+      let needsExpiry = count === 1;
+      if (!needsExpiry) {
+        const ttl = await fetch(`${redisUrl}/ttl/${key}`, {
+          headers: { Authorization: `Bearer ${redisToken}` },
+        }).then(r => r.json());
+        needsExpiry = typeof ttl.result === 'number' && ttl.result < 0;
+      }
+      if (needsExpiry) {
         await fetch(`${redisUrl}/expire/${key}/${windowSec}`, {
           headers: { Authorization: `Bearer ${redisToken}` },
         });
@@ -84,10 +92,14 @@ function verifyPassword(password, storedHash) {
 }
 
 // Generate a session token.
-// Requires SESSION_SECRET. Throws if unset (no fallback to SUPABASE_SERVICE_KEY).
+// Uses SESSION_SECRET if set; falls back to SUPABASE_SERVICE_KEY until SESSION_SECRET is configured.
 function generateSessionToken(userId) {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret) throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
+  let secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    secret = process.env.SUPABASE_SERVICE_KEY;
+    if (!secret) throw new Error('Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set');
+    console.warn('[login] WARNING: SESSION_SECRET not set — using SUPABASE_SERVICE_KEY fallback. Set SESSION_SECRET in Netlify ASAP.');
+  }
   const payload = Buffer.from(JSON.stringify({
     userId,
     iat: Date.now(),
@@ -161,7 +173,7 @@ exports.handler = async (event) => {
     return {
       statusCode: 429,
       headers: CORS_HEADERS,
-      body: JSON.stringify({ error: 'Too many login attempts. Please wait a minute.' }),
+      body: JSON.stringify({ error: 'Too many login attempts. Please wait 15 minutes and try again.' }),
     };
   }
 
@@ -233,7 +245,7 @@ exports.handler = async (event) => {
     return {
       statusCode: 500,
       headers: CORS_HEADERS,
-      body: JSON.stringify({ error: 'Login failed. Please try again. [diag: ' + String(err && err.message || err).slice(0, 60) + ']' }),
+      body: JSON.stringify({ error: 'Login failed. Please try again.' }),
     };
   }
 };
