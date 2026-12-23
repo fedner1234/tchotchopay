@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mobile Top Up — TchotchoPay</title>
-<meta name="description" content="Top up Haiti phones instantly. Digicel and Natcom airtime from anywhere in the world.">
+<title>Top Up Haiti Phones Online — Digicel &amp; Natcom | TchotchoPay</title>
+<meta name="description" content="Top up Haiti phones instantly. Digicel and Natcom airtime and data from anywhere in the world, plus Dominican Republic, Jamaica and more."/>
+<link rel="canonical" href="https://tchotchopay.com/topup.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://tchotchopay.com/topup.html"/>
+<meta property="og:title" content="Top Up Haiti Phones Online — Digicel &amp; Natcom | TchotchoPay"/>
+<meta property="og:description" content="Top up Haiti phones instantly. Digicel and Natcom airtime and data from anywhere in the world, plus Dominican Republic, Jamaica and more."/>
+<meta property="og:image" content="https://tchotchopay.com/assets/logo.png"/>
+<meta property="og:site_name" content="TchotchoPay"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@TchotchoPay"/>
+<meta name="twitter:title" content="Top Up Haiti Phones Online — Digicel &amp; Natcom | TchotchoPay"/>
+<meta name="twitter:description" content="Top up Haiti phones instantly. Digicel and Natcom airtime and data from anywhere in the world, plus Dominican Republic, Jamaica and more."/>
+<meta name="twitter:image" content="https://tchotchopay.com/assets/logo.png"/>
+
 <style>
 @font-face{font-family:"Cook Conthic";src:url("fonts/CookConthic.otf") format("opentype");font-weight:700;font-display:swap}
 @font-face{font-family:"Segoe UI";src:url("fonts/SegoeUI.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -224,7 +237,7 @@ footer a:hover{color:#fff}
       <p class="hero-desc" id="hero-desc">Send airtime to Digicel and Natcom numbers in Haiti from anywhere in the world. No delays, no hassle.</p>
 
       <div class="steps" style="margin-bottom:28px">
-        <div class="step"><div class="step-num">1</div><div><div class="step-label">Choose Country</div><div class="step-sub">Haiti, Dominican Republic & more</div></div></div>
+        <div class="step"><div class="step-num">1</div><div><div class="step-label">Choose Country</div><div class="step-sub">Haiti, Dominican Republic, Cuba & more</div></div></div>
         <div class="step"><div class="step-num">2</div><div><div class="step-label">Select Carrier</div><div class="step-sub" id="step2-sub">Digicel or Natcom</div></div></div>
         <div class="step"><div class="step-num">3</div><div><div class="step-label">Enter Number</div><div class="step-sub">Recipient's mobile number</div></div></div>
         <div class="step"><div class="step-num">4</div><div><div class="step-label">Pick Amount &amp; Pay</div><div class="step-sub">$5 – $50, delivered in seconds</div></div></div>
@@ -254,6 +267,7 @@ footer a:hover{color:#fff}
       <div class="country-tabs">
         <button class="ctab on"><span class="flag">🇭🇹</span> Haiti</button>
         <button class="ctab"><span class="flag">🇩🇴</span> DR</button>
+        <button class="ctab"><span class="flag">🇨🇺</span> Cuba</button>
         <button class="ctab"><span class="flag">🇯🇲</span> Jamaica</button>
         <button class="ctab"><span class="flag">🇹🇹</span> Trinidad</button>
         <button class="ctab"><span class="flag">🇬🇾</span> Guyana</button>
@@ -313,6 +327,7 @@ footer a:hover{color:#fff}
 const COUNTRIES = {
   '🇭🇹 Haiti':    { name:'Haiti',           carriers:['Digicel','Natcom'],           prefix:'+509 ',    desc:'Send airtime to Digicel and Natcom numbers in Haiti from anywhere in the world.' },
   '🇩🇴 DR':       { name:'Dominican Rep.',  carriers:['Claro','Altice','Viva'],      prefix:'+1-809 ',  desc:'Send airtime to Claro, Altice, and Viva numbers in the Dominican Republic.' },
+  '🇨🇺 Cuba':     { name:'Cuba',            carriers:['Cubacel (ETECSA)'],           prefix:'+53 ',     desc:'Send airtime to Cubacel numbers in Cuba — fast, reliable, no delays.' },
   '🇯🇲 Jamaica':  { name:'Jamaica',         carriers:['Digicel','Flow'],             prefix:'+1-876 ',  desc:'Send airtime to Digicel and Flow numbers in Jamaica instantly.' },
   '🇹🇹 Trinidad': { name:'Trinidad',        carriers:['Digicel','bmobile'],          prefix:'+1-868 ',  desc:'Send airtime to Digicel and bmobile numbers in Trinidad & Tobago.' },
   '🇬🇾 Guyana':   { name:'Guyana',          carriers:['Digicel','GTT'],              prefix:'+592 ',    desc:'Send airtime to Digicel and GTT numbers in Guyana instantly.' },
