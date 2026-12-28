@@ -1,14 +1,15 @@
 # circle-wallet.js — Security Patch Report
 
-> **Notice (2026-12-28): `netlify-cli-deploy.command` is retired and must not be used.** It no longer deploys anything. Production releases go only through pull request, Netlify Deploy Preview check, and merge to `main`. Any instruction below that mentions running that script is historical.
+> **Notice (2026-12-28): do not run `deploy.command` or `netlify-cli-deploy.command`.** `netlify-cli-deploy.command` was retired by PR #23 (merged). `deploy.command` is being retired by PR #25 (`security/retire-deploy-command`); until that PR is merged, the script on `main` still contains its old manual-deploy logic, and it must still not be run. The intended repository release workflow is: pull request, Netlify Deploy Preview check, and merge to `main`. Retiring these scripts does not by itself disable other Netlify deployment methods (CLI, API, MCP); restricting those is a separate Netlify setting that has not been changed. Any instruction below that mentions running either script is historical.
 
 Branch: `feature/ai-transfer-operations-agent` · Scope: `netlify/functions/circle-wallet.js` + its tests only.
 Not deployed. Not pushed. No environment, production or staging change. No real Circle credentials or funds were used.
+*(The Branch, Not deployed and Not pushed statements above describe the security patch itself as it was when this report was written. They do not describe the documentation changes made later, such as the retirement notices, and they do not establish the current deployment state of production.)*
 Full unified diff: `docs/circle-wallet-security-patch.diff`. Emergency containment (separate): `docs/EMERGENCY-circle-containment.md`.
 
 ## 0. Two facts you must read first
 1. **My earlier statement that `sendUsdc` is "unused by clients" was wrong.** `tchotchopay-app/src/screens/SendMoneyScreen.js` (line 99) calls it for the "USD wallet-to-wallet" send. See compatibility below.
-2. **There are two copies of this function in the repo, and two deploy scripts that deploy different ones.** `deploy.command` deploys `netlify/functions` (the copy I patched). `netlify-cli-deploy.command` deploys `website-upload/netlify/functions`, whose `circle-wallet.js` is an **older version with no authentication at all** (no session check on any action, including `sendUsdc` and `listWallets`). I have **not** touched that copy (outside the authorised path). If production was last deployed with the second script, the live function is fully open. See the emergency document.
+2. **There are two copies of this function in the repo, and two deploy scripts that deployed different ones.** *(Historical description; neither script should be run, see the notice above.)* `deploy.command` deployed `netlify/functions` (the copy I patched). `netlify-cli-deploy.command` (retired by PR #23) deployed `website-upload/netlify/functions`, whose `circle-wallet.js` was, when this report was written, an **older version with no authentication at all** (no session check on any action, including `sendUsdc` and `listWallets`). At the time I had **not** touched that copy (outside the authorised path); the repository copy has since been replaced by a fail-closed stub (see the emergency document's Update section). If production was last deployed from the older version, the live function would be fully open; this has not been verified here, so check with Step 1 of the emergency document.
 
 ## 1. Discovery: every consumer of the actions (whole repo searched, excluding `node_modules`)
 | Action | Callers found | Notes |
@@ -53,8 +54,8 @@ Mutation checks (re-introducing each flaw must fail the tests): removing the own
 **Honest limits:** tests use a mock Circle, not Circle's real responses/sandbox; the response shape of Circle's real `/wallets/{id}` and `/transactions/{id}` is assumed from the code's previous usage; no Netlify runtime was used (event shape assumed from existing handlers).
 
 ## 6. Remaining risks
-1. **The stale function copy (see section 0 and the emergency document) is unpatched and may be what is live.**
-2. Other stale copies of older functions live in `website-upload/netlify/functions/` (register, deposit, wallet-pay, stripe webhook, ...) and are served as public static files; if the CLI script deploys them, earlier hardening and the ledger are not in effect.
+1. **The stale function copy (see section 0 and the emergency document): the repository copy has since been replaced by a fail-closed stub, but an older, unauthenticated version may still be what is running in production; this has not been verified.**
+2. Other stale copies of older functions live in `website-upload/netlify/functions/` (register, deposit, wallet-pay, stripe webhook, ...) and are served as public static files; if a past deploy from the retired CLI script (or any deploy of that folder) published them, earlier hardening and the ledger may not be in effect in production.
 3. `treasury-admin.js` (withdraw), `register.js`, `migrate-wallets.js` still hard-code Circle mainnet, are not ledger-gated, and share one `ADMIN_SECRET` that now also guards the admin actions here. Treat `ADMIN_SECRET` as a high-value secret; rotate if ever exposed.
 4. Admin secret travels in the JSON body and rate limiting falls back to per-instance memory if Upstash is not configured (weaker brute-force protection); no per-admin identity or audit trail.
 5. `getBalance` shows the **on-chain** wallet balance, not the ledger balance `users.usdc_balance` that is the source of truth; users may see a number that differs from what they can spend.
