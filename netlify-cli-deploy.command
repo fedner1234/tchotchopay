@@ -1,39 +1,22 @@
 #!/bin/bash
-# netlify-cli-deploy.command — Deploy TchotchoPay with functions via Netlify CLI
-# Double-click in Finder to run
+# netlify-cli-deploy.command — RETIRED. Manual production deploys are no longer supported.
 
-cd "$(dirname "$0")"
-echo "=== TchotchoPay CLI Deploy ==="
-echo ""
+cat <<'MSG'
+=== TchotchoPay: manual deployment has been retired ===
 
-TOKEN="nfp_nFVSzDkHCHH58hxZfzxCy8f2G7MNzQ1Aec71"
-SITE_ID="030f5b79-ef65-4497-ad97-49153b00c893"
+This script no longer deploys anything. Production releases now go only
+through the GitHub-to-Netlify workflow:
 
-# Ensure Node / npm are available
-if ! command -v node &>/dev/null; then
-  echo "ERROR: Node.js not found. Install from https://nodejs.org and try again."
-  read -p "Press Enter to close..."
-  exit 1
-fi
+  1. Make your change on a separate branch.
+  2. Open a pull request on GitHub (fedner1234/tchotchopay).
+  3. Check the Netlify Deploy Preview that the pull request creates.
+  4. After review and approval, merge the pull request into main.
+     Netlify then builds and publishes production automatically.
 
-echo "Node: $(node -v)   npm: $(npm -v)"
-echo ""
-
-echo "Deploying site + functions to production via npx..."
-echo ""
-
-# Redirect HOME to /tmp to avoid root-owned ~/.npm permission error
-export HOME=/tmp/tchotchopay-home
-mkdir -p "$HOME"
-export npm_config_cache=/tmp/npm-cache-tchotchopay
-
-npx --yes netlify-cli@17 deploy \
-  --prod \
-  --auth "$TOKEN" \
-  --site "$SITE_ID" \
-  --dir "website-upload" \
-  --functions "website-upload/netlify/functions" \
-  --message "Deploy via CLI - website-upload with all functions"
+Do not upload files to production from a personal computer.
+Nothing was deployed.
+MSG
 
 echo ""
 read -p "Press Enter to close..."
+exit 0
