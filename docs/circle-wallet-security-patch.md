@@ -1,5 +1,7 @@
 # circle-wallet.js — Security Patch Report
 
+> **Notice (2026-12-28): `netlify-cli-deploy.command` is retired and must not be used.** It no longer deploys anything. Production releases go only through pull request, Netlify Deploy Preview check, and merge to `main`. Any instruction below that mentions running that script is historical.
+
 Branch: `feature/ai-transfer-operations-agent` · Scope: `netlify/functions/circle-wallet.js` + its tests only.
 Not deployed. Not pushed. No environment, production or staging change. No real Circle credentials or funds were used.
 Full unified diff: `docs/circle-wallet-security-patch.diff`. Emergency containment (separate): `docs/EMERGENCY-circle-containment.md`.

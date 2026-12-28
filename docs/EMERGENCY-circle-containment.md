@@ -1,5 +1,7 @@
 # EMERGENCY — Circle wallet production containment (recommendation only)
 
+> **Notice (2026-12-28): `netlify-cli-deploy.command` is retired and must not be used.** It no longer deploys anything. Production releases go only through pull request, Netlify Deploy Preview check, and merge to `main`. Any instruction below that mentions running that script is historical.
+
 Status: **nothing here has been done.** I took no production action, ran no request against production, and changed no environment or deploy. Every step below needs your explicit approval and is performed by you in the Netlify / Circle dashboards (or by you running a command I have approved).
 
 ## Why this is urgent
