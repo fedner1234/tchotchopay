@@ -1,37 +1,22 @@
 #!/bin/bash
-cd /Users/fednerfrancois/Claude/Projects/tchotchopay
-LOG="/tmp/tchotchopay-deploy-log.txt"
-echo "=== Deploy $(date) ===" > "$LOG"
+# deploy.command — RETIRED. Manual production deploys are no longer supported.
 
-# Remove stale files that confuse Netlify
-rm -f deploy-log.txt
-rm -rf .netlify/functions .netlify/functions-internal .netlify/v1
+cat <<'MSG'
+=== TchotchoPay: manual deployment has been retired ===
 
-# Write the site link file directly (skips 'netlify link' prompt)
-mkdir -p .netlify
-echo '{"siteId":"030f5b79-ef65-4497-ad97-49153b00c893"}' > .netlify/state.json
+This script no longer deploys anything. Production releases now go only
+through the GitHub-to-Netlify workflow:
 
-echo "Installing Netlify CLI..." | tee -a "$LOG"
-npm_config_cache="$(pwd)/.npm-cache" npm install netlify-cli --no-save --silent 2>&1 | tee -a "$LOG"
+  1. Make your change on a separate branch.
+  2. Open a pull request on GitHub (fedner1234/tchotchopay).
+  3. Check the Netlify Deploy Preview that the pull request creates.
+  4. After review and approval, merge the pull request into main.
+     Netlify then builds and publishes production automatically.
 
-echo "Checking Netlify auth..." | tee -a "$LOG"
-NETLIFY_STATUS=$(./node_modules/.bin/netlify status 2>&1)
-if echo "$NETLIFY_STATUS" | grep -q "Logged in\|Current user"; then
-  echo "Already logged in." | tee -a "$LOG"
-else
-  echo "Not logged in — opening browser to authenticate..." | tee -a "$LOG"
-  ./node_modules/.bin/netlify login
-fi
-
-echo "Deploying to Netlify..." | tee -a "$LOG"
-npm_config_cache="$(pwd)/.npm-cache" ./node_modules/.bin/netlify deploy \
-  --prod \
-  --dir . \
-  --functions netlify/functions \
-  --site 030f5b79-ef65-4497-ad97-49153b00c893 \
-  --skip-functions-cache \
-  2>&1 | tee -a "$LOG"
+Do not upload files to production from a personal computer.
+Nothing was deployed.
+MSG
 
 echo ""
-echo "Deploy finished. Log: /tmp/tchotchopay-deploy-log.txt"
-echo "You can close this window."
+read -p "Press Enter to close..."
+exit 0
