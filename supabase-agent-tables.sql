@@ -69,10 +69,21 @@ ALTER TABLE agent_floats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_loads  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_topups ENABLE ROW LEVEL SECURITY;
 
--- Service role can do everything (Netlify functions use service key)
-CREATE POLICY "service_role_all" ON agent_floats FOR ALL USING (true);
-CREATE POLICY "service_role_all" ON agent_loads  FOR ALL USING (true);
-CREATE POLICY "service_role_all" ON agent_topups FOR ALL USING (true);
+-- Server-only tables: no policies on purpose. service_role (used by the Netlify functions)
+-- bypasses RLS, so it needs none. A policy with no "TO role" applies to everyone, including
+-- visitors with the public key, which is how the old "service_role_all" policies left these open.
+DROP POLICY IF EXISTS "service_role_all" ON public.agent_floats;
+DROP POLICY IF EXISTS "service_role_all" ON public.agent_loads;
+DROP POLICY IF EXISTS "service_role_all" ON public.agent_topups;
+
+-- Supabase may grant new tables to anon and authenticated automatically, so take that away here.
+REVOKE ALL PRIVILEGES
+  ON public.agent_floats, public.agent_loads, public.agent_topups
+  FROM anon, authenticated;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+  ON public.agent_floats, public.agent_loads, public.agent_topups
+  TO service_role;
 
 -- ── Seed: insert a test agent (replace with real agent_id after signup) ──
 -- INSERT INTO agent_floats (agent_id, business_name, business_type, address, city, state, zip, float_balance, status)
