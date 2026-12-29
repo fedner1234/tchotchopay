@@ -16,8 +16,8 @@
 // Required Netlify env vars (already set):
 //   SUPABASE_URL, SUPABASE_SERVICE_KEY
 
-const crypto = require('crypto');
 const https  = require('https');
+const { verifySessionToken } = require('./lib/auth');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -31,25 +31,6 @@ const CORS = {
 
 function respond(code, body) {
   return { statusCode: code, headers: CORS, body: JSON.stringify(body) };
-}
-
-// ── Verify HMAC session token ───────────────────────────────────────────────
-function verifyToken(token) {
-  try {
-    if (!token) return null;
-    const dot     = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload = token.slice(0, dot);
-    const sig     = token.slice(dot + 1);
-    const expected = crypto
-      .createHmac('sha256', SUPABASE_KEY)
-      .update(payload)
-      .digest('hex');
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data;
-  } catch { return null; }
 }
 
 // ── Supabase helpers ────────────────────────────────────────────────────────
@@ -82,8 +63,16 @@ function sbFetch(method, path, body) {
 }
 
 // ── Handler ─────────────────────────────────────────────────────────────────
+// ── DISABLED ────────────────────────────────────────────────────────────────
+// Stays off until balance updates are atomic and separately approved.
+// Refuses every request before sessions, the database or any payment service are touched.
+const AGENT_LOAD_DISABLED = true;
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return respond(200, {});
+  if (AGENT_LOAD_DISABLED) {
+    return respond(503, { error: 'Agent transactions are not available yet. No money was moved.' });
+  }
   if (event.httpMethod !== 'POST')    return respond(405, { error: 'Method not allowed' });
 
   let body;
@@ -102,9 +91,8 @@ exports.handler = async (event) => {
   if (amount > 500)                   return respond(400, { error: 'Maximum single load is $500.00.' });
 
   // ── 2. Verify agent token ────────────────────────────────────────────────
-  const tokenData = verifyToken(agentToken);
-  if (!tokenData) return respond(401, { error: 'Session expired — please sign in again.' });
-  const agentUserId = tokenData.userId;
+  const agentUserId = verifySessionToken(agentToken);
+  if (!agentUserId) return respond(401, { error: 'Session expired — please sign in again.' });
 
   // ── 3. Fetch agent record ────────────────────────────────────────────────
   const { status: aStatus, body: agentRows } = await sbFetch(

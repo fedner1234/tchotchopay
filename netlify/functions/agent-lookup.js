@@ -6,8 +6,8 @@
 // POST /.netlify/functions/agent-lookup
 // Body: { agentToken, customerPhone }
 
-const crypto = require('crypto');
 const https  = require('https');
+const { verifySessionToken } = require('./lib/auth');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -21,24 +21,6 @@ const CORS = {
 
 function respond(code, body) {
   return { statusCode: code, headers: CORS, body: JSON.stringify(body) };
-}
-
-function verifyToken(token) {
-  try {
-    if (!token) return null;
-    const dot      = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload  = token.slice(0, dot);
-    const sig      = token.slice(dot + 1);
-    const expected = crypto
-      .createHmac('sha256', SUPABASE_KEY)
-      .update(payload)
-      .digest('hex');
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch { return null; }
 }
 
 function sbGet(path) {
@@ -58,8 +40,16 @@ function sbGet(path) {
   });
 }
 
+// ── DISABLED ────────────────────────────────────────────────────────────────
+// Stays off until access to customer data is separately reviewed and approved.
+// Refuses every request before sessions, the database or any payment service are touched.
+const AGENT_LOOKUP_DISABLED = true;
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return respond(200, {});
+  if (AGENT_LOOKUP_DISABLED) {
+    return respond(503, { error: 'Customer lookup is not available yet.' });
+  }
   if (event.httpMethod !== 'POST')    return respond(405, { error: 'Method not allowed' });
 
   let body;
@@ -72,7 +62,7 @@ exports.handler = async (event) => {
   if (!customerPhone) return respond(400, { error: 'Phone number required.' });
 
   // Verify agent
-  const agentId = verifyToken(agentToken);
+  const agentId = verifySessionToken(agentToken);
   if (!agentId) return respond(401, { error: 'Session expired — please sign in again.' });
 
   // Verify agent is active

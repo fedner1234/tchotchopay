@@ -46,8 +46,17 @@ function sbFetch(method, path, body) {
   });
 }
 
+// ── DISABLED ────────────────────────────────────────────────────────────────
+// Approving is not atomic: simultaneous or retried approvals can credit twice or lose a credit.
+// Stays off, for approve and reject, until an atomic update is separately approved.
+// Refuses every request before the admin secret or the database are touched.
+const AGENT_TOPUP_APPROVE_DISABLED = true;
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return respond(200, {});
+  if (AGENT_TOPUP_APPROVE_DISABLED) {
+    return respond(503, { error: 'Top-up approvals are not available yet. No balance was changed.' });
+  }
   if (event.httpMethod !== 'POST')    return respond(405, { error: 'Method not allowed' });
 
   let body;
