@@ -24,8 +24,11 @@ function respond(code, body) {
   return { statusCode: code, headers: CORS, body: JSON.stringify(body) };
 }
 
+// Same salted PBKDF2 format as register.js, so login.js can verify it. Never uses the database key.
 function hashPassword(password) {
-  return crypto.createHash('sha256').update(password + SUPABASE_KEY).digest('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex');
+  return `${salt}:${hash}`;
 }
 
 function sbRequest(method, path, data) {

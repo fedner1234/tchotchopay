@@ -6,8 +6,8 @@
 // Body: { agentToken }
 // Returns: { agentName, floatBalance, status, agentId }
 
-const crypto = require('crypto');
 const https  = require('https');
+const { verifySessionToken } = require('./lib/auth');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -23,24 +23,7 @@ function respond(code, body) {
   return { statusCode: code, headers: CORS, body: JSON.stringify(body) };
 }
 
-function verifyToken(token) {
-  try {
-    if (!token) return null;
-    const dot      = token.lastIndexOf('.');
-    if (dot < 0) return null;
-    const payload  = token.slice(0, dot);
-    const sig      = token.slice(dot + 1);
-    const expected = crypto
-      .createHmac('sha256', SUPABASE_KEY)
-      .update(payload)
-      .digest('hex');
-    if (!crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null;
-    const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-    if (!data.userId || !data.exp || Date.now() > data.exp) return null;
-    return data.userId;
-  } catch { return null; }
-}
-
+// Returns the matching rows. Rejects on any failure, so an error is never mistaken for "no agent found".
 function sbGet(path) {
   return new Promise((resolve, reject) => {
     const url = new URL(SUPABASE_URL);
@@ -50,9 +33,17 @@ function sbGet(path) {
       res => {
         let raw = '';
         res.on('data', c => raw += c);
-        res.on('end', () => resolve({ status: res.statusCode, body: raw ? JSON.parse(raw) : null }));
+        res.on('error', reject);
+        res.on('end', () => {
+          if (res.statusCode !== 200) return reject(new Error(`database status ${res.statusCode}`));
+          let rows;
+          try { rows = JSON.parse(raw); } catch { /* handled below */ }
+          if (!Array.isArray(rows)) return reject(new Error('unexpected database reply'));
+          resolve(rows);
+        });
       }
     );
+    req.setTimeout(4000, () => req.destroy(new Error('database timeout')));
     req.on('error', reject);
     req.end();
   });
@@ -69,27 +60,31 @@ exports.handler = async (event) => {
   const { agentToken } = body;
   if (!agentToken) return respond(401, { error: 'Agent authentication required.' });
 
-  const agentId = verifyToken(agentToken);
+  const agentId = verifySessionToken(agentToken);
   if (!agentId) return respond(401, { error: 'Session expired — please sign in again.' });
 
-  // Get agent float record
-  const { body: floatRows } = await sbGet(
-    `agent_floats?agent_id=eq.${agentId}&select=status,float_balance,agent_id&limit=1`
-  );
-  if (!floatRows || floatRows.length === 0) {
-    return respond(403, { error: 'Agent account not found. Contact support.' });
-  }
+  let agent, agentName;
+  try {
+    // Get agent float record
+    [agent] = await sbGet(
+      `agent_floats?agent_id=eq.${agentId}&select=status,float_balance,agent_id&limit=1`
+    );
+    if (!agent) {
+      return respond(403, { error: 'Agent account not found. Contact support.' });
+    }
+    if (agent.status !== 'active') {
+      return respond(403, { error: 'Agent account pending approval. Contact support.' });
+    }
 
-  const agent = floatRows[0];
-  if (agent.status !== 'active') {
-    return respond(403, { error: 'Agent account pending approval. Contact support.' });
+    // Get agent name from users table
+    const [user] = await sbGet(
+      `users?id=eq.${agentId}&select=full_name&limit=1`
+    );
+    agentName = user?.full_name || 'Agent';
+  } catch (err) {
+    console.error('[agent-info] Database error:', err.message);
+    return respond(503, { error: 'Agent information is temporarily unavailable. Please try again.' });
   }
-
-  // Get agent name from users table
-  const { body: userRows } = await sbGet(
-    `users?id=eq.${agentId}&select=full_name&limit=1`
-  );
-  const agentName = (userRows && userRows[0]?.full_name) || 'Agent';
 
   return respond(200, {
     agentId,

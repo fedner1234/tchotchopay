@@ -84,22 +84,20 @@ async function verifyTurnstile(token) {
   }
 }
 
-// Verify PBKDF2 password
+// Verify PBKDF2 password.
+// An unreadable stored value (such as an old agent hash) never matches, but takes the same time to check.
 function verifyPassword(password, storedHash) {
-  const [salt, hash] = storedHash.split(':');
+  const readable = /^[^:]+:[0-9a-f]{128}$/i.test(storedHash || '');
+  const [salt, hash] = (readable ? storedHash : 'aabbcc:' + 'a'.repeat(128)).split(':');
   const testHash = crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex');
-  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(testHash, 'hex'));
+  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(testHash, 'hex')) && readable;
 }
 
 // Generate a session token.
-// Uses SESSION_SECRET if set; falls back to SUPABASE_SERVICE_KEY until SESSION_SECRET is configured.
+// Fails closed: SESSION_SECRET is required. Never falls back to the database key.
 function generateSessionToken(userId) {
-  let secret = process.env.SESSION_SECRET;
-  if (!secret) {
-    secret = process.env.SUPABASE_SERVICE_KEY;
-    if (!secret) throw new Error('Neither SESSION_SECRET nor SUPABASE_SERVICE_KEY is set');
-    console.warn('[login] WARNING: SESSION_SECRET not set — using SUPABASE_SERVICE_KEY fallback. Set SESSION_SECRET in Netlify ASAP.');
-  }
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error('SESSION_SECRET env var is not set — cannot issue session tokens');
   const payload = Buffer.from(JSON.stringify({
     userId,
     iat: Date.now(),
@@ -214,6 +212,15 @@ exports.handler = async (event) => {
         statusCode: 401,
         headers: CORS_HEADERS,
         body: JSON.stringify({ error: 'Invalid email or password' }),
+      };
+    }
+
+    // Agent applications skip the normal signup checks, so they cannot sign in until approved.
+    if (user.is_agent && user.agent_status === 'pending') {
+      return {
+        statusCode: 403,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({ error: 'Your agent application is still under review.' }),
       };
     }
 
