@@ -42,13 +42,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 -- ── TABLE: agent_floats ──────────────────────────────────────
 -- Used by: agent-dashboard, admin-users.js, agent-register.js
 
-GRANT SELECT
+-- Server-only: no access for the public key or signed-in users.
+REVOKE ALL PRIVILEGES
   ON public.agent_floats
-  TO anon;
-
-GRANT SELECT, INSERT, UPDATE, DELETE
-  ON public.agent_floats
-  TO authenticated;
+  FROM anon, authenticated;
 
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON public.agent_floats
@@ -57,13 +54,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 -- ── TABLE: agent_loads ───────────────────────────────────────
 -- Used by: agent cash load transactions
 
-GRANT SELECT
+-- Server-only: no access for the public key or signed-in users.
+REVOKE ALL PRIVILEGES
   ON public.agent_loads
-  TO anon;
-
-GRANT SELECT, INSERT, UPDATE, DELETE
-  ON public.agent_loads
-  TO authenticated;
+  FROM anon, authenticated;
 
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON public.agent_loads
@@ -72,13 +66,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 -- ── TABLE: agent_topups ──────────────────────────────────────
 -- Used by: agent float top-up flow (ACH, card, Zelle)
 
-GRANT SELECT
+-- Server-only: no access for the public key or signed-in users.
+REVOKE ALL PRIVILEGES
   ON public.agent_topups
-  TO anon;
-
-GRANT SELECT, INSERT, UPDATE, DELETE
-  ON public.agent_topups
-  TO authenticated;
+  FROM anon, authenticated;
 
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON public.agent_topups
